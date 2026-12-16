@@ -22,7 +22,7 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 ## Normals (T = tipper)
 | Move | Idea | Notes |
 |---|---|---|
-| Jab | Hilt punch → riposte thrust | 2 hits; 2nd has T |
+| Jab | Single thrust → multi-hit stab flurry (loops) → finishing thrust | Thrust, then rapid stabs high/low; finisher has T |
 | Ftilt | Long lunge thrust | Signature poke, T at max range |
 | Utilt | Overhead arc flourish | Anti-air, T at arc apex |
 | Dtilt | Low-line thrust at shins | Fast, low profile, T |
