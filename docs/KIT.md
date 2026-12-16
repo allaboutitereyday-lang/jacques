@@ -37,10 +37,11 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Dair | Diagonal stab: leans over, stabs down and forward | T spikes at an angle, blade pops up |
 
 ## Specials
-- **NSpecial — Blood bolt:** blade cocked over the shoulder while a bead of blood swells on the point, then whipped forward; the bead flies as a projectile. Hold to charge: 24+ frames throws the big bolt. (Empowered version: to be decided with Bloodlust.)
-- **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip and coils back. The end of the whip is the tipper.
+Every special hit throws a blood-splash hit effect (sprites/blood_splash_strip6.png); so does the bolt when it breaks.
+- **NSpecial — Blood bolt:** blade cocked over the shoulder while a bead of blood swells on the point, then whipped forward with a smear of blood; the bead tears off the point and flies as a projectile. Hold to charge: 24+ frames throws the big bolt. (Empowered version: to be decided with Bloodlust.)
+- **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip that unfurls, cracks at full reach and snaps back into a coil. The end of the whip (the crack) is the tipper.
 - **USpecial — Crimson corkscrew:** a rising thrust straight up, a ribbon of blood spiralling round him; four light hits on the way up, then the point bursts (finisher). Pratfall after.
-- **DSpecial — Blood ward:** draws a ring of blood in front of him. A blow landing while it is up is caught and the ring bursts out into thorns (+20 Bloodlust once that is wired up).
+- **DSpecial — Blood ward:** draws a ring of blood in front of him. A blow landing while it is up is caught in a white flash and the ring bursts out into thorns with a shockwave (+20 Bloodlust once that is wired up).
 - **Taunt:** wipes the blade on the cape, flicks blood.
 
 ## Open for Isaiah

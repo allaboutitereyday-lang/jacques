@@ -1,16 +1,19 @@
 """Specials per docs/boards/*special_options.png (Isaiah's picks): NSpecial B blood bolt, FSpecial C blood whip,
-USpecial C crimson corkscrew, DSpecial C blood ward. Canvas 160x120, origin (56,99), like the strongs. Writes per-layer
-PNGs named for the Aseprite layers, raw builder layers (for hurtboxes), a composite per frame, the blood bolt
-projectile strips, and prints each frame's blade tip in game pixels from the origin (for hitboxes).
+USpecial C crimson corkscrew, DSpecial C blood ward. Second pass (Isaiah: "improve the animation and vfx"): more
+in-betweens, real anticipation and follow-through, smear arcs on the swings, more shaded blood, impact flashes, a bigger
+4-frame bolt and a blood-splash hit effect. Canvas 160x120, origin (56,99), like the strongs. Writes per-layer PNGs
+named for the Aseprite layers, raw builder layers (for hurtboxes), a composite per frame, the bolt and splash strips,
+and prints each frame's blade tip in game pixels from the origin (for hitboxes).
 usage: build_specials.py <idle1_dir> <out_dir>"""
-import sys, os, math
+import sys, os, math, random
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 import build_ground_options as G           # sets the 160x120 canvas and holds the blood FX
-from build_ground_options import K, pose, st, CROUCH, both, charge, geyser, lines, fade, burst, tip, along
-from build_special_options import bead, bolt, whip, DANGLE, TUCK
-from bloodfx import Mask, disc, stroke, curve, band, drop, drip, spray, shade
-from tiltkit import tip_of, blank, put, glint
+from build_ground_options import K, pose, st, CROUCH, both, charge, geyser, rain, lines, fade, burst, tip, along, arc
+from build_special_options import bead, bolt, DANGLE, TUCK
+from bloodfx import Mask, disc, stroke, curve, band, drop, drip, spray, pool, shade
+from tiltkit import tip_of, blank, put, glint, crescent
+import tiltkit
 K.IDLE, OUT = sys.argv[1:3]; os.makedirs(f'{OUT}/raw', exist_ok=True)
 
 ch = lambda phase: (lambda s, h, d: charge(s, h, d, phase))
@@ -22,33 +25,129 @@ def tipdrip(n):
     return f
 
 
+def star(s, x, y, L=9, l=5):
+    """A white impact flash: four long rays and four short, white at the core, steel at the ends."""
+    for ang in range(0, 360, 45):
+        n = L if ang % 90 == 0 else l; q = math.radians(ang)
+        for r in range(1, n):
+            px, py, c = round(x + math.cos(q) * r), round(y + math.sin(q) * r), 'W' if r < n - 2 else 'S'
+            put(s, px, py, c)
+            if ang % 90: put(s, px + 1, py, c)       # diagonal rays two wide, so they read as lines, not dots
+    glint(s, round(x), round(y), True)
+
+
+def shoulder(h, d):
+    """Where the straight arm swings from: back up the arm from the hand (frames with ext == the blade angle)."""
+    a = math.radians(d); return h[0] - math.cos(a) * 10, h[1] - math.sin(a) * 10
+
+
+def smear(a0, w=4):
+    """White swing smear along the path the point took, from a0 round to where the blade is now."""
+    def f(s, h, d):
+        c = shoulder(h, d); crescent(s, c, 36, a0, d, w)
+    return f
+
+
+def trail_arc(a0, w=2.4, flung=3, seed=0, lag=4):
+    """Blood thrown off the point along the swing: a tapered arc just inside the smear, thickening toward the blade,
+    drops flung outward."""
+    def f(s, h, d):
+        c = shoulder(h, d); r = 33; a1 = d - lag
+        m = Mask(); band(m, c, r, r, a0, a1, w, taper='tail'); rnd = random.Random(seed)
+        for k in range(flung):
+            a = math.radians(a0 + (a1 - a0) * (0.3 + 0.25 * k)); rr = r + 5 + rnd.randint(0, 4)
+            drop(m, c[0] + math.cos(a) * rr, c[1] + math.sin(a) * rr, 1.0, math.cos(a), math.sin(a))
+        shade(s, m)
+    return f
+
+
 # ---- NSpecial: blood bolt ----
+def swirl(phase, r=9):
+    """Charge: two crescents of blood orbiting the bead (phase turns them a quarter each beat)."""
+    def f(s, h, d):
+        m = Mask(); tx, ty = tip(h, d)
+        for a in (phase * 90, phase * 90 + 180): band(m, (tx, ty), r, r, a, a + 80, 1.8, taper='both')
+        shade(s, m)
+    return f
+
+
+def bead_pulled(size):
+    """Wind-up: the bead lags behind the point as he leans back, stretched into a teardrop."""
+    def f(s, h, d):
+        m = Mask(); tx, ty = tip(h, d); a = math.radians(d); ux, uy = math.cos(a), math.sin(a)
+        stroke(m, (tx, ty), (tx + ux * 5, ty + uy * 5), size, 1.0); disc(m, tx, ty, size)
+        b = along(h, d, 0.6); drip(m, b[0], b[1] + 1, 3, 0.9)
+        shade(s, m)
+    return f
+
+
+def muzzle(s, h, d):
+    """Release: the bolt tears off the point in a white flash and a cone of spray."""
+    m = Mask(); tx, ty = tip(h, d)
+    spray(m, tx + 3, ty, 0, 50, 7, 9, 23, 1.1)
+    for k in range(3): drop(m, tx - 6 - k * 6, ty + 3 + k % 2 * 2, 1.0, -0.3, 1)
+    shade(s, m); star(s, tx + 2, ty, 7, 4)
+
+
+def shed(s, h, d):
+    """Follow-through: what is left on the blade flies off forward and falls."""
+    m = Mask(); rnd = random.Random(4)
+    for t in (0.45, 0.7, 0.95):
+        b = along(h, d, t); drop(m, b[0] + 4 + rnd.randint(0, 3), b[1] + 3 + rnd.randint(0, 2), 1.0, 0.8, 0.6)
+    tx, ty = tip(h, d); drop(m, tx + 9, ty + 1, 1.3, 1, 0.2)
+    shade(s, m)
+
+
 NSPECIAL = [
-    pose(1, 0, -60, bent=(-60, -110), stance=st(5, -7)),                                             # 1 blade comes up
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=bead(1.6)),               # 2 over the shoulder (key)
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(0), bead(2.4))),  # 3 charge: the bead swells
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(1), bead(2.8))),  # 4 charge, a beat later
-    pose(2, 1, -40, ext=-40, stance=st(8, -8), flare=14, fx=lines),                                  # 5 whips forward
-    pose(3, 3, 2, ext=2, stance=st(10, -9), flare=26, tail=1, fx=both(lines, bolt(10, 2.8))),        # 6 the bolt leaves the point (key)
-    pose(3, 2, 4, ext=4, stance=st(10, -9), flare=14, fx=fade),                                      # 7 (the projectile flies on)
-    pose(3, 1, 4, arm=(1, 0), stance=st(9, -8), flare=6, fx=tipdrip(2)),                             # 8 recover
-    pose(2, 0, 2, arm=(0, 0), stance=st(7, -7)),                                                     # 9
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                     # 10 back to guard
+    pose(1, 0, -60, bent=(-60, -110), stance=st(5, -7)),                                                 # 1 blade comes up
+    pose(1, -1, -110, bent=(-100, -135), stance=st(5, -7), cape=(1, 0), fx=bead(1.2)),                   # 2 back over the shoulder
+    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=bead(1.8)),                   # 3 cocked (key)
+    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(0), swirl(0), bead(2.4))),  # 4 charge loop
+    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(1), swirl(1), bead(3.0))),  # 5
+    pose(2, -3, -152, bent=(-128, -160), stance=st(4, -8), cape=(1, 0), flare=-6, fx=bead_pulled(3.0)),  # 6 leans back: anticipation
+    pose(2, 1, -60, ext=-60, stance=st(8, -8), flare=12, fx=both(smear(-150), trail_arc(-140))),   # 7 the swing (smear)
+    pose(3, 3, 2, ext=2, stance=st(11, -10), flare=28, tail=1,
+         fx=both(smear(-62, 3), muzzle, bolt(12, 3.0, 12))),                                   # 8 release: the bolt flies (key)
+    pose(3, 3, 12, ext=10, stance=st(11, -10), flare=22, tail=2, fx=both(fade, shed)),                   # 9 follow-through: the blade dips
+    pose(3, 2, 8, ext=6, stance=st(10, -9), flare=14, tail=1, fx=tipdrip(3)),                            # 10
+    pose(3, 1, 4, arm=(1, 0), stance=st(9, -8), flare=6, fx=tipdrip(2)),                                 # 11 recover
+    pose(2, 0, 2, arm=(0, 0), stance=st(7, -7)),                                                         # 12
+    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                         # 13 back to guard
 ]
 
 
 # ---- FSpecial: blood whip ----
-def lash(length, amp, ph, hook=False):
+def lash(length, amp, ph, hook=False, fling=False):
     """The whip of blood off the point: a wave that grows toward the end; hook curls the end at full reach."""
     def f(s, h, d):
         m = Mask(); tx, ty = tip(h, d)
         pts = [(tx + length * i / 14, ty + math.sin(i * 0.75 + ph) * amp * (i / 14)) for i in range(15)]
-        curve(m, pts, 1.9, 0.9)
+        curve(m, pts, 2.0, 0.9)
         ex, ey = pts[-1]
-        if hook:
-            curve(m, [(ex, ey), (ex + 3, ey - 3), (ex + 1, ey - 6)], 1.4, 0.5); spray(m, ex, ey, 0, 50, 6, 9, 61, 1.1)
-        else:
-            drop(m, ex + 3, ey, 1.2, 1, 0)
+        if hook: curve(m, [(ex, ey), (ex + 3, ey - 3), (ex + 1, ey - 6)], 1.4, 0.5)
+        else: disc(m, ex + 1, ey, 1.6)
+        if fling:
+            for i in (5, 8, 11): drop(m, pts[i][0], pts[i][1] + 4 + i % 2 * 2, 1.0, 0.4, 1)
+        shade(s, m)
+    return f
+
+
+def crack(length):
+    """Full reach: the whip cracks: a white flash at its end and a burst of spray."""
+    def f(s, h, d):
+        tx, ty = tip(h, d); ex, ey = tx + length, ty + math.sin(14 * 0.75 + 1.0) * 5
+        m = Mask(); spray(m, ex + 2, ey, 0, 120, 8, 8, 77, 1.1); shade(s, m)
+        star(s, ex + 2, ey - 2, 8, 5)
+    return f
+
+
+def snapback(length):
+    """The whip snapping back: a loose S that shrinks toward the point, shedding drops."""
+    def f(s, h, d):
+        m = Mask(); tx, ty = tip(h, d)
+        pts = [(tx + length * i / 12, ty + math.sin(i * 0.55) * 6 * (i / 12)) for i in range(13)]
+        curve(m, pts, 1.9, 0.6)
+        for i in (4, 8, 12): drop(m, pts[i][0] + 1, pts[i][1] + 5, 1.0, 0, 1)
         shade(s, m)
     return f
 
@@ -64,24 +163,29 @@ def coil(r, n):
     return f
 
 
+LUNGE = dict(ext=0, stance=st(11, -10))
 FSPECIAL = [
-    pose(1, 0, -60, bent=(-60, -110), stance=st(5, -7)),                                             # 1 blade comes up
-    pose(2, -2, -130, bent=(-120, -150), stance=st(5, -8), cape=(1, 0), fx=bead(2.0)),               # 2 cocked, blood gathering (key)
-    pose(2, -2, -130, bent=(-120, -150), stance=st(5, -8), cape=(1, 0), fx=bead(2.6)),               # 3
-    pose(3, 2, -30, ext=-30, stance=st(9, -9), flare=16, fx=lines),                                  # 4 brings it down
-    pose(3, 4, 0, ext=0, stance=st(11, -10), flare=28, tail=1, fx=lash(26, 4, 0)),                   # 5 the whip lashes out (hit)
-    pose(3, 4, 0, ext=0, stance=st(11, -10), flare=28, tail=1, fx=lash(46, 5, 0.8, True)),           # 6 full reach (hit, key)
-    pose(3, 4, 0, ext=0, stance=st(11, -10), flare=22, tail=1, fx=lash(46, 5, 1.6, True)),           # 7 (hit)
-    pose(3, 3, 4, ext=4, stance=st(10, -9), flare=14, fx=coil(6, 12)),                               # 8 coils back (key)
-    pose(3, 2, 4, arm=(1, 0), stance=st(9, -8), flare=8, fx=coil(3, 7)),                             # 9
-    pose(2, 1, 2, arm=(0, 0), stance=st(8, -7), fx=tipdrip(3)),                                      # 10
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                     # 11 back to guard
+    pose(1, 0, -60, bent=(-60, -110), stance=st(5, -7)),                                                 # 1 blade comes up
+    pose(2, -1, -100, bent=(-95, -130), stance=st(5, -8), cape=(1, 0), fx=bead(1.4)),                    # 2
+    pose(2, -2, -130, bent=(-120, -150), stance=st(5, -8), cape=(1, 0), fx=both(ch(0), bead(2.2))),      # 3 cocked, blood gathering (key)
+    pose(2, -3, -148, bent=(-126, -158), stance=st(4, -8), cape=(1, 0), flare=-6, fx=both(ch(1), bead_pulled(2.8))),  # 4 anticipation
+    pose(3, 2, -30, ext=-30, stance=st(9, -9), flare=16, fx=both(smear(-150), trail_arc(-140, seed=2))),  # 5 the swing (smear)
+    pose(3, 4, 0, **LUNGE, flare=26, tail=1, fx=both(smear(-32, 3), lash(16, 2, 0))),          # 6 the whip unfurls (hit)
+    pose(3, 4, 0, **LUNGE, flare=28, tail=1, fx=lash(32, 4, 0.5)),                                        # 7 (hit)
+    pose(3, 4, 0, **LUNGE, flare=30, tail=2, fx=both(lash(46, 5, 1.0, True), crack(46))),                 # 8 full reach: the crack (hit, key)
+    pose(3, 4, 0, **LUNGE, flare=24, tail=2, fx=lash(46, 4, 1.8, True, fling=True)),                      # 9 (hit)
+    pose(3, 3, 3, ext=3, stance=st(10, -9), flare=18, tail=1, fx=snapback(30)),                          # 10 snaps back
+    pose(3, 3, 4, ext=4, stance=st(10, -9), flare=14, tail=1, fx=coil(6, 12)),                           # 11 coils (key)
+    pose(3, 2, 4, arm=(1, 0), stance=st(9, -8), flare=8, fx=coil(3, 7)),                                 # 12
+    pose(2, 1, 2, arm=(0, 0), stance=st(8, -7), fx=tipdrip(3)),                                          # 13
+    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                         # 14 back to guard
 ]
 
 
 # ---- USpecial: crimson corkscrew ----
-def helix(dy, ph, front, y_top=-8, amp=12, turns=2.2, cx=33):
-    """A ribbon of blood spiralling up round him: front half over him, back half behind. ph turns it, so the frames spin."""
+def helix(dy, ph, front, y_top=-8, amp=12, turns=2.2, cx=33, fling=False):
+    """A ribbon of blood spiralling up round him: front half over him, back half behind. ph turns it, so the frames spin;
+    fling throws drops off the outer edges of the spiral."""
     y0, y1 = 52 + dy, y_top + dy   # feet to above the point, moving with him
 
     def build(img):
@@ -93,27 +197,59 @@ def helix(dy, ph, front, y_top=-8, amp=12, turns=2.2, cx=33):
             elif len(seg) > 1: curve(m, [q for q, _ in seg], seg[0][1], seg[-1][1]); seg = []
             else: seg = []
         if len(seg) > 1: curve(m, [q for q, _ in seg], seg[0][1], seg[-1][1])
+        if fling and front:
+            for k, t in enumerate((0.25, 0.5, 0.75)):
+                side = 1 if (k + int(ph / (math.pi / 2))) % 2 else -1
+                drop(m, cx + side * (amp + 5 + k * 2), y0 + (y1 - y0) * t + 2, 1.0, side, 0.6)
         shade(img, m)
     return (lambda s, h, d: build(s)) if front else build
 
 
+def downlines(dy, n=3):
+    """Speed lines streaming down from his feet as he rises."""
+    def f(s, h, d):
+        for k, (x, back, L) in enumerate(((28, 0, 10), (33, 4, 14), (38, 1, 9))[:n]):
+            for t in range(L): put(s, x, 53 + dy + back + t, 'W' if t < 3 else 'S')
+    return f
+
+
+def crown(s, h, d):
+    """Launch: blood splashes up off the floor where he left it."""
+    m = Mask(); pool(m, 20, 46, 51, 2)
+    for a, L in ((-150, 10), (-120, 14), (-90, 16), (-60, 14), (-30, 10)):
+        q = math.radians(a); stroke(m, (33 + math.cos(q) * 6, 50 + math.sin(q) * 2), (33 + math.cos(q) * L, 50 + math.sin(q) * L * 0.7), 1.8, 0.4)
+    shade(s, m)
+
+
+def puddle(s, h, d):
+    """Crouch: blood gathers at his feet."""
+    m = Mask(); pool(m, 24, 42, 51, 2); shade(s, m)
+
+
 def rise(ph, spark=None):
-    return pose(-8, 0, -90, ext=-88, stance=DANGLE, tail=2, fx=both(helix(-8, ph, True), burst if spark else fade),
+    return pose(-8, 0, -90, ext=-88, stance=DANGLE, tail=2,
+                fx=both(helix(-8, ph, True, fling=True), downlines(-8), burst if spark else fade),
                 cape_fx=helix(-8, ph, False), spark=spark)
 
 
+def apex(s, h, d):
+    tx, ty = tip(h, d); star(s, tx, ty - 2, 10, 6)
+
+
 USPECIAL = [
-    pose(3, 0, -60, bent=(-40, -100), stance=CROUCH),                                                # 1 crouches, blade up
-    pose(3, 0, -60, bent=(-40, -100), stance=CROUCH, fx=ch(0)),                                      # 2 blood gathers (key)
-    pose(-4, 0, -90, ext=-80, stance=DANGLE, tail=1, fx=both(burst, helix(-4, 0, True, y_top=30)),
-         cape_fx=helix(-4, 0, False, y_top=30)),                                                      # 3 launches (hit)
-    rise(0, spark=(0, -2, True)),                                                                     # 4 the corkscrew (hits, key)
-    rise(math.pi / 2),                                                                                # 5
-    rise(math.pi),                                                                                    # 6
-    rise(3 * math.pi / 2),                                                                            # 7
-    pose(-12, 0, -90, ext=-86, stance=DANGLE, tail=1, fx=geyser(12)),                                 # 8 the point bursts (finisher, key)
-    pose(-10, 0, -88, ext=-84, stance=DANGLE, fx=geyser(16)),                                         # 9
-    pose(-4, 0, -50, bent=(-40, -100), stance=TUCK, fx=tipdrip(3)),                                   # 10 spent: into pratfall
+    pose(3, 0, -60, bent=(-40, -100), stance=CROUCH),                                                     # 1 crouches, blade up
+    pose(4, 0, -70, bent=(-40, -105), stance=CROUCH, fx=both(ch(0), puddle)),                             # 2 coils, blood gathers (key)
+    pose(-4, 0, -90, ext=-80, stance=DANGLE, tail=1, fx=both(burst, crown, helix(-4, 0, True, y_top=30)),
+         cape_fx=helix(-4, 0, False, y_top=30)),                                                           # 3 launches (hit)
+    rise(0, spark=(0, -2, True)),                                                                          # 4 the corkscrew (hits, key)
+    rise(math.pi / 2),                                                                                     # 5
+    rise(math.pi),                                                                                         # 6
+    rise(3 * math.pi / 2),                                                                                 # 7
+    pose(-12, 0, -90, ext=-86, stance=DANGLE, tail=1, fx=both(geyser(12), apex)),                          # 8 the point bursts (finisher, key)
+    pose(-12, 0, -90, ext=-86, stance=DANGLE, tail=1, fx=geyser(18)),                                      # 9
+    pose(-10, 0, -88, ext=-84, stance=DANGLE, fx=rain),                                                    # 10 it rains back down
+    pose(-6, 0, -60, bent=(-40, -100), stance=TUCK, fx=tipdrip(3)),                                        # 11 spent
+    pose(-4, 0, -40, bent=(-50, -90), stance=TUCK),                                                        # 12 into pratfall
 ]
 
 
@@ -121,55 +257,82 @@ USPECIAL = [
 RX, RY = 62, 26   # the ring's centre (builder px)
 
 
-def ring(a1, w=2.6, drips=4, seed=0, fade_out=False):
-    """The ring of blood he draws in the air in front of him, drawn from the top round to a1 degrees."""
+def on_ring(a, k=1.0):
+    q = math.radians(a); return RX + math.cos(q) * 9 * k, RY + math.sin(q) * 16 * k
+
+
+def ward_ring(a1, w=2.6, drips=4, seed=0, fade_out=False, head=False, shine=None):
+    """The ring of blood he draws in the air in front of him, from the top round to a1 degrees. head: a bright glint
+    where the point is drawing it; shine: angle of a highlight travelling round the finished ring."""
     def f(s, h, d):
         m = Mask()
         band(m, (RX, RY), 9, 16, -90, a1, w, taper='none' if a1 >= 270 else 'tail')
         if a1 >= 270:
-            for k in range(drips): drip(m, RX - 6 + k * 4, RY + 15, 2 + (k + seed) % 3 * 2, 0.9)
+            for k in range(drips): drip(m, RX - 6 + k * 4, RY + 15, 2 + (k + seed) % 3 * 2 + (3 if fade_out else 0), 0.9)
         if fade_out:
             for k in range(4): drop(m, RX - 10 + k * 7, RY + 20 + k % 2 * 4, 1.0, 0, 1)
         shade(s, m)
+        if head: x, y = on_ring(a1); glint(s, round(x), round(y), True)
+        if shine is not None:
+            for da in (-8, 0, 8):
+                x, y = on_ring(shine + da, 1.02); put(s, round(x), round(y), 'W')
     return f
 
 
-def flash(s, h, d):
+def collapse(s, h, d):
+    """Nothing came: the ring falls apart into drops."""
+    m = Mask()
+    for k in range(9):
+        x, y = on_ring(k * 40 - 90); drop(m, x, y + 6 + k % 3 * 2, 1.0 + (k % 2) * 0.3, 0, 1)
+    shade(s, m)
+
+
+def caught(s, h, d):
     """Caught: the ring flares white where the blow lands."""
-    ring(360, 2.8)(s, h, d)
-    x, y = RX - 9, RY
-    for ang in range(0, 360, 45):
-        L = 9 if ang % 90 == 0 else 5; q = math.radians(ang)
-        for r in range(2, L): put(s, round(x + math.cos(q) * r), round(y + math.sin(q) * r), 'W' if r < L - 2 else 'S')
-    glint(s, x, y, True)
+    ward_ring(360, 2.8, shine=180)(s, h, d)
+    star(s, RX - 9, RY, 12, 7)
 
 
-def thorns_out(r0, r1, w, spent=False):
-    """The ring bursts out into a crown of thorns; spent: they break off into drops."""
+def shockwave(s, k):
+    """A shockwave going out from the ring: a two-pixel ellipse broken into dashes, white outside, steel inside."""
+    for i in range(720):
+        a = i / 2
+        if a % 40 >= 30: continue
+        for dr, c in ((0, 'W'), (1, 'S')):
+            q = math.radians(a)
+            put(s, round(RX + math.cos(q) * (9 * k - dr)), round(RY + math.sin(q) * (16 * k - dr)), c)
+
+
+def thorns_out(r0, r1, w, shock=None, spent=False):
+    """The ring bursts out into a crown of thorns, with a shockwave ring; spent: they break off into drops."""
     def f(s, h, d):
         m = Mask()
         for k in range(10):
-            a = math.radians(k * 36 + 10); ca, sa = math.cos(a), math.sin(a)
-            p0 = (RX + ca * 9 * r0, RY + sa * 16 * r0); p1 = (RX + ca * 9 * r1, RY + sa * 16 * r1)
+            a = k * 36 + 10; p0, p1 = on_ring(a, r0), on_ring(a, r1)
             if not spent: stroke(m, p0, p1, w, 0.3)
             else: drop(m, p1[0], p1[1] + 3, 1.2, 0, 1)
         shade(s, m)
+        if shock: shockwave(s, shock)
     return f
 
 
 GUARD = dict(arm=(-1, 1), stance=st(5, -6))
+BURST = dict(ext=0, stance=st(8, -8))
 DSPECIAL = [
-    pose(1, 0, -30, ext=-30, stance=st(5, -6), fx=ring(40, 2.4)),                                     # 1 the point draws the ring
-    pose(1, 0, -10, ext=-10, stance=st(5, -6), fx=ring(200, 2.4)),                                    # 2
-    pose(1, -1, 10, **GUARD, fx=ring(360, 2.6, seed=0)),                                              # 3 the ward (counter, key)
-    pose(1, -1, 10, **GUARD, fx=ring(360, 2.6, seed=1)),                                              # 4 (counter)
-    pose(1, -1, 10, **GUARD, fx=ring(360, 1.6, 2, fade_out=True)),                                    # 5 nothing came: it runs down
-    pose(1, 0, 4, arm=(0, 0), stance=st(6, -6), fx=tipdrip(2)),                                       # 6
-    pose(1, -1, 10, **GUARD, fx=flash),                                                               # 7 caught (key)
-    pose(2, 2, 0, ext=0, stance=st(8, -8), flare=18, fx=thorns_out(1.0, 2.2, 2.2)),                   # 8 the ring bursts into thorns (hit, key)
-    pose(2, 2, 0, ext=0, stance=st(8, -8), flare=12, fx=thorns_out(1.6, 2.6, 1.8)),                   # 9 (hit)
-    pose(2, 1, 2, arm=(1, 0), stance=st(7, -7), fx=thorns_out(1.2, 1.7, 1, True)),                    # 10 they break into drops
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                      # 11 back to guard
+    pose(1, 0, -30, ext=-30, stance=st(5, -6), fx=ward_ring(40, 2.4, head=True)),                         # 1 the point draws the ring
+    pose(1, 0, -10, ext=-10, stance=st(5, -6), fx=ward_ring(200, 2.4, head=True)),                        # 2
+    pose(1, -1, 4, ext=4, stance=st(5, -6), fx=ward_ring(320, 2.6, head=True)),                           # 3 nearly closed
+    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 2.6, seed=0, shine=-60)),                                  # 4 the ward (counter loop, key)
+    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 2.6, seed=1, shine=120)),                                  # 5
+    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 1.6, 2, fade_out=True)),                                   # 6 nothing came: it runs down
+    pose(1, 0, 4, arm=(0, 0), stance=st(6, -6), fx=both(collapse, tipdrip(2))),                           # 7 it falls apart
+    pose(1, -1, 10, **GUARD, fx=caught),                                                                  # 8 caught (key)
+    pose(2, 2, 0, **BURST, flare=18, tail=1, fx=thorns_out(1.0, 1.7, 2.2, shock=1.3)),                    # 9 the ring bursts (hit)
+    pose(2, 2, 0, **BURST, flare=20, tail=1, fx=thorns_out(1.0, 2.3, 2.4, shock=1.8)),                    # 10 full (hit, key)
+    pose(2, 2, 0, **BURST, flare=12, fx=thorns_out(1.5, 2.7, 1.8, shock=2.3)),                            # 11
+    pose(2, 1, 2, arm=(1, 0), stance=st(7, -7), fx=thorns_out(1.2, 1.7, 1, spent=True)),                  # 12 they break into drops
+    pose(1, 0, 2, arm=(0, 0), stance=st(6, -6), fx=tipdrip(2)),                                           # 13
+    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                          # 14 back to guard
 ]
 
 LAYERS = ['cape', 'leg-far', 'torso', 'ponytail', 'leg-near', 'head', 'sword', 'arm-near']
@@ -188,19 +351,49 @@ def layer_map(fr):
     return m
 
 
-def projectile(name, size, streak, w=48, h=20, ox=38, oy=10):
-    """The blood bolt in flight: 3 frames, its tail wobbling. Origin at the head (ox, oy)."""
-    saved = K.W, K.H, K.OX, K.OY
-    K.W, K.H, K.OX, K.OY = w, h, 0, 0
-    strip = Image.new('RGBA', (w * 3, h))
-    for f in range(3):
-        im = Image.new('RGBA', (w, h)); m = Mask()
-        stroke(m, (ox - streak, oy + (f - 1)), (ox, oy), 0.6, size); disc(m, ox + 1, oy, size + 0.4)
-        for k in range(3):
-            drop(m, ox - streak - 3 - k * 4, oy + ((k + f) % 3 - 1) * 2, 0.9, 1, 0)
-        shade(im, m); strip.alpha_composite(im, (f * w, 0))
-    K.W, K.H, K.OX, K.OY = saved
-    strip.save(f'{OUT}/{name}_strip3.png'); print(name, 'origin', (ox, oy))
+class small_canvas:
+    """Point tiltkit's put() at a small canvas with no offset (projectile and effect sprites), then put it back."""
+    def __init__(self, w, h): self.size = (w, h)
+    def __enter__(self):
+        self.saved = K.W, K.H, K.OX, K.OY; K.W, K.H = self.size; K.OX = K.OY = 0
+    def __exit__(self, *a): K.W, K.H, K.OX, K.OY = self.saved
+
+
+def projectile(name, size, streak, w, h, ox, oy):
+    """The blood bolt in flight, 4 frames: a shaded teardrop head with a glint, two strands of tail twisting round
+    each other, drops peeling off behind. Origin at the head (ox, oy)."""
+    strip = Image.new('RGBA', (w * 4, h))
+    with small_canvas(w, h):
+        for f in range(4):
+            im = Image.new('RGBA', (w, h)); m = Mask(); ph = f * math.pi / 2
+            wob = math.sin(ph) * size * 0.5
+            disc(m, ox, oy, size)
+            curve(m, [(ox, oy), (ox - streak * 0.35, oy + wob * 0.3), (ox - streak * 0.7, oy - wob * 0.6), (ox - streak, oy + wob)], size * 0.95, 0.5)
+            for k in range(3):
+                drop(m, ox - size - streak - 2 - k * 4 - (f % 2) * 2, oy + ((k + f) % 3 - 1) * 2, 0.9, 1, 0)
+            shade(im, m); glint(im, round(ox + size * 0.2), round(oy - size * 0.4), False)
+            strip.alpha_composite(im, (f * w, 0))
+    strip.save(f'{OUT}/{name}_strip4.png'); print(name, 'origin', (ox, oy))
+
+
+def splash(name, w=48, h=48, ox=24, oy=24):
+    """Blood-splash hit effect, 6 frames: a burst of streaks and drops out from the point of impact, then falling."""
+    strip = Image.new('RGBA', (w * 6, h)); rnd = random.Random(11)
+    rays = [(rnd.uniform(0, 360), rnd.uniform(0.8, 1.2)) for _ in range(9)]
+    with small_canvas(w, h):
+        for f in range(6):
+            im = Image.new('RGBA', (w, h)); m = Mask(); t = (f + 1) / 6
+            if f < 3: disc(m, ox, oy, 4.5 - f * 1.4)
+            for a, sp in rays:
+                q = math.radians(a); r = 4 + 17 * sp * t ** 0.7; fall = 6 * t * t
+                x, y = ox + math.cos(q) * r, oy + math.sin(q) * r + fall
+                if f < 2: stroke(m, (ox + math.cos(q) * r * 0.45, oy + math.sin(q) * r * 0.45), (x, y), 0.6, 1.6 - f * 0.3)
+                elif f < 5: drop(m, x, y, 1.8 if f < 4 else 1.3, math.cos(q) * 0.5, 1)
+                elif sp > 0.95: drop(m, x, y + 2, 1.2, 0, 1)
+            shade(im, m)
+            if f == 0: star(im, ox, oy, 8, 5)
+            strip.alpha_composite(im, (f * w, 0))
+    strip.save(f'{OUT}/{name}_strip6.png'); print(name, 'origin', (ox, oy))
 
 
 if __name__ == '__main__':
@@ -214,5 +407,6 @@ if __name__ == '__main__':
             tx, ty, _, _ = tip_of(fr['_hand'], fr['_deg'], 26); hx, hy = fr['_hand']
             print(f'{name} {n + 1}: tip ({round((tx - 32) * 2)}, {round((ty - 51) * 2)})  hand ({round((hx - 32) * 2)}, {round((hy - 51) * 2)})')
         print(name, len(frames), 'frames')
-    projectile('nspecial_proj', 2.2, 12)
-    projectile('nspecial_proj_big', 3.4, 16, w=56, h=24, ox=44, oy=12)
+    projectile('nspecial_proj', 2.8, 14, 52, 22, 42, 11)
+    projectile('nspecial_proj_big', 4.2, 20, 66, 28, 54, 14)
+    splash('blood_splash')

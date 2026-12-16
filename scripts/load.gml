@@ -51,8 +51,9 @@ sprite_change_offset("uspecial", 56, 99);
 sprite_change_offset("uspecial_hurt", 112, 198);
 sprite_change_offset("dspecial", 56, 99);
 sprite_change_offset("dspecial_hurt", 112, 198);
-sprite_change_offset("nspecial_proj", 38, 10);       // blood bolt: origin at its head
-sprite_change_offset("nspecial_proj_big", 44, 12);
+sprite_change_offset("nspecial_proj", 42, 11);       // blood bolt: origin at its head
+sprite_change_offset("nspecial_proj_big", 54, 14);
+sprite_change_offset("blood_splash", 24, 24);        // blood-splash hit effect, centred
 sprite_change_offset("dattack", 56, 99);
 sprite_change_offset("dattack_hurt", 112, 198);
 sprite_change_offset("fstrong", 56, 99);

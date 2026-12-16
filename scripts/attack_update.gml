@@ -68,7 +68,7 @@ if (attack == AT_NSPECIAL) {
         }
     }
     if (window == 4 && window_timer == 1 && !hitpause) {
-        create_hitbox(AT_NSPECIAL, nspec_big ? 2 : 1, x + 114 * spr_dir, y - 42);
+        create_hitbox(AT_NSPECIAL, nspec_big ? 2 : 1, x + 118 * spr_dir, y - 42);
     }
 }
 

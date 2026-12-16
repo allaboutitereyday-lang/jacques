@@ -30,27 +30,28 @@ def speed(n, kind, t, v):
 MOVES = {
     'nspecial': ('AT_NSPECIAL', 'NSpecial (blood bolt): blade cocked over the shoulder while a bead of blood swells on the point, then '
                  'whipped forward and the bead flies as a bolt. Hold special to charge (window 2); 24+ frames throws the big bolt.', [
-        ((8, 2, 0), []),                                      # 1 blade up, over the shoulder (frames 1-2)
-        ((40, 2, 2), []),                                     # 2 charge: the bead swells (3-4, looped; released early by attack_update)
-        ((4, 1, 4, 'sfx_swipe_medium1', 0), []),              # 3 whips forward (5)
-        ((4, 1, 5), []),                                      # 4 the bolt leaves the point (6): attack_update spawns it
-        ((16, 4, 6), []),                                     # 5 recover (7-10)
+        ((9, 3, 0), []),                                      # 1 blade up, back over the shoulder, cocked (frames 1-3)
+        ((40, 2, 3), []),                                     # 2 charge: the bead swells, blood swirls round it (4-5, looped; released early by attack_update)
+        ((7, 2, 5, 'sfx_swipe_medium1', 4), []),              # 3 leans back, then the swing (6-7)
+        ((4, 1, 7), []),                                      # 4 the bolt tears off the point (8): attack_update spawns it
+        ((20, 5, 8), []),                                     # 5 follow-through, recover (9-13)
     ], [
-        ('bolt', 0, 36, 0, 0, 22, 14, 0, 2, 5, 40, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_medium1'),
-        ('bolt, charged', 0, 36, 0, 0, 30, 22, 0, 2, 9, 40, 7, 0.6, 8, 0.6, 1, 'sfx_blow_heavy1'),
+        ('bolt', 0, 36, 0, 0, 26, 16, 0, 2, 5, 40, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_medium1'),
+        ('bolt, charged', 0, 36, 0, 0, 36, 26, 0, 2, 9, 40, 7, 0.6, 8, 0.6, 1, 'sfx_blow_heavy1'),
     ], {1: ('nspecial_proj', 9, 36), 2: ('nspecial_proj_big', 8, 36)}, []),
 
     'fspecial': ('AT_FSPECIAL', 'FSpecial (blood whip): the blood on the blade lashes out as a long whip and coils back. '
                  'The end of the whip is the tipper.', [
-        ((10, 3, 0), []),                                     # 1 blade up, cocked, blood gathering (frames 1-3)
-        ((3, 1, 3, 'sfx_swipe_heavy1', 0), []),               # 2 brings it down (4)
-        ((8, 3, 4), []),                                      # 3 the whip lashes out to full reach (5-7): hits
-        ((18, 4, 7), []),                                     # 4 coils back, recover (8-11)
+        ((12, 4, 0), []),                                     # 1 blade up, cocked, blood gathering, leans back (frames 1-4)
+        ((3, 1, 4, 'sfx_swipe_heavy1', 0), []),               # 2 the swing (5)
+        ((10, 4, 5), []),                                     # 3 the whip unfurls, cracks at full reach (6-9): hits
+        ((20, 5, 9), []),                                     # 4 snaps back, coils, recover (10-14)
     ], [
-        ('blade', 3, 8, 70, -46, 52, 16, 2, 1, 5, 50, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_weak1'),
-        ('whip, half out', 3, 3, 122, -46, 56, 20, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2'),
-        ('whip, full reach', 3, 5, 140, -46, 88, 22, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2', 3),
-        ('whip end (tipper)', 3, 5, 184, -50, 30, 30, 0, 3, 10, 40, 7.5, 0.8, 9, 0.8, 1, 'sfx_blow_heavy1', 3),
+        ('blade', 3, 10, 70, -46, 52, 16, 2, 1, 5, 50, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_weak1'),
+        ('whip unfurling', 3, 2, 112, -46, 36, 18, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2'),
+        ('whip, half out', 3, 3, 128, -46, 64, 20, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2', 2),
+        ('whip, full reach', 3, 5, 140, -46, 88, 22, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2', 5),
+        ('whip end: the crack (tipper)', 3, 5, 184, -50, 30, 30, 0, 3, 10, 40, 7.5, 0.8, 9, 0.8, 1, 'sfx_blow_heavy1', 5),
     ], {}, []),
 
     'uspecial': ('AT_USPECIAL', 'USpecial (crimson corkscrew): a rising thrust straight up, a ribbon of blood spiralling round him; '
@@ -58,8 +59,8 @@ MOVES = {
         ((6, 2, 0), []),                                      # 1 crouches, blood gathers (frames 1-2)
         ((3, 1, 2, 'sfx_swipe_heavy2', 0), speed(2, 'V', 2, -5)),   # 2 launches (3)
         ((16, 4, 3), speed(3, 'V', 1, -8)),                   # 3 the corkscrew (4-7): rises, hits four times
-        ((6, 2, 7), speed(4, 'V', 2, -3)),                    # 4 the point bursts (8-9): finisher
-        ((14, 1, 9), ['set_window_value(atk, 5, AG_WINDOW_TYPE, 7);']),   # 5 spent: pratfall (10)
+        ((9, 3, 7), speed(4, 'V', 2, -3)),                    # 4 the point bursts, rains back down (8-10): finisher
+        ((14, 2, 10), ['set_window_value(atk, 5, AG_WINDOW_TYPE, 7);']),  # 5 spent: pratfall (11-12)
     ], [
         ('launch', 2, 3, 8, -78, 60, 110, 2, 2, 3, 85, 6, 0, 4, 0, 1, 'sfx_blow_weak1'),
         ('corkscrew 1', 3, 3, 4, -74, 64, 124, 0, 2, 2, 90, 5.5, 0, 3, 0, 2, 'sfx_blow_weak2'),
@@ -72,27 +73,28 @@ MOVES = {
 
     'dspecial': ('AT_DSPECIAL', 'DSpecial (blood ward): draws a ring of blood in the air in front of him. A blow landing on him while '
                  'the ring is up (window 2) is caught (attack_update.gml) and the ring bursts out into thorns.', [
-        ((6, 2, 0), []),                                      # 1 the point draws the ring (frames 1-2)
-        ((16, 2, 2), []),                                     # 2 the ward: counter window (3-4, looped)
-        ((14, 2, 4), []),                                     # 3 nothing came: it runs down (5-6); attack_update ends the move here
-        ((6, 1, 6, 'sfx_parry_success', 0), []),              # 4 caught (7)
-        ((8, 2, 7, 'sfx_swipe_heavy1', 0), []),               # 5 the ring bursts into thorns (8-9): hits
-        ((14, 2, 9), []),                                     # 6 recover (10-11)
+        ((6, 3, 0), []),                                      # 1 the point draws the ring (frames 1-3)
+        ((16, 2, 3), []),                                     # 2 the ward: counter window, a highlight running round it (4-5, looped)
+        ((14, 2, 5), []),                                     # 3 nothing came: it runs down and falls apart (6-7); attack_update ends the move here
+        ((6, 1, 7, 'sfx_parry_success', 0), []),              # 4 caught: the flash (8)
+        ((9, 3, 8, 'sfx_swipe_heavy1', 0), []),               # 5 the ring bursts into thorns, a shockwave going out (9-11): hits
+        ((15, 3, 11), []),                                    # 6 the thorns break into drops, recover (12-14)
     ], [
-        ('thorns burst', 5, 4, 60, -50, 88, 120, 0, 3, 11, 45, 8, 0.9, 10, 0.9, 1, 'sfx_blow_heavy2'),
+        ('thorns burst', 5, 5, 60, -50, 92, 124, 0, 3, 11, 45, 8, 0.9, 10, 0.9, 1, 'sfx_blow_heavy2'),
     ], {}, []),
 }
 
 for name, (atk, doc, wins, hbs, projs, extra) in MOVES.items():
     out = [f'// Jacques - {doc}', '// Generated by tools/gen_specials.py; edit the table there.', f'var atk = {atk};', '',
            'set_attack_value(atk, AG_CATEGORY, 2);', f'set_attack_value(atk, AG_SPRITE, sprite_get("{name}"));',
-           f'set_attack_value(atk, AG_HURTBOX_SPRITE, sprite_get("{name}_hurt"));', f'set_attack_value(atk, AG_NUM_WINDOWS, {len(wins)});'] + extra + ['']
+           f'set_attack_value(atk, AG_HURTBOX_SPRITE, sprite_get("{name}_hurt"));', f'set_attack_value(atk, AG_NUM_WINDOWS, {len(wins)});'] + extra + [
+           'var splash = hit_fx_create(sprite_get("blood_splash"), 24);   // blood-splash hit effect (as Kiryu does his)', '']
     for n, (w, more) in enumerate(wins, 1):
         out += [window('atk', n, *w)] + more + ['']
     out += [f'set_num_hitboxes(atk, {len(hbs)});', '']
     for n, h in enumerate(hbs, 1):
-        out.append(hitbox('atk', n, *h))
-        if n in projs: out.append(proj('atk', n, *projs[n]))
+        out.append(hitbox('atk', n, *h)); out.append(f'set_hitbox_value(atk, {n}, HG_VISUAL_EFFECT, splash);')
+        if n in projs: out += [proj('atk', n, *projs[n]), f'set_hitbox_value(atk, {n}, HG_PROJECTILE_DESTROY_EFFECT, splash);']
         out.append('')
     open(os.path.join(ROOT, 'scripts', 'attacks', f'{name}.gml'), 'w', newline='\n').write('\n'.join(out))
     print(name, len(wins), 'windows,', len(hbs), 'hitboxes,', sum(w[0][1] for w in wins), 'anim frames')
