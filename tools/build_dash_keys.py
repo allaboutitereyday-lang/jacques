@@ -181,19 +181,53 @@ LEGS = {
     (42, 38, "AMLLCCA"), (43, 39, "AMLLCA"), (44, 39, "AMLLCA"), (45, 39, "AMLLCA"),
     (46, 40, "AMLLCA"), (47, 40, "AMLLCA"), (48, 40, "AMLLCA"), (49, 40, "AMLLLCCA"),
     (50, 40, "AMMLLLLCA"), (51, 40, "AAAAAAAAA")],
-  'far': [
-    (38, 28, "AMMMLLLA"), (39, 27, "AMMMLLLA"), (40, 26, "AMMMLLLA"), (41, 25, "AMMMLLLA"),
-    (42, 24, "AMMMLLLA"), (43, 23, "AMMMLLLA"), (44, 16, "AAAAAAAAMMMLLA"),
-    (45, 15, "ALMMMMMMMMMMLA"), (46, 15, "ALMMMMMMMMMMA"), (47, 16, "AAAAAAAAAAAA")]},
+  'far': [  # thigh back-down to knee, shin folds up behind, heel kicked toward the seat
+    (37, 17, "AAA"),
+    (38, 16, "ALLMA..........AMMMLA"),
+    (39, 16, "ALMMMA........AMMMLA"),
+    (40, 17, "AMMMMA.......AMMMLA"),
+    (41, 18, "AMMMMA.....AMMMLA"),
+    (42, 19, "AMMMMA...AMMMLA"),
+    (43, 20, "AMMMMAAAMMMMLA"),
+    (44, 21, "AMMMMMMMMMMA"),
+    (45, 22, "AAAAAAAAAA")]},
  'flight': {'near': [
     (37, 33, "AMLLCCA"), (38, 33, "AMLLLLCCCCCA"), (39, 33, "AMLLLLLLCCCCA"), (40, 34, "AMMMMMMLLCCA"),
     (41, 35, "AAAAAAMLLCA"), (42, 40, "AMLLCA"), (43, 40, "AMLLCA"), (44, 39, "AMLLCA"),
     (45, 39, "AMLLCA"), (46, 39, "AMLLLCCA"), (47, 39, "AMMLLLLCA"), (48, 39, "AAAAAAAAA")],
-  'far': [
-    (37, 29, "AMMMLA"), (38, 27, "AMMMMLLA"), (39, 25, "AMMMMLLLA"), (40, 23, "AMMMMLLLA"),
-    (41, 21, "AMMMMLLLA"), (42, 19, "AMMMMLLLA"), (43, 17, "AMMMMLLLA"), (44, 15, "ALMMMLLLA"),
-    (45, 14, "ALMMMMMMA"), (46, 14, "AAAAAAAA")]},
+  'far': [  # thigh trails back, slight knee bend, shin and foot trail with toes down
+    (37, 29, "AMMMMA"),
+    (38, 28, "AMMMMLA"),
+    (39, 27, "AMMMMLA"),
+    (40, 26, "AMMMMLA"),
+    (41, 25, "AMMMMLA"),
+    (42, 24, "AMMMMLA"),
+    (43, 19, "AAAAAMMMMLA"),
+    (44, 18, "ALMMMMMMMMA"),
+    (45, 17, "ALMMMMMMMAA"),
+    (46, 16, "ALMMAAAAAA"),
+    (47, 16, "ALMA"),
+    (48, 16, "AAAA")]},
 }
+
+
+def thicken(spec):
+    """Widen every run by 1px on its left so the far leg matches the near leg's fill width."""
+    out = []
+    for y, x0, st in spec:
+        segs, i = [], 0
+        while i < len(st):
+            if st[i] == '.':
+                i += 1; continue
+            j = i
+            while j < len(st) and st[j] != '.':
+                j += 1
+            seg = st[i:j]
+            seg = (seg[0] + seg[1] + seg[1:]) if len(seg) > 2 and set(seg) != {'A'} else 'A' + seg
+            segs.append((x0 + i - 1, seg)); i = j
+        for sx, seg in segs:
+            out.append((y, sx, seg))
+    return out
 
 
 def sword2(dy):
@@ -214,7 +248,7 @@ order = ['cape', 'legfar', 'torso', 'ponytail', 'legs', 'head', 'sword', 'arm']
 sheet = Image.new('RGBA', (W * len(keys), H), (110, 112, 128, 255))
 for n, (name, dy) in enumerate(keys.items()):
     layers = {'cape': cape(dy), 'torso': rows(blank(), TORSO, dy), 'ponytail': ponytail(dy),
-              'legfar': rows(blank(), LEGS[name]['far']), 'legs': rows(blank(), LEGS[name]['near']),
+              'legfar': rows(blank(), thicken(LEGS[name]['far'])), 'legs': rows(blank(), LEGS[name]['near']),
               'head': shift(head, 8, dy), 'sword': sword2(dy), 'arm': rows(blank(), ARM, dy)}
     comp = blank()
     for l in order:
