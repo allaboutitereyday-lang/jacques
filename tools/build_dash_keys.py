@@ -134,14 +134,88 @@ def sword(dy):
     return img
 
 
-torso = Image.open(LDIR + '/L_torso.png').convert('RGBA')
+
+def rows(img, spec, dy=0):
+    """spec: list of (y, x0, string) - one painted run per row."""
+    for y, x0, st in spec:
+        for i, ch in enumerate(st):
+            if ch in P:
+                img.putpixel((x0 + i, y + dy), P[ch] + (255,))
+    return img
+
+
+TORSO = [  # leaned coat, shoulders forward; y is for flight (dy=0)
+    (24, 35, "AAAAAAAAAA"),
+    (25, 34, "AMMLLLOrOCCA"),
+    (26, 33, "AMMLLLOrOLCCA"),
+    (27, 33, "AMMMLLOXOLCA"),
+    (28, 32, "AMMMLLOLOLLCA"),
+    (29, 31, "AMMMLLOLOLLCA"),
+    (30, 31, "AMMMLLOLOLLCA"),
+    (31, 30, "AMMMLLOLOLLCA"),
+    (32, 29, "AMMMLLOLOLLCA"),
+    (33, 29, "AMMMLLOLOLLLA"),
+    (34, 28, "AONNNOOGOOOOA"),
+    (35, 27, "AMMMMLLLLLLLLA"),
+    (36, 27, "AAAAAAAAAAAAAA"),
+]
+ARM = [  # thick sword arm swept back, 4px fill + outline (idle arm thickness)
+    (25, 41, "AAAAA"),
+    (26, 40, "ALLCCA"),
+    (27, 39, "AMLLCA"),
+    (28, 38, "AMLLCA"),
+    (29, 37, "AMLLCA"),
+    (30, 36, "AMLLCA"),
+    (31, 35, "AMLLCA"),
+    (32, 34, "AMLLCA"),
+    (33, 33, "AMLLCA"),
+    (34, 32, "AMLLCA"),
+    (35, 31, "ANOOGA"),
+    (36, 30, "ANOOGGA"),
+    (37, 30, "ANNOOA"),
+    (38, 31, "AAAA"),
+]
+LEGS = {
+ 'contact': {'near': [
+    (38, 34, "AMLLCCA"), (39, 35, "AMLLCCA"), (40, 36, "AMLLCCA"), (41, 37, "AMLLCCA"),
+    (42, 38, "AMLLCCA"), (43, 39, "AMLLCA"), (44, 39, "AMLLCA"), (45, 39, "AMLLCA"),
+    (46, 40, "AMLLCA"), (47, 40, "AMLLCA"), (48, 40, "AMLLCA"), (49, 40, "AMLLLCCA"),
+    (50, 40, "AMMLLLLCA"), (51, 40, "AAAAAAAAA")],
+  'far': [
+    (38, 28, "AMMMLLLA"), (39, 27, "AMMMLLLA"), (40, 26, "AMMMLLLA"), (41, 25, "AMMMLLLA"),
+    (42, 24, "AMMMLLLA"), (43, 23, "AMMMLLLA"), (44, 16, "AAAAAAAAMMMLLA"),
+    (45, 15, "ALMMMMMMMMMMLA"), (46, 15, "ALMMMMMMMMMMA"), (47, 16, "AAAAAAAAAAAA")]},
+ 'flight': {'near': [
+    (37, 33, "AMLLCCA"), (38, 33, "AMLLLLCCCCCA"), (39, 33, "AMLLLLLLCCCCA"), (40, 34, "AMMMMMMLLCCA"),
+    (41, 35, "AAAAAAMLLCA"), (42, 40, "AMLLCA"), (43, 40, "AMLLCA"), (44, 39, "AMLLCA"),
+    (45, 39, "AMLLCA"), (46, 39, "AMLLLCCA"), (47, 39, "AMMLLLLCA"), (48, 39, "AAAAAAAAA")],
+  'far': [
+    (37, 29, "AMMMLA"), (38, 27, "AMMMMLLA"), (39, 25, "AMMMMLLLA"), (40, 23, "AMMMMLLLA"),
+    (41, 21, "AMMMMLLLA"), (42, 19, "AMMMMLLLA"), (43, 17, "AMMMMLLLA"), (44, 15, "ALMMMLLLA"),
+    (45, 14, "ALMMMMMMA"), (46, 14, "AAAAAAAA")]},
+}
+
+
+def sword2(dy):
+    dy += 2; img = blank(); d = ImageDraw.Draw(img)
+    d.line([(28, 35 + dy), (5, 42 + dy)], fill=P['W'] + (255,))
+    d.line([(28, 36 + dy), (4, 43 + dy)], fill=P['S'] + (255,))
+    d.line([(28, 37 + dy), (4, 44 + dy)], fill=P['A'] + (255,))
+    for (x, y, c) in [(5, 43, 'A'), (6, 42, 'A'), (10, 42, 'r'), (11, 41, 'r'), (13, 41, 'r'), (12, 41, 'R'),
+                      (31, 32, 'A'), (31, 33, 'W'), (31, 34, 'S'), (31, 35, 'S'), (31, 36, 'T'), (31, 37, 'T'),
+                      (31, 38, 'A'), (30, 33, 'A'), (30, 38, 'A')]:
+        img.putpixel((x - 2, y + dy), P[c] + (255,))
+    return img
+
+
 head = Image.open(LDIR + '/L_head.png').convert('RGBA')
-keys = {'contact': (0, 1), 'flight': (3, 0)}
-order = ['cape', 'torso', 'ponytail', 'legs', 'head', 'sword', 'arm']
+keys = {'contact': 1, 'flight': 0}
+order = ['cape', 'legfar', 'torso', 'ponytail', 'legs', 'head', 'sword', 'arm']
 sheet = Image.new('RGBA', (W * len(keys), H), (110, 112, 128, 255))
-for n, (name, (kf, dy)) in enumerate(keys.items()):
-    layers = {'cape': cape(dy), 'torso': lean(torso, 3, 0.3, 36, dy), 'ponytail': ponytail(dy),
-              'legs': legs(kf, 0), 'head': shift(head, 8, 1 + dy), 'sword': sword(dy), 'arm': arm(dy)}
+for n, (name, dy) in enumerate(keys.items()):
+    layers = {'cape': cape(dy), 'torso': rows(blank(), TORSO, dy), 'ponytail': ponytail(dy),
+              'legfar': rows(blank(), LEGS[name]['far']), 'legs': rows(blank(), LEGS[name]['near']),
+              'head': shift(head, 8, dy), 'sword': sword2(dy), 'arm': rows(blank(), ARM, dy)}
     comp = blank()
     for l in order:
         layers[l].save(f'{OUT}/{name}_{l}.png'); comp.alpha_composite(layers[l])
