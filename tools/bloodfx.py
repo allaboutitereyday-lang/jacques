@@ -42,7 +42,7 @@ def band(m, c, rx, ry, a0, a1, w, taper='both', inward=True):
     n = max(8, int(abs(a1 - a0) * max(rx, ry) / 25))
     for i in range(n + 1):
         t = i / n; a = math.radians(a0 + (a1 - a0) * t)
-        k = math.sin(math.pi * t) ** 0.6 if taper == 'both' else t ** 0.7
+        k = 1.0 if taper == 'none' else math.sin(math.pi * t) ** 0.6 if taper == 'both' else t ** 0.7
         th = max(0.5, w * k)
         for j in range(int(th * 2) + 1):
             off = j / 2 * (-1 if inward else 1)
