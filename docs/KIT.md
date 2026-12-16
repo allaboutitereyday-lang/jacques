@@ -26,7 +26,7 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Ftilt | Coupé: high crescent cut, then a level thrust | Two hits; the thrust has T at max range |
 | Utilt | Overhead arc flourish, front to back | Anti-air, T at arc apex |
 | Dtilt | Crouching low lunge at the shins | Fast, low profile, T |
-| Dattack | Flèche (running lunge) | Crosses up on whiff, T |
+| Dattack | Flèche: running leap, back leg swinging past the front, arm dead straight | T on the point; the speed carries him through on a whiff |
 | Fstrong | Blood lance: lunges and flings the blood off the blade as a spear | Kill move; the lance is the T and reaches past the blade |
 | Ustrong | Crimson geyser: salute charge, thrust up, blood erupts off the point | Kill move; the geyser is the T; the rising thrust catches grounded foes |
 | Dstrong | Blood thorns: stabs down, blood pools out both sides and erupts into thorns | Hits both sides, front stronger, covers rolls |

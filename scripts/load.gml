@@ -42,7 +42,9 @@ sprite_change_offset("uair", 56, 75);
 sprite_change_offset("uair_hurt", 112, 150);
 sprite_change_offset("dair", 56, 75);
 sprite_change_offset("dair_hurt", 112, 150);
-// strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+// dash attack and strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+sprite_change_offset("dattack", 56, 99);
+sprite_change_offset("dattack_hurt", 112, 198);
 sprite_change_offset("fstrong", 56, 99);
 sprite_change_offset("fstrong_hurt", 112, 198);
 sprite_change_offset("ustrong", 56, 99);
