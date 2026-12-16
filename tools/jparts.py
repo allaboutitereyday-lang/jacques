@@ -43,11 +43,18 @@ def sword(hand, deg, length=26):
     for t in range(2, length + 1):
         p = (round(hand[0] + ux * t), round(hand[1] + uy * t))
         if p not in blade: blade.append(p)
+    ox, oy = (1, 0) if abs(uy) > abs(ux) else (0, 1)                   # steel and outline sit beside a steep blade, under a flat one
+    bset = set(blade)
     for n, (x, y) in enumerate(blade):
-        put(x, y, 'r' if len(blade) - 8 <= n <= len(blade) - 6 else 'W'); put(x, y + 1, 'S')
+        put(x, y, 'r' if len(blade) - 8 <= n <= len(blade) - 6 else 'W')
     for x, y in blade:
-        if y + 2 < H and px[x, y + 2][3] == 0: put(x, y + 2, 'A')
-    tx, ty = blade[-1]; put(tx + 1, ty, 'A'); put(tx + 1, ty + 1, 'A')
+        if (x + ox, y + oy) not in bset: put(x + ox, y + oy, 'S')
+    for x, y in blade:
+        q = (x + 2 * ox, y + 2 * oy)
+        if q not in bset and 0 <= q[0] < W and 0 <= q[1] < H and px[q][3] == 0: put(*q, 'A')
+    tx, ty = blade[-1]
+    if ox: put(tx, ty - 1, 'A'); put(tx + 1, ty - 1, 'A')
+    else: put(tx + 1, ty, 'A'); put(tx + 1, ty + 1, 'A')
     gx, gy = round(hand[0] + ux), round(hand[1] + uy)
     for s in (-3, -2, -1, 0, 1, 2, 3):
         x, y = round(gx - uy * s), round(gy + ux * s)
@@ -68,3 +75,19 @@ def save_frames(frames, out, prefix, crop=(4, 4, 76, 54), scale=4):
             fr[l].save(f'{out}/{prefix}{n + 1}_{l}.png'); comp.alpha_composite(fr[l])
         comp.save(f'{out}/{prefix}{n + 1}.png'); z.alpha_composite(comp.crop(crop), (n * cw, 0))
     z.resize((z.width * scale, z.height * scale), Image.NEAREST).save(f'{out}/strip.png')
+
+
+def glint(im, x, y, big=True):
+    """A four-point sparkle where steel meets steel: white star, steel tips, dark rim so it reads on any background."""
+    px = im.load()
+    arm = 3 if big else 2
+    star = {(0, 0): 'W', (1, 1): 'W', (-1, -1): 'W', (1, -1): 'W', (-1, 1): 'W'} if big else {(0, 0): 'W'}
+    for k in range(1, arm + 1):
+        for d in ((k, 0), (-k, 0), (0, k), (0, -k)): star[d] = 'W' if k < arm else 'S'
+    for (dx, dy) in list(star):
+        for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + dx + ex, y + dy + ey)
+            if (dx + ex, dy + ey) not in star and 0 <= q[0] < W and 0 <= q[1] < H and px[q][3] == 0: px[q] = C['A'] + (255,)
+    for (dx, dy), c in star.items():
+        if 0 <= x + dx < W and 0 <= y + dy < H: px[x + dx, y + dy] = C[c] + (255,)
+    return im
