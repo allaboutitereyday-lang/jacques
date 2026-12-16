@@ -72,7 +72,7 @@ if (attack == AT_NSPECIAL) {
     }
 }
 
-// DSpecial (blood ward): while the ring is up (window 2) he cannot be hit; an enemy hitbox touching his hurtbox is
+// DSpecial (blood ward): while he paints the ring and holds it (window 2) he cannot be hit; an enemy hitbox touching his hurtbox is
 // caught and the ring bursts (window 4 on). Nothing caught: the ring runs down (window 3) and the move ends there.
 if (attack == AT_DSPECIAL) {
     if (window == 2 || window == 4 || (window == 5 && window_timer < 4)) {

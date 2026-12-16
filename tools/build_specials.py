@@ -254,28 +254,66 @@ USPECIAL = [
 
 
 # ---- DSpecial: blood ward ----
-RX, RY = 62, 26   # the ring's centre (builder px)
+# The ring hangs on the point: centred where the blade tip rests in his guard. He paints it with the point, slowly,
+# like a brush flourish: the point really travels round the ring, touching down at the top with a blob, the stroke
+# swelling toward the head and dripping as it ages; then the point goes back to the centre and holds it there.
+RX, RY = 72, 30          # the ring's centre = where the point rests in the ward (builder px)
+RW, RH = 6, 12           # the ring's half-width and half-height (seen a little edge-on)
+DRAW = [-90 + 60 * k for k in range(7)]   # where the point is on each painting frame: from the top, clockwise
 
 
 def on_ring(a, k=1.0):
-    q = math.radians(a); return RX + math.cos(q) * 9 * k, RY + math.sin(q) * 16 * k
+    q = math.radians(a); return RX + math.cos(q) * RW * k, RY + math.sin(q) * RH * k
 
 
-def ward_ring(a1, w=2.6, drips=4, seed=0, fade_out=False, head=False, shine=None):
-    """The ring of blood he draws in the air in front of him, from the top round to a1 degrees. head: a bright glint
-    where the point is drawing it; shine: angle of a highlight travelling round the finished ring."""
+_prev = [0, 10]
+
+
+def aim(P, dy=1, lean=0, reset=False):
+    """Arm angle, blade angle and blade length that put the point on P, as a wrist flourish: the straight arm stays
+    within a narrow range (reach 15 to the hand), the blade may foreshorten (15-26: the point tipping toward us) as the point circles, and
+    each frame stays close to the last one aimed."""
+    if reset: _prev[:] = [0, 10]
+    sh = (37 + lean // 2, 26 + dy); best = None
+    for ext in range(-25, 26):
+        a = math.radians(ext); hx, hy = sh[0] + math.cos(a) * 15, sh[1] + math.sin(a) * 15 + math.cos(a) * 0.5
+        dist = math.hypot(P[0] - hx, P[1] - hy); deg = math.degrees(math.atan2(P[1] - hy, P[0] - hx))
+        if abs(deg) > 60: continue
+        L = min(26, max(15, dist)); err = abs(dist - L)
+        cost = err * 10 + abs(ext - _prev[0]) * 0.06 + abs(deg - _prev[1]) * 0.03 + (26 - L) * 0.3
+        if best is None or cost < best[0]: best = (cost, ext, round(deg), round(L))
+    _prev[:] = [best[1], best[2]]
+    return best[1], best[2], best[3]
+
+
+def paint(a1, w=2.6, age=0):
+    """The ring as painted so far, from the top round to a1: a blob where the brush touched down, the stroke thin at
+    the start and swelling toward the head (the point), drips hanging off the older part, a flick of spray at the head."""
+    def f(s, h, d):
+        m = Mask(); x0, y0 = on_ring(-90); disc(m, x0, y0, 1.8)
+        if a1 > -90:
+            band(m, (RX, RY), RW, RH, -90, a1, w, taper='tail')
+            hx, hy = on_ring(a1); disc(m, hx, hy, w * 0.75)
+            for k, a in enumerate((0, 60, 120)):
+                if a1 - a > 70: x, y = on_ring(a); drip(m, x, y + 2, 2 + (age + k) % 3, 0.9)
+            q = math.radians(a1 + 90); spray(m, hx + math.cos(q) * 2, hy + math.sin(q) * 2, math.degrees(q), 40, 3, 5, 31 + age, 0.9)
+        shade(s, m)
+        hx, hy = on_ring(a1); glint(s, round(hx), round(hy), True)
+    return f
+
+
+def ward_ring(w=2.6, drips=3, seed=0, fade_out=False, shine=None):
+    """The finished ring: even all round, drips hanging off its lower half; shine: a highlight running round it."""
     def f(s, h, d):
         m = Mask()
-        band(m, (RX, RY), 9, 16, -90, a1, w, taper='none' if a1 >= 270 else 'tail')
-        if a1 >= 270:
-            for k in range(drips): drip(m, RX - 6 + k * 4, RY + 15, 2 + (k + seed) % 3 * 2 + (3 if fade_out else 0), 0.9)
+        band(m, (RX, RY), RW, RH, -90, 270, w, taper='none')
+        for k in range(drips): drip(m, RX - 4 + k * 4, RY + RH - 1, 2 + (k + seed) % 3 * 2 + (3 if fade_out else 0), 0.9)
         if fade_out:
-            for k in range(4): drop(m, RX - 10 + k * 7, RY + 20 + k % 2 * 4, 1.0, 0, 1)
+            for k in range(4): drop(m, RX - 8 + k * 6, RY + RH + 5 + k % 2 * 4, 1.0, 0, 1)
         shade(s, m)
-        if head: x, y = on_ring(a1); glint(s, round(x), round(y), True)
         if shine is not None:
             for da in (-8, 0, 8):
-                x, y = on_ring(shine + da, 1.02); put(s, round(x), round(y), 'W')
+                x, y = on_ring(shine + da, 1.05); put(s, round(x), round(y), 'W')
     return f
 
 
@@ -288,9 +326,9 @@ def collapse(s, h, d):
 
 
 def caught(s, h, d):
-    """Caught: the ring flares white where the blow lands."""
-    ward_ring(360, 2.8, shine=180)(s, h, d)
-    star(s, RX - 9, RY, 12, 7)
+    """Caught: the ring flares white round the point."""
+    ward_ring(2.8, shine=180)(s, h, d)
+    star(s, RX, RY, 12, 7)
 
 
 def shockwave(s, k):
@@ -300,7 +338,7 @@ def shockwave(s, k):
         if a % 40 >= 30: continue
         for dr, c in ((0, 'W'), (1, 'S')):
             q = math.radians(a)
-            put(s, round(RX + math.cos(q) * (9 * k - dr)), round(RY + math.sin(q) * (16 * k - dr)), c)
+            put(s, round(RX + math.cos(q) * (RW * k - dr)), round(RY + math.sin(q) * (RH * k - dr)), c)
 
 
 def thorns_out(r0, r1, w, shock=None, spent=False):
@@ -316,23 +354,28 @@ def thorns_out(r0, r1, w, shock=None, spent=False):
     return f
 
 
-GUARD = dict(arm=(-1, 1), stance=st(5, -6))
-BURST = dict(ext=0, stance=st(8, -8))
+def at(P, dy=1, lean=0, reset=False, **kw):
+    """A pose with the point on P."""
+    ext, deg, L = aim(P, dy, lean, reset); return pose(dy, lean, deg, ext=ext, stance=st(5, -6), sword_len=L, **kw)
+
+
+HOLD = dict(dy=1, lean=0)
 DSPECIAL = [
-    pose(1, 0, -30, ext=-30, stance=st(5, -6), fx=ward_ring(40, 2.4, head=True)),                         # 1 the point draws the ring
-    pose(1, 0, -10, ext=-10, stance=st(5, -6), fx=ward_ring(200, 2.4, head=True)),                        # 2
-    pose(1, -1, 4, ext=4, stance=st(5, -6), fx=ward_ring(320, 2.6, head=True)),                           # 3 nearly closed
-    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 2.6, seed=0, shine=-60)),                                  # 4 the ward (counter loop, key)
-    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 2.6, seed=1, shine=120)),                                  # 5
-    pose(1, -1, 10, **GUARD, fx=ward_ring(360, 1.6, 2, fade_out=True)),                                   # 6 nothing came: it runs down
-    pose(1, 0, 4, arm=(0, 0), stance=st(6, -6), fx=both(collapse, tipdrip(2))),                           # 7 it falls apart
-    pose(1, -1, 10, **GUARD, fx=caught),                                                                  # 8 caught (key)
-    pose(2, 2, 0, **BURST, flare=18, tail=1, fx=thorns_out(1.0, 1.7, 2.2, shock=1.3)),                    # 9 the ring bursts (hit)
-    pose(2, 2, 0, **BURST, flare=20, tail=1, fx=thorns_out(1.0, 2.3, 2.4, shock=1.8)),                    # 10 full (hit, key)
-    pose(2, 2, 0, **BURST, flare=12, fx=thorns_out(1.5, 2.7, 1.8, shock=2.3)),                            # 11
-    pose(2, 1, 2, arm=(1, 0), stance=st(7, -7), fx=thorns_out(1.2, 1.7, 1, spent=True)),                  # 12 they break into drops
-    pose(1, 0, 2, arm=(0, 0), stance=st(6, -6), fx=tipdrip(2)),                                           # 13
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                          # 14 back to guard
+    at(on_ring(-90), reset=True, fx=paint(-90)),                                                          # 1 the point touches down at the top
+] + [
+    at(on_ring(a), fx=paint(a, age=k), flare=4 * (k % 2)) for k, a in enumerate(DRAW[1:], 1)              # 2-7 paints the ring round (counter)
+] + [
+    at((RX, RY), fx=ward_ring(seed=0, shine=-60)),                                                        # 8 the point goes to the centre: the ward (counter, key)
+    at((RX, RY), fx=ward_ring(seed=1, shine=120)),                                                        # 9 nothing came yet
+    at((RX, RY), fx=ward_ring(1.6, 2, fade_out=True)),                                                    # 10 it runs down
+    pose(1, 0, 4, arm=(0, 0), stance=st(6, -6), fx=both(collapse, tipdrip(2))),                           # 11 it falls apart
+    at((RX, RY), fx=caught),                                                                              # 12 caught (key)
+    at((RX + 4, RY), dy=2, lean=2, flare=18, tail=1, fx=thorns_out(1.0, 1.7, 2.2, shock=1.3)),            # 13 the ring bursts (hit)
+    at((RX + 6, RY), dy=2, lean=2, flare=20, tail=1, fx=thorns_out(1.0, 2.3, 2.4, shock=1.8)),            # 14 full (hit, key)
+    at((RX + 6, RY), dy=2, lean=2, flare=12, fx=thorns_out(1.5, 2.7, 1.8, shock=2.3)),                    # 15
+    pose(2, 1, 2, arm=(1, 0), stance=st(7, -7), fx=thorns_out(1.2, 1.7, 1, spent=True)),                  # 16 they break into drops
+    pose(1, 0, 2, arm=(0, 0), stance=st(6, -6), fx=tipdrip(2)),                                           # 17
+    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                          # 18 back to guard
 ]
 
 LAYERS = ['cape', 'leg-far', 'torso', 'ponytail', 'leg-near', 'head', 'sword', 'arm-near']

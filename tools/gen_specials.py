@@ -71,16 +71,17 @@ MOVES = {
         ('blade', 4, 4, 12, -120, 26, 64, 2, 2, 5, 80, 7, 0.7, 7, 0.6, 6, 'sfx_blow_medium1'),
     ], {}, ['set_attack_value(atk, AG_OFF_LEDGE, 1);']),
 
-    'dspecial': ('AT_DSPECIAL', 'DSpecial (blood ward): draws a ring of blood in the air in front of him. A blow landing on him while '
+    'dspecial': ('AT_DSPECIAL', 'DSpecial (blood ward): paints a ring of blood in the air with the point, like a brush flourish, and holds it on the point. A blow landing on him while '
                  'the ring is up (window 2) is caught (attack_update.gml) and the ring bursts out into thorns.', [
-        ((6, 3, 0), []),                                      # 1 the point draws the ring (frames 1-3)
-        ((16, 2, 3), []),                                     # 2 the ward: counter window, a highlight running round it (4-5, looped)
-        ((14, 2, 5), []),                                     # 3 nothing came: it runs down and falls apart (6-7); attack_update ends the move here
-        ((6, 1, 7, 'sfx_parry_success', 0), []),              # 4 caught: the flash (8)
-        ((9, 3, 8, 'sfx_swipe_heavy1', 0), []),               # 5 the ring bursts into thorns, a shockwave going out (9-11): hits
-        ((15, 3, 11), []),                                    # 6 the thorns break into drops, recover (12-14)
+        ((4, 1, 0), []),                                      # 1 the point touches down at the top of the ring (frame 1)
+        ((24, 8, 1), []),                                     # 2 the ward: he paints the ring round with the point, slowly, then holds it
+                                                              #   on the point (2-9). Counter: active all through the painting
+        ((14, 2, 9), []),                                     # 3 nothing came: it runs down and falls apart (10-11); attack_update ends the move here
+        ((6, 1, 11, 'sfx_parry_success', 0), []),             # 4 caught: the flash (12)
+        ((9, 3, 12, 'sfx_swipe_heavy1', 0), []),              # 5 the ring bursts into thorns, a shockwave going out (13-15): hits
+        ((15, 3, 15), []),                                    # 6 the thorns break into drops, recover (16-18)
     ], [
-        ('thorns burst', 5, 5, 60, -50, 92, 124, 0, 3, 11, 45, 8, 0.9, 10, 0.9, 1, 'sfx_blow_heavy2'),
+        ('thorns burst', 5, 5, 80, -42, 72, 124, 0, 3, 11, 45, 8, 0.9, 10, 0.9, 1, 'sfx_blow_heavy2'),
     ], {}, []),
 }
 
