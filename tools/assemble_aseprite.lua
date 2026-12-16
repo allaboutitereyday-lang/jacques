@@ -31,9 +31,9 @@ for i = 1, n do
     end
   end
 end
--- origin cross on the guides layer at (32, H-5): the ground row
+-- origin cross on the guides layer (default (32, H-5); pass ox/oy for other canvases)
 local g = Image(W, H, ColorMode.RGB)
-local ox, oy = 32, H - 5
+local ox, oy = tonumber(p.ox) or 32, tonumber(p.oy) or (H - 5)
 for d = -2, 2 do
   g:drawPixel(ox + d, oy, Color { r = 0, g = 255, b = 255, a = 255 })
   g:drawPixel(ox, oy + d, Color { r = 0, g = 255, b = 255, a = 255 })

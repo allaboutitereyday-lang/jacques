@@ -31,6 +31,17 @@ sprite_change_offset("utilt", 32, 75);
 sprite_change_offset("utilt_hurt", 64, 150);
 sprite_change_offset("dtilt", 32, 75);
 sprite_change_offset("dtilt_hurt", 64, 150);
+// aerials: 136x96 canvas with 24 px more room behind him, so the origin sits at (56,75)
+sprite_change_offset("nair", 56, 75);
+sprite_change_offset("nair_hurt", 112, 150);
+sprite_change_offset("fair", 56, 75);
+sprite_change_offset("fair_hurt", 112, 150);
+sprite_change_offset("bair", 56, 75);
+sprite_change_offset("bair_hurt", 112, 150);
+sprite_change_offset("uair", 56, 75);
+sprite_change_offset("uair_hurt", 112, 150);
+sprite_change_offset("dair", 56, 75);
+sprite_change_offset("dair_hurt", 112, 150);
 sprite_change_offset("plat", 32, 51);
 // hurtboxes are not shrunk by small_sprites: they are drawn at 2x, so their offsets are 2x the sprite origin
 sprite_change_offset("hurtbox", 23, 77);

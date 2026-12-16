@@ -30,11 +30,11 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Fstrong | Grand lunge | Longest T in the kit, kill move |
 | Ustrong | Rising salute thrust | Vertical T, kill move |
 | Dstrong | Cape sweep both sides | No T; cape hitbox, covers rolls |
-| Nair | Cape spin | Multi-hit, no T, combo starter |
-| Fair | Aerial thrust | Main spacing aerial, T |
-| Bair | Backhand cut | Fast, strong, T |
-| Uair | Upward thrust | T juggles |
-| Dair | Downward stab | T spikes, sour pops up |
+| Nair | Blade pirouette: one turn with the rapier held flat, then a flick | Four light spin hits and a finisher, no T, combo starter |
+| Fair | Flying lunge: body long and flat, arm dead straight | Main spacing aerial, T on the point |
+| Bair | Backhand cut: crescent behind him, legs kick forward | Fast, strong, T at the end of the cut |
+| Uair | Overhead arc: point sweeps front, over the head, to behind | Wide juggle, T at the apex |
+| Dair | Diagonal stab: leans over, stabs down and forward | T spikes at an angle, blade pops up |
 
 ## Specials
 - **NSpecial — Saignée:** chargeable lunge. Empowered (−50): a blood crescent flies from the tip (short-range projectile).
