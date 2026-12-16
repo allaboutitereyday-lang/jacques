@@ -5,7 +5,7 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 
 ## Scale & art (matches Kiryu)
 - `small_sprites = 1` (drawn 1x, shown 2x). Jacques ~38px tall (Kiryu ~35): taller, slimmer, longer legs.
-- Movement canvas `80×56`, origin `(36, 51)`. Attack canvas `128×64`, origin `(48, 59)` (room for the rapier).
+- Movement canvas `80×56`, origin `(32, 51)` (ground row 51). Attack canvas `128×64`, origin `(48, 59)` (room for the rapier).
 - Palette `palettes/jacques.gpl`: 19 colours, flat 2–3 tone clusters, solid `#191418` outline (Kiryu look).
 - Shader slots: 0 coat, 1 gold trim, 2 hair, 3 skin, 4 blood. Outline and blade steel protected.
 - Kept from concept: long black cape with gold edge, swept blond hair, red eyes, bloodied blade. Helmet dropped.
@@ -15,7 +15,7 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 - **Gain:** tipper hit +12, sourspot +4, successful DSpecial riposte +20. **Decay:** −1 per second after 3s without hitting.
 - **Tiers:**
   - **Thirst (≥50):** blade drips, tippers deal +1 damage and gain +10% knockback.
-  - **Frenzy (100):** eyes and blade glow. Next tipper **drains**: heals Jacques 4% and empties the meter.
+  - **Frenzy (100):** eyes and blade glow. Next tipper **drains**: applies Bleed (1% per second for 4s) and empties the meter.
 - **Spend:** NSpecial and USpecial have empowered versions that consume 50.
 - **Risk:** while ≥50, Jacques takes +5% knockback (bloodlust makes him reckless). Getting hit loses 15.
 
@@ -45,4 +45,4 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 
 ## Open for Isaiah
 1. Numbers above are starting values; tune after playtesting.
-2. Is the heal on Frenzy too strong for a mod? Alternative: Frenzy tipper applies a bleed (1% per second, 4s).
+2. Frenzy uses Bleed, not a heal (Isaiah, 2026-12-15).
