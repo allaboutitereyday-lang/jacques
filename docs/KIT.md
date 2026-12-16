@@ -12,7 +12,7 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 
 ## Bloodlust (unique mechanic)
 - Meter 0–100, shown as a thin blood vial on the HUD.
-- **Gain:** tipper hit +12, sourspot +4, successful DSpecial riposte +20. **Decay:** −1 per second after 3s without hitting.
+- **Gain:** tipper hit +12, sourspot +4, successful DSpecial counter +20. **Decay:** −1 per second after 3s without hitting.
 - **Tiers:**
   - **Thirst (≥50):** blade drips, tippers deal +1 damage and gain +10% knockback.
   - **Frenzy (100):** eyes and blade glow. Next tipper **drains**: applies Bleed (1% per second for 4s) and empties the meter.
@@ -37,10 +37,10 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Dair | Diagonal stab: leans over, stabs down and forward | T spikes at an angle, blade pops up |
 
 ## Specials
-- **NSpecial — Saignée:** chargeable lunge. Empowered (−50): a blood crescent flies from the tip (short-range projectile).
-- **FSpecial — Balestra:** hop-forward then lunge; holding Special cancels into DSpecial stance. Usable once in air.
-- **USpecial — Sanguine Mist:** dissolves into blood mist and reforms in a chosen direction (teleport recovery). Empowered: longer distance and a hitbox on reform.
-- **DSpecial — Parade:** counter stance. If struck, ripostes with a guaranteed tipper and +20 Bloodlust.
+- **NSpecial — Blood bolt:** blade cocked over the shoulder while a bead of blood swells on the point, then whipped forward; the bead flies as a projectile. Hold to charge: 24+ frames throws the big bolt. (Empowered version: to be decided with Bloodlust.)
+- **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip and coils back. The end of the whip is the tipper.
+- **USpecial — Crimson corkscrew:** a rising thrust straight up, a ribbon of blood spiralling round him; four light hits on the way up, then the point bursts (finisher). Pratfall after.
+- **DSpecial — Blood ward:** draws a ring of blood in front of him. A blow landing while it is up is caught and the ring bursts out into thorns (+20 Bloodlust once that is wired up).
 - **Taunt:** wipes the blade on the cape, flicks blood.
 
 ## Open for Isaiah

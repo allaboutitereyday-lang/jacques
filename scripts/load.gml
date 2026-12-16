@@ -42,7 +42,17 @@ sprite_change_offset("uair", 56, 75);
 sprite_change_offset("uair_hurt", 112, 150);
 sprite_change_offset("dair", 56, 75);
 sprite_change_offset("dair_hurt", 112, 150);
-// dash attack and strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+// specials, dash attack and strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+sprite_change_offset("nspecial", 56, 99);
+sprite_change_offset("nspecial_hurt", 112, 198);
+sprite_change_offset("fspecial", 56, 99);
+sprite_change_offset("fspecial_hurt", 112, 198);
+sprite_change_offset("uspecial", 56, 99);
+sprite_change_offset("uspecial_hurt", 112, 198);
+sprite_change_offset("dspecial", 56, 99);
+sprite_change_offset("dspecial_hurt", 112, 198);
+sprite_change_offset("nspecial_proj", 38, 10);       // blood bolt: origin at its head
+sprite_change_offset("nspecial_proj_big", 44, 12);
 sprite_change_offset("dattack", 56, 99);
 sprite_change_offset("dattack_hurt", 112, 198);
 sprite_change_offset("fstrong", 56, 99);

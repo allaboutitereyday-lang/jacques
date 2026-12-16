@@ -55,3 +55,46 @@ if (attack == AT_JAB) {
         }
     }
 }
+
+// NSpecial (blood bolt): hold special to charge in window 2. Letting go (after a short minimum) or reaching the end
+// throws it; 24+ frames of charge throws the big bolt. The bolt is spawned at the point as window 4 starts.
+if (attack == AT_NSPECIAL) {
+    if (window == 1 && window_timer == 1) nspec_big = false;
+    if (window == 2) {
+        if ((!special_down && window_timer >= 4) || window_timer >= get_window_value(AT_NSPECIAL, 2, AG_WINDOW_LENGTH) - 1) {
+            nspec_big = (window_timer >= 24);
+            window = 3;
+            window_timer = 0;
+        }
+    }
+    if (window == 4 && window_timer == 1 && !hitpause) {
+        create_hitbox(AT_NSPECIAL, nspec_big ? 2 : 1, x + 114 * spr_dir, y - 42);
+    }
+}
+
+// DSpecial (blood ward): while the ring is up (window 2) he cannot be hit; an enemy hitbox touching his hurtbox is
+// caught and the ring bursts (window 4 on). Nothing caught: the ring runs down (window 3) and the move ends there.
+if (attack == AT_DSPECIAL) {
+    if (window == 2 || window == 4 || (window == 5 && window_timer < 4)) {
+        invincible = true;
+        invince_time = 2;
+        ward_invince = true;
+    } else if (ward_invince) {
+        invincible = false;
+        invince_time = 0;
+        ward_invince = false;
+    }
+    if (window == 2) {
+        var caught = noone;
+        with (pHitBox) {
+            if (player_id != other.id && hit_priority > 0 && place_meeting(x, y, other.hurtboxID)) caught = id;
+        }
+        if (caught != noone) {
+            window = 4;
+            window_timer = 0;
+        }
+    }
+    if (window == 3 && window_timer >= get_window_value(AT_DSPECIAL, 3, AG_WINDOW_LENGTH) - 1) {
+        set_state(free ? PS_IDLE_AIR : PS_IDLE);
+    }
+}

@@ -109,3 +109,7 @@ jab_cancel_back = false;
 
 // Bloodlust (docs/KIT.md): not wired up yet
 bloodlust = 0;
+
+// specials
+nspec_big = false;      // NSpecial: charged long enough for the big bolt
+ward_invince = false;   // DSpecial: the ward set his invincibility (so it clears it, and only it)

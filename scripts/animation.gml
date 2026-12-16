@@ -28,3 +28,8 @@ if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && (attack == AT_FSTRO
     image_index = get_window_value(attack, window, AG_WINDOW_ANIM_FRAME_START)
         + floor(strong_charge * 0.2) % get_window_value(attack, window, AG_WINDOW_ANIM_FRAMES);
 }
+
+// NSpecial charge and the DSpecial ward: loop window 2's two frames for as long as the window lasts.
+if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && (attack == AT_NSPECIAL || attack == AT_DSPECIAL) && window == 2) {
+    image_index = get_window_value(attack, window, AG_WINDOW_ANIM_FRAME_START) + floor(window_timer / 6) % 2;
+}
