@@ -10,33 +10,34 @@ from jparts import C, blank
 import jparts as J
 from jfront import rotsprite
 W, H, OY = 112, 80, 24
+OX = 0               # aerials widen the canvas to the left and set this so backward blades fit
 C = dict(C, N=(150, 98, 24))
 IDLE = None
 
 
 def put(im, x, y, c):
-    y += OY
+    x += OX; y += OY
     if 0 <= x < W and 0 <= y < H: im.putpixel((x, y), C[c] + (255,))
 
 
 def part(name, dx=0, dy=0):
-    return J.shifted(f'{IDLE}/{name}.png', dx, dy + OY)
+    return J.shifted(f'{IDLE}/{name}.png', dx + OX, dy + OY)
 
 
 def legs(hips, near, far):
-    im = J.legs(hips, near, far); out = blank(); out.alpha_composite(im, (0, OY)); return out
+    im = J.legs(hips, near, far); out = blank(); out.alpha_composite(im, (OX, OY)); return out
 
 
 def sword(hand, deg, length=26):
-    return J.sword((hand[0], hand[1] + OY), deg, length)
+    return J.sword((hand[0] + OX, hand[1] + OY), deg, length)
 
 
 def glint(im, x, y, big=True):
-    return J.glint(im, x, y + OY, big)
+    return J.glint(im, x + OX, y + OY, big)
 
 
 def rot(im, deg, centre):
-    return rotsprite(im, deg, (centre[0], centre[1] + OY))
+    return rotsprite(im, deg, (centre[0] + OX, centre[1] + OY))
 
 
 def rotpt(p, deg, centre):
@@ -98,7 +99,7 @@ def speed(im, hand, deg, offs, length, lead=0, bright=3):
             put(im, round(tx + ux * d + nx * o), round(ty + uy * d + ny * o), 'W' if t < bright else 'S')
 
 
-def crescent(im, c, r, a0, a1, w=3):
+def crescent(im, c, r, a0, a1, w=3, cols=('W', 'S')):
     """Blade arc swept from a0 to a1 (screen degrees, 0 = forward, -90 = up) round centre c: thin tail, thick head,
     white rim on the outside, steel inside. FX, so no outline."""
     n = int(abs(a1 - a0) * r / 20) + 2
@@ -107,7 +108,7 @@ def crescent(im, c, r, a0, a1, w=3):
         th = max(1, round(w * min(1.0, t * 1.4) * (1 if t < 0.9 else (1 - t) * 10 + 0.3)))
         for k in range(th):
             rr = r - k
-            put(im, round(c[0] + math.cos(a) * rr), round(c[1] + math.sin(a) * rr), 'W' if k == 0 else 'S')
+            put(im, round(c[0] + math.cos(a) * rr), round(c[1] + math.sin(a) * rr), cols[0] if k == 0 else cols[min(k, len(cols) - 1)])
 
 
 def ring(im, c, rx, ry, front=True):
@@ -117,6 +118,18 @@ def ring(im, c, rx, ry, front=True):
         if i % 9 in (7, 8): continue
         x, y = c[0] + math.cos(a) * rx, c[1] + math.sin(a) * ry
         put(im, round(x), round(y), 'W' if (math.sin(a) > 0) == front else 'S')
+
+
+def band(im, c, rx, ry, half, th=4):
+    """The cape fanned out flat as he spins, seen edge-on: a dark disc th px thick with the gold edge along its rim.
+    half='front' draws the near (lower) half, for the sword layer over the body; half='back' the far (upper) half,
+    for the cape layer behind it."""
+    cols = ['A'] + ['m'] * (th - 2) + ['l', 'G', 'A']
+    for i in range(360):
+        a = math.radians(i); sn = math.sin(a)
+        if (sn > 0) != (half == 'front'): continue
+        x, y = round(c[0] + math.cos(a) * rx), round(c[1] + sn * ry)
+        for k, col in enumerate(cols): put(im, x, y - len(cols) // 2 + k, col)
 
 
 def trail(im, x0, x1, y):
@@ -137,7 +150,7 @@ GARDE = (('plant', 5, 49.0), ('plant', -5, 49.0))
 
 
 def pose(dy=0, lean=0, deg=0, ext=None, bent=None, arm=(0, 0), stance=GARDE, cape=(0, 0), flare=0, tail=0,
-         tilt=0, fx=None, spark=None, sword_len=26, sword_front=False, cape_front=False, arm_back=False):
+         tilt=0, fx=None, spark=None, sword_len=26, sword_front=False, cape_front=False, arm_back=False, cape_fx=None):
     """One frame. lean shifts the upper body forward; tilt rotates torso, head, ponytail and cape forward round the hips
     (degrees clockwise); ext = straight arm angle, bent = (upper, fore) angles, else the idle arm shifted by arm."""
     hip = (32, 36 + dy)
@@ -145,6 +158,7 @@ def pose(dy=0, lean=0, deg=0, ext=None, bent=None, arm=(0, 0), stance=GARDE, cap
     torso, head, tailim = up('torso', lean // 2), up('head', lean), up('ponytail', lean // 2 - (1 if tail else 0), -tail)
     cp = up('cape', *cape)
     if flare: cp = rot(cp, flare, (31 + lean // 2, 26 + dy))
+    if cape_fx: cape_fx(cp)
     sh = (37 + lean // 2, 26 + dy)
     if tilt:
         torso, head, tailim, cp = (rot(x, tilt, hip) for x in (torso, head, tailim, cp))
