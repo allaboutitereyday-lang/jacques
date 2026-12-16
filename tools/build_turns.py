@@ -5,6 +5,7 @@ import sys, os
 from PIL import Image, ImageDraw, ImageOps
 sys.path.insert(0, os.path.dirname(__file__))
 from jparts import W, H, C, ORDER, blank, shifted, legs, sword, save_frames
+from jfront import front_body, rotsprite, mirror as fmirror
 IDLE, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 C = dict(C, k=(248, 234, 228), K=(218, 196, 196), q=(162, 136, 152))
 S = lambda t, k: ('swing', t, k)
@@ -90,26 +91,39 @@ def comp(f):
 
 strip = lambda n: Image.open(f'sprites/{n}.png').convert('RGBA')
 fr = lambda s, i: s.crop((i * 80, 0, i * 80 + 80, 56))
-WALKTURN = [single(mirror(comp(idle_frame(cape=(1, -1))))),      # 1 still facing the old way, cape starting to swing
-            single(front(0, 1)),                                 # 2 facing the camera, cape swirled round him
-            idle_frame(cape=(-2, -1), tail=-1)]                  # 3 facing the new way, cape trailing a beat behind
+def three_quarter():
+    """Body square to the camera, head and sword already turned to the new facing (Kiryu's walkturn 3)."""
+    i = lambda n, dx=0, dy=0: shifted(f'{IDLE}/{n}.png', dx, dy)
+    im = blank()
+    for part in (i('ponytail', -1), front_body(salute=False, head=False, right_arm=False), i('head'), i('sword'), i('arm')): im.alpha_composite(part)
+    return im
+
+
+TQ = three_quarter()
+WALKTURN = [single(fmirror(TQ)),                                 # 1 three-quarter, old facing (mirror of 3, as Kiryu)
+            single(front_body()),                                # 2 square to the camera, blade up in salute
+            single(TQ)]                                          # 3 three-quarter, new facing
 ds, dst, dash = strip('dashstop_strip2'), strip('dashstart_strip2'), strip('dash_strip8')
 DASHTURN = [single(mirror(fr(ds, 0))),                           # 1 skidding, still facing the old way
-            single(front(2, 1)),                                 # 2 low cape swirl, facing the camera
+            single(front_body(dy=2)),                            # 2 low, square to the camera
             single(fr(dst, 0)),                                  # 3 crouched, now facing the new way
             single(fr(dst, 1))]                                  # 4 driving off into the dash
 
 
 def prat(flap):
+    """Kiryu's pratfall: a head-first dive about 25 degrees below horizontal, legs trailing up behind.
+    Built upright (arm forward, blade hanging, legs straight back), then turned with RotSprite."""
     i = lambda n, dx=0, dy=0: shifted(f'{IDLE}/{n}.png', dx, dy)
-    cape = ImageOps.flip(i('cape')); cape = shifted_img(cape, -3 - flap, -32 + 23 + 3 - flap)
-    tail = ImageOps.flip(i('ponytail')); tail = shifted_img(tail, 0, -24 - flap)
-    hd = i('head'); px = hd.load()
-    for x, y, c in ((36, 17, 'A'), (37, 17, 'A'), (37, 16, 'A'), (35, 20, 'A'), (36, 20, 'A'), (36, 21, 'r')): px[x, y] = C[c] + (255,)
-    arm = rotate_part(i('arm'), (36, 25))
-    sw = sword((33, 36), 118 - flap * 6, length=20); back = blank(); back.alpha_composite(sw); back.alpha_composite(cape)
-    return {'cape': back, 'legs': legs(((34, 35), (29, 35)), S(18 + flap * 4, 35), S(-12, 25 + flap * 5)), 'torso': i('torso'),
-            'ponytail': tail, 'head': hd, 'sword': blank(), 'arm': arm}   # blade drawn behind the body, trailing
+    up = blank()
+    for part in (i('cape', -flap, 0), legs(((34, 35), (29, 35)), S(8 + 6 * flap, 15), S(-14 + 4 * flap, 25)), i('torso'),
+                 i('ponytail', -1, 0), i('head'), sword((47, 29), 95 - 6 * flap, length=22), i('arm')):
+        up.alpha_composite(part)
+    return single(place_mid(rotsprite(up, 115, (32, 33)), 34, 28))
+
+
+def place_mid(im, cx, cy):
+    bb = im.getbbox(); dx = cx - (bb[0] + bb[2]) // 2; dy = cy - (bb[1] + bb[3]) // 2
+    return shifted_img(im, dx, dy)
 
 
 def shifted_img(im, dx, dy):

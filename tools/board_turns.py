@@ -1,4 +1,4 @@
-"""Idea board for walkturn, dashturn, pratfall. usage: board_turns.py <kiryu_sprites_dir> <turn_frames_dir> <lugosi_screenshot>"""
+"""Idea board for walkturn, dashturn, pratfall. usage: board_turns.py <kiryu_sprites_dir> <turn_frames_dir> <workshop_survey_png>"""
 import sys, os
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
@@ -17,26 +17,27 @@ def jac(name, n, s=3):
     return c.resize((70 * s, 56 * s), Image.NEAREST)
 
 
-lug = Image.open(L).convert('RGBA').crop((19, 236, 268, 377)).resize((373, 211))
+sv = Image.open(L).convert('RGBA'); sv = sv.crop((0, 90, 870, sv.height)); sv = sv.resize((sv.width * 3 // 4, sv.height * 3 // 4), Image.NEAREST)
 rows = [
     ("Kiryu (template): walkturn 3, dashturn 4, pratfall 2", [(f'walkturn {i + 1}', kiryu('walkturn_strip3', i)) for i in range(3)]),
     ("", [(f'dashturn {i + 1}', kiryu('dashturn_strip4', i)) for i in range(4)]),
     ("", [(f'pratfall {i + 1}', kiryu('pratfall_strip2', i)) for i in range(2)]),
-    ("Costume reference", [('Bela Lugosi as Dracula: the high collar fanned behind the head, the cape wrapped round', lug)]),
-    ("Jacques: walkturn", [('1 old facing, cape swinging', jac('walkturn', 1)), ('2 facing camera, cape swirled', jac('walkturn', 2)),
-                           ('3 new facing, cape trailing', jac('walkturn', 3))]),
-    ("Jacques: dashturn", [('1 skid, old facing', jac('dashturn', 1)), ('2 low cape swirl', jac('dashturn', 2)),
+    ("Workshop survey: walkturn (w) and pratfall (p) of other sword fighters", [('Dracula, Roy, Ike, Lyn, Ryu Hayabusa, Zero, Kris, Model Z', sv)]),
+    ("Jacques: walkturn", [('1 three-quarter, old facing', jac('walkturn', 1)), ('2 square to the camera, salute', jac('walkturn', 2)),
+                           ('3 three-quarter, new facing', jac('walkturn', 3))]),
+    ("Jacques: dashturn", [('1 skid, old facing', jac('dashturn', 1)), ('2 low, square to the camera', jac('dashturn', 2)),
                            ('3 crouched, new facing', jac('dashturn', 3)), ('4 drive off', jac('dashturn', 4))]),
-    ("Jacques: pratfall", [('1', jac('pratfall', 1)), ('2 cape and legs flutter', jac('pratfall', 2))]),
+    ("Jacques: pratfall", [('1 head-first dive', jac('pratfall', 1)), ('2 legs and cape flutter', jac('pratfall', 2))]),
 ]
 notes = [
-    "Kiryu turns through a front view, so Jacques needs one. His front view is the classic vampire cape swirl: wrapped in the cape with the high collar fanned up behind his head, only the face, boots and rapier point showing. That is one new drawing that does the work of a whole turned body, and it is the most Dracula pose there is.",
-    "Same counts and order as Kiryu: walkturn is old facing, front, new facing; dashturn adds a skid at the start and a drive-off at the end, reusing his approved dash-stop and dash-start frames.",
-    "The cape swings a beat behind the body on both sides of the turn, the same lag rule as everywhere else.",
-    "Pratfall (helpless after the up special) is a limp fall: pained face, arm hanging, blade trailing behind, and the drop blowing the cape and ponytail up over him. Two frames flutter between each other.",
+    "Workshop survey: almost every humanoid fighter turns in 3 frames, old facing, square to the camera, new facing, with the feet planted in the stance and only the body and head turning (Kiryu, Roy, Ike, Ryu Hayabusa, Zero, Dracula). Kiryu's frame 1 is his frame 3 mirrored. Nobody hides the body: even Workshop Dracula's cape only frames him from behind.",
+    "So Jacques gets a real front view, built to match his side design: gold placket trims and belt, red cravat, gold gloves, the coat skirt opening over his legs, cape showing behind both shoulders, legs apart in Kiryu's stance. In the middle frame he holds the rapier upright beside his face, the fencer's salute.",
+    "Frames 1 and 3 are the three-quarter turn: body square, head and blade already turned to the new facing, frame 1 the mirror of frame 3 as Kiryu does it. Dashturn uses the same front body, crouched lower.",
+    "Pratfall copies Kiryu's: a head-first dive about 25 degrees below horizontal, legs trailing up behind, cape and ponytail streaming back. The body is built upright and turned with RotSprite-style scaling so the pixels stay clean; the two frames flutter the legs and cape.",
 ]
 sources = [
     "Kiryu sprites: Workshop mod 3793740733 by AnuraPixel (walkturn_strip3, dashturn_strip4, pratfall_strip2)",
-    "Bela Lugosi as Dracula: commons.wikimedia.org/wiki/File:Dracula_Cape.jpg (public domain in the US)",
+    "Workshop survey: Dracula (Batit and VVizard, 3357823813), Roy (TheMH06, 3791348011), Ike (AmberLearner, 2930520152), Lyn (Kazun, 1912328762),",
+    "Ryu Hayabusa (VVizard and BeetleUD, 3732533009), Zero (Wabbletron, 2782253023), Kris DE (EquinoxDoodles, 1867608473), Model Z (Popkoji, 1945186164)",
 ]
 board('docs/boards/turns.png', 'Jacques: turns and pratfall idea board', rows, notes, sources, width=1500)
