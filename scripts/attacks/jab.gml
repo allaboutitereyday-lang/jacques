@@ -44,7 +44,7 @@ set_window_value(atk, 7, AG_WINDOW_LENGTH, 12);
 set_window_value(atk, 7, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 7, AG_WINDOW_ANIM_FRAME_START, 9);
 
-set_num_hitboxes(atk, 8);
+set_num_hitboxes(atk, 10);
 
 // 1: hit 1: blade
 set_hitbox_value(atk, 1, HG_HITBOX_TYPE, 1);
@@ -84,6 +84,7 @@ set_hitbox_value(atk, 2, HG_KNOCKBACK_SCALING, 0.1);
 set_hitbox_value(atk, 2, HG_BASE_HITPAUSE, 7);
 set_hitbox_value(atk, 2, HG_HITPAUSE_SCALING, 0);
 set_hitbox_value(atk, 2, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 2, 80, 1);   // tipper (Bloodlust)
 set_hitbox_value(atk, 2, HG_HIT_SFX, asset_get("sfx_blow_medium1"));
 
 // 3: flurry: high
@@ -204,4 +205,49 @@ set_hitbox_value(atk, 8, HG_KNOCKBACK_SCALING, 0.75);
 set_hitbox_value(atk, 8, HG_BASE_HITPAUSE, 10);
 set_hitbox_value(atk, 8, HG_HITPAUSE_SCALING, 0.7);
 set_hitbox_value(atk, 8, HG_HITBOX_GROUP, 6);
+set_hitbox_value(atk, 8, 80, 1);   // tipper (Bloodlust)
 set_hitbox_value(atk, 8, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));
+
+// 9: blood edge past the hit 1: tipper
+set_hitbox_value(atk, 9, HG_HITBOX_TYPE, 1);
+set_hitbox_value(atk, 9, HG_WINDOW, 2);
+set_hitbox_value(atk, 9, HG_WINDOW_CREATION_FRAME, 0);
+set_hitbox_value(atk, 9, HG_LIFETIME, 3);
+set_hitbox_value(atk, 9, HG_HITBOX_X, 118);
+set_hitbox_value(atk, 9, HG_HITBOX_Y, -46);
+set_hitbox_value(atk, 9, HG_WIDTH, 22);
+set_hitbox_value(atk, 9, HG_HEIGHT, 22);
+set_hitbox_value(atk, 9, HG_SHAPE, 0);
+set_hitbox_value(atk, 9, HG_PRIORITY, 3);
+set_hitbox_value(atk, 9, HG_DAMAGE, 4);
+set_hitbox_value(atk, 9, HG_ANGLE, 45);
+set_hitbox_value(atk, 9, HG_BASE_KNOCKBACK, 5);
+set_hitbox_value(atk, 9, HG_KNOCKBACK_SCALING, 0.1);
+set_hitbox_value(atk, 9, HG_BASE_HITPAUSE, 7);
+set_hitbox_value(atk, 9, HG_HITPAUSE_SCALING, 0);
+set_hitbox_value(atk, 9, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 9, 80, 1);
+set_hitbox_value(atk, 9, 81, 1);   // blood edge: only while Bloodlust is full (hitbox_init.gml)
+set_hitbox_value(atk, 9, HG_HIT_SFX, asset_get("sfx_blow_medium1"));
+
+// 10: blood edge past the finisher: tipper
+set_hitbox_value(atk, 10, HG_HITBOX_TYPE, 1);
+set_hitbox_value(atk, 10, HG_WINDOW, 5);
+set_hitbox_value(atk, 10, HG_WINDOW_CREATION_FRAME, 0);
+set_hitbox_value(atk, 10, HG_LIFETIME, 3);
+set_hitbox_value(atk, 10, HG_HITBOX_X, 122);
+set_hitbox_value(atk, 10, HG_HITBOX_Y, -46);
+set_hitbox_value(atk, 10, HG_WIDTH, 24);
+set_hitbox_value(atk, 10, HG_HEIGHT, 24);
+set_hitbox_value(atk, 10, HG_SHAPE, 0);
+set_hitbox_value(atk, 10, HG_PRIORITY, 3);
+set_hitbox_value(atk, 10, HG_DAMAGE, 5);
+set_hitbox_value(atk, 10, HG_ANGLE, 40);
+set_hitbox_value(atk, 10, HG_BASE_KNOCKBACK, 7.5);
+set_hitbox_value(atk, 10, HG_KNOCKBACK_SCALING, 0.75);
+set_hitbox_value(atk, 10, HG_BASE_HITPAUSE, 10);
+set_hitbox_value(atk, 10, HG_HITPAUSE_SCALING, 0.7);
+set_hitbox_value(atk, 10, HG_HITBOX_GROUP, 6);
+set_hitbox_value(atk, 10, 80, 1);
+set_hitbox_value(atk, 10, 81, 1);   // blood edge: only while Bloodlust is full (hitbox_init.gml)
+set_hitbox_value(atk, 10, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));

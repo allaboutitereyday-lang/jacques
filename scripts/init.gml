@@ -107,8 +107,20 @@ jab_queued = false;    // true once a fresh attack press asks for the flurry
 jab_cancel = -1;       // tilt the jab cancels into on hit (attack + direction), -1 for none
 jab_cancel_back = false;
 
-// Bloodlust (docs/KIT.md): not wired up yet
-bloodlust = 0;
+// Bloodlust (docs/KIT.md): fills as he lands hits, tippers twice as fast (hit_player.gml). Full, it runs for
+// bloodlust_time frames, draining as it goes (update.gml): he moves faster, his normals hit harder and their tippers
+// reach further (the blood edge: hitbox_init.gml), his outline pulses red and blood drips off him.
+bloodlust = 0;              // the meter, 0-100
+bloodlust_on = false;       // full and running
+bloodlust_time = 480;       // 8 seconds
+bloodlust_timer = 0;
+bloodlust_idle = 0;         // frames since he last landed a hit: after 3 seconds the meter starts to drain
+bloodlust_flash = 0;        // the HUD vial flashes when it fills
+bloodlust_outlined = false;
+bl_base = [walk_speed, initial_dash_speed, dash_speed, air_max_speed, air_accel, max_jump_hsp];
+bl_boost = 1.12;            // movement while it runs
+bl_splash = hit_fx_create(sprite_get("blood_splash"), 24);
+bl_drip = hit_fx_create(sprite_get("bloodlust_drip"), 24);
 
 // specials
 nspec_big = false;      // NSpecial: charged long enough for the big bolt

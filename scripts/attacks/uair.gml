@@ -32,7 +32,7 @@ set_window_value(atk, 5, AG_WINDOW_LENGTH, 12);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAMES, 4);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAME_START, 5);
 
-set_num_hitboxes(atk, 4);
+set_num_hitboxes(atk, 5);
 
 // 1: front of the arc
 set_hitbox_value(atk, 1, HG_HITBOX_TYPE, 1);
@@ -92,6 +92,7 @@ set_hitbox_value(atk, 3, HG_KNOCKBACK_SCALING, 0.7);
 set_hitbox_value(atk, 3, HG_BASE_HITPAUSE, 9);
 set_hitbox_value(atk, 3, HG_HITPAUSE_SCALING, 0.7);
 set_hitbox_value(atk, 3, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 3, 80, 1);
 set_hitbox_value(atk, 3, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));
 
 // 4: behind the head
@@ -113,3 +114,25 @@ set_hitbox_value(atk, 4, HG_BASE_HITPAUSE, 6);
 set_hitbox_value(atk, 4, HG_HITPAUSE_SCALING, 0.3);
 set_hitbox_value(atk, 4, HG_HITBOX_GROUP, 1);
 set_hitbox_value(atk, 4, HG_HIT_SFX, asset_get("sfx_blow_medium1"));
+
+// 5: blood edge past the apex: tipper
+set_hitbox_value(atk, 5, HG_HITBOX_TYPE, 1);
+set_hitbox_value(atk, 5, HG_WINDOW, 3);
+set_hitbox_value(atk, 5, HG_WINDOW_CREATION_FRAME, 0);
+set_hitbox_value(atk, 5, HG_LIFETIME, 3);
+set_hitbox_value(atk, 5, HG_HITBOX_X, 20);
+set_hitbox_value(atk, 5, HG_HITBOX_Y, -152);
+set_hitbox_value(atk, 5, HG_WIDTH, 30);
+set_hitbox_value(atk, 5, HG_HEIGHT, 30);
+set_hitbox_value(atk, 5, HG_SHAPE, 0);
+set_hitbox_value(atk, 5, HG_PRIORITY, 3);
+set_hitbox_value(atk, 5, HG_DAMAGE, 8);
+set_hitbox_value(atk, 5, HG_ANGLE, 90);
+set_hitbox_value(atk, 5, HG_BASE_KNOCKBACK, 7);
+set_hitbox_value(atk, 5, HG_KNOCKBACK_SCALING, 0.7);
+set_hitbox_value(atk, 5, HG_BASE_HITPAUSE, 9);
+set_hitbox_value(atk, 5, HG_HITPAUSE_SCALING, 0.7);
+set_hitbox_value(atk, 5, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 5, 80, 1);
+set_hitbox_value(atk, 5, 81, 1);
+set_hitbox_value(atk, 5, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));

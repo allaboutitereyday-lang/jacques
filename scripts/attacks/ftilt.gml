@@ -37,7 +37,7 @@ set_window_value(atk, 6, AG_WINDOW_LENGTH, 10);
 set_window_value(atk, 6, AG_WINDOW_ANIM_FRAMES, 3);
 set_window_value(atk, 6, AG_WINDOW_ANIM_FRAME_START, 9);
 
-set_num_hitboxes(atk, 3);
+set_num_hitboxes(atk, 4);
 
 // 1: hit 1: crescent cut in front
 set_hitbox_value(atk, 1, HG_HITBOX_TYPE, 1);
@@ -97,4 +97,27 @@ set_hitbox_value(atk, 3, HG_KNOCKBACK_SCALING, 0.7);
 set_hitbox_value(atk, 3, HG_BASE_HITPAUSE, 9);
 set_hitbox_value(atk, 3, HG_HITPAUSE_SCALING, 0.8);
 set_hitbox_value(atk, 3, HG_HITBOX_GROUP, 2);
+set_hitbox_value(atk, 3, 80, 1);
 set_hitbox_value(atk, 3, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));
+
+// 4: blood edge past the hit 2: tipper
+set_hitbox_value(atk, 4, HG_HITBOX_TYPE, 1);
+set_hitbox_value(atk, 4, HG_WINDOW, 4);
+set_hitbox_value(atk, 4, HG_WINDOW_CREATION_FRAME, 0);
+set_hitbox_value(atk, 4, HG_LIFETIME, 3);
+set_hitbox_value(atk, 4, HG_HITBOX_X, 114);
+set_hitbox_value(atk, 4, HG_HITBOX_Y, -40);
+set_hitbox_value(atk, 4, HG_WIDTH, 24);
+set_hitbox_value(atk, 4, HG_HEIGHT, 24);
+set_hitbox_value(atk, 4, HG_SHAPE, 0);
+set_hitbox_value(atk, 4, HG_PRIORITY, 3);
+set_hitbox_value(atk, 4, HG_DAMAGE, 8);
+set_hitbox_value(atk, 4, HG_ANGLE, 40);
+set_hitbox_value(atk, 4, HG_BASE_KNOCKBACK, 7);
+set_hitbox_value(atk, 4, HG_KNOCKBACK_SCALING, 0.7);
+set_hitbox_value(atk, 4, HG_BASE_HITPAUSE, 9);
+set_hitbox_value(atk, 4, HG_HITPAUSE_SCALING, 0.8);
+set_hitbox_value(atk, 4, HG_HITBOX_GROUP, 2);
+set_hitbox_value(atk, 4, 80, 1);
+set_hitbox_value(atk, 4, 81, 1);
+set_hitbox_value(atk, 4, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));

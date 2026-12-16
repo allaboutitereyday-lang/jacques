@@ -3,7 +3,7 @@ dash attack does), so on a whiff he carries straight past the opponent (crosses 
 the point wins over the blade; a weaker late hit while the pose is held. Numbers are first guesses: tune after playtesting."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from gen_tilts import window, hitbox, ROOT
+from gen_tilts import window, hitbox, with_edges, ROOT
 
 WINDOWS = [
     ((9, 3, 0, 'sfx_swipe_medium2', 6), None),     # 1 running gather, push-off, leaving the ground (frames 1-3)
@@ -26,6 +26,7 @@ for n, (w, speed) in enumerate(WINDOWS, 1):
     if speed:
         out += [f'set_window_value(atk, {n}, AG_WINDOW_HSPEED_TYPE, {speed[0]});', f'set_window_value(atk, {n}, AG_WINDOW_HSPEED, {speed[1]});']
     out.append('')
+HITBOXES = with_edges(HITBOXES)
 out += [f'set_num_hitboxes(atk, {len(HITBOXES)});', '']
 for n, h in enumerate(HITBOXES, 1):
     out += [hitbox('atk', n, *h), '']

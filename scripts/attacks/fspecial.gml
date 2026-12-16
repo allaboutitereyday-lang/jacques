@@ -131,5 +131,6 @@ set_hitbox_value(atk, 5, HG_KNOCKBACK_SCALING, 0.8);
 set_hitbox_value(atk, 5, HG_BASE_HITPAUSE, 9);
 set_hitbox_value(atk, 5, HG_HITPAUSE_SCALING, 0.8);
 set_hitbox_value(atk, 5, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 5, 80, 1);
 set_hitbox_value(atk, 5, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));
 set_hitbox_value(atk, 5, HG_VISUAL_EFFECT, splash);

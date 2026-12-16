@@ -68,3 +68,5 @@ sprite_change_offset("plat", 32, 51);
 // hurtboxes are not shrunk by small_sprites: they are drawn at 2x, so their offsets are 2x the sprite origin
 sprite_change_offset("hurtbox", 23, 77);
 sprite_change_offset("hurtbox_crouch", 24, 61);
+sprite_change_offset("bloodlust_hud", 0, 0);         // Bloodlust vial, drawn by draw_hud.gml
+sprite_change_offset("bloodlust_drip", 4, 2);        // blood dripping off him while Bloodlust runs

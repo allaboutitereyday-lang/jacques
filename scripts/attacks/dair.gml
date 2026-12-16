@@ -28,7 +28,7 @@ set_window_value(atk, 4, AG_WINDOW_LENGTH, 15);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAMES, 3);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAME_START, 4);
 
-set_num_hitboxes(atk, 2);
+set_num_hitboxes(atk, 3);
 
 // 1: blade: pops up
 set_hitbox_value(atk, 1, HG_HITBOX_TYPE, 1);
@@ -68,4 +68,27 @@ set_hitbox_value(atk, 2, HG_KNOCKBACK_SCALING, 0.6);
 set_hitbox_value(atk, 2, HG_BASE_HITPAUSE, 10);
 set_hitbox_value(atk, 2, HG_HITPAUSE_SCALING, 0.9);
 set_hitbox_value(atk, 2, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 2, 80, 1);
 set_hitbox_value(atk, 2, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));
+
+// 3: blood edge past the tipper: spike
+set_hitbox_value(atk, 3, HG_HITBOX_TYPE, 1);
+set_hitbox_value(atk, 3, HG_WINDOW, 2);
+set_hitbox_value(atk, 3, HG_WINDOW_CREATION_FRAME, 0);
+set_hitbox_value(atk, 3, HG_LIFETIME, 3);
+set_hitbox_value(atk, 3, HG_HITBOX_X, 73);
+set_hitbox_value(atk, 3, HG_HITBOX_Y, 29);
+set_hitbox_value(atk, 3, HG_WIDTH, 24);
+set_hitbox_value(atk, 3, HG_HEIGHT, 24);
+set_hitbox_value(atk, 3, HG_SHAPE, 0);
+set_hitbox_value(atk, 3, HG_PRIORITY, 3);
+set_hitbox_value(atk, 3, HG_DAMAGE, 9);
+set_hitbox_value(atk, 3, HG_ANGLE, 300);
+set_hitbox_value(atk, 3, HG_BASE_KNOCKBACK, 7);
+set_hitbox_value(atk, 3, HG_KNOCKBACK_SCALING, 0.6);
+set_hitbox_value(atk, 3, HG_BASE_HITPAUSE, 10);
+set_hitbox_value(atk, 3, HG_HITPAUSE_SCALING, 0.9);
+set_hitbox_value(atk, 3, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 3, 80, 1);
+set_hitbox_value(atk, 3, 81, 1);
+set_hitbox_value(atk, 3, HG_HIT_SFX, asset_get("sfx_blow_heavy1"));

@@ -11,13 +11,16 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 - Kept from concept: long black cape with gold edge, swept blond hair, red eyes, bloodied blade. Helmet dropped.
 
 ## Bloodlust (unique mechanic)
-- Meter 0–100, shown as a thin blood vial on the HUD.
-- **Gain:** tipper hit +12, sourspot +4, successful DSpecial counter +20. **Decay:** −1 per second after 3s without hitting.
-- **Tiers:**
-  - **Thirst (≥50):** blade drips, tippers deal +1 damage and gain +10% knockback.
-  - **Frenzy (100):** eyes and blade glow. Next tipper **drains**: applies Bleed (1% per second for 4s) and empties the meter.
-- **Spend:** NSpecial and USpecial have empowered versions that consume 50.
-- **Risk:** while ≥50, Jacques takes +5% knockback (bloodlust makes him reckless). Getting hit loses 15.
+- Meter 0–100, a blood vial above his damage on the HUD (`draw_hud.gml`, art from `tools/build_bloodlust.py`).
+- **Gain:** every hit fills it by its damage ×1.2, tippers ×2.4 (tipper hitboxes carry custom value 80). A DSpecial counter adds 20.
+- **Loss:** −10 when he's hit; after 3 s without landing a hit it drains 3 per second. Empties on death.
+- **Full:** it runs for **8 seconds**, the vial draining as it goes, then empties (Isaiah's pick: timed drain).
+  - **Stats:** walk, dash, air speed, air accel and jump drift ×1.12.
+  - **Blood edge (normals):** jab, tilts, dash attack, aerials and strongs deal +20% damage and +10% knockback and hit
+    with a blood splash. Every tipper on the jab, tilts, dash attack and aerials gets a blood-edge hitbox 24 px further
+    along the blade (custom value 81; `hitbox_init.gml` removes it while Bloodlust is off).
+  - **Look:** outline pulses dark red to blood red, a red haze round him (`pre_draw.gml`), blood drips off him.
+- Numbers are first guesses: tune from playtests.
 
 ## Normals (T = tipper)
 | Move | Idea | Notes |

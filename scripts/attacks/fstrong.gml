@@ -71,6 +71,7 @@ set_hitbox_value(atk, 2, HG_KNOCKBACK_SCALING, 1.1);
 set_hitbox_value(atk, 2, HG_BASE_HITPAUSE, 12);
 set_hitbox_value(atk, 2, HG_HITPAUSE_SCALING, 1.0);
 set_hitbox_value(atk, 2, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 2, 80, 1);
 set_hitbox_value(atk, 2, HG_HIT_SFX, asset_get("sfx_blow_heavy2"));
 
 // 3: blood lance flying on (tipper)
@@ -91,4 +92,5 @@ set_hitbox_value(atk, 3, HG_KNOCKBACK_SCALING, 1.1);
 set_hitbox_value(atk, 3, HG_BASE_HITPAUSE, 12);
 set_hitbox_value(atk, 3, HG_HITPAUSE_SCALING, 1.0);
 set_hitbox_value(atk, 3, HG_HITBOX_GROUP, 1);
+set_hitbox_value(atk, 3, 80, 1);
 set_hitbox_value(atk, 3, HG_HIT_SFX, asset_get("sfx_blow_heavy2"));

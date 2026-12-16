@@ -92,6 +92,7 @@ if (attack == AT_DSPECIAL) {
         if (caught != noone) {
             window = 4;
             window_timer = 0;
+            if (!bloodlust_on) bloodlust = min(99, bloodlust + 20);   // Bloodlust: a counter feeds it (the burst fills it)
         }
     }
     if (window == 3 && window_timer >= get_window_value(AT_DSPECIAL, 3, AG_WINDOW_LENGTH) - 1) {
