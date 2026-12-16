@@ -8,21 +8,26 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build_ground_options as G
 from build_ground_options import K, pose, st, LEAP, burst, fade, lines
 from tiltkit import tip_of, blank
+from swordfx import both, pierce, fading, flick, shed, tipdrip, dust
 K.IDLE, OUT = sys.argv[1:3]; os.makedirs(f'{OUT}/raw', exist_ok=True)
 
 PUSH = (('swing', 40, 70), ('swing', -30, 30))     # just off the ground: front knee lifting, back leg driving
 PASS = (('swing', -15, 45), ('swing', 45, 55))      # back leg swinging past the front as he comes down
 
 DATTACK = [
-    pose(1, 2, -6, arm=(-3, 0), stance=st(9, -10), cape=(1, 0), flare=20),                           # 1 running gather (key)
-    pose(3, 3, -8, arm=(-4, -1), stance=st(6, -9), flare=24),                                        # 2 push-off
-    pose(-2, 4, -2, ext=-2, stance=PUSH, flare=32, tail=1, fx=lines),                                # 3 leaving the ground
-    pose(-4, 5, 0, ext=0, stance=LEAP, flare=40, tail=2, fx=burst, spark=(2, 0, True)),              # 4 flèche: tipper (hit, key)
-    pose(-4, 5, 0, ext=0, stance=LEAP, flare=36, tail=2, fx=fade, spark=(1, 0, False)),              # 5 held (late hit)
-    pose(-2, 4, 2, ext=2, stance=PASS, flare=30, tail=1, fx=fade),                                   # 6 back leg swings through
-    pose(2, 3, 4, ext=4, stance=st(-3, 10), flare=22, tail=1),                                       # 7 lands crossed over (key)
-    pose(2, 1, 3, arm=(1, 0), stance=st(8, -4), flare=12),                                           # 8 recovers his feet
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6), flare=4),                                            # 9 back to guard
+    pose(1, 2, -6, arm=(-3, 0), stance=st(9, -10), cape=(1, 0), flare=20, tilt=-3,
+         fx=dust(28 - 10, 0, back=True)),                                                             # 1 running gather (key)
+    pose(3, 3, -8, arm=(-4, -1), stance=st(6, -9), flare=24, tilt=-5, spark=(0, -1, False),
+         fx=dust(28 - 9, 1, back=True)),                                                              # 2 push-off, a glint
+    pose(-2, 4, -2, ext=-2, stance=PUSH, flare=32, tail=1, fx=both(lines, dust(28 - 9, 2, back=True))),  # 3 leaving the ground
+    pose(-4, 5, 0, ext=0, stance=LEAP, flare=40, tail=2, fx=both(pierce(20), flick(4, 30, 8, seed=71)),
+         spark=(2, 0, True)),                                                                         # 4 flèche: tipper (hit, key)
+    pose(-4, 5, 0, ext=0, stance=LEAP, flare=36, tail=2, fx=both(fading(16), flick(3, 35, 6, seed=72)),
+         spark=(1, 0, False)),                                                                        # 5 held (late hit)
+    pose(-2, 4, 2, ext=2, stance=PASS, flare=30, tail=1, fx=shed(73)),                                # 6 back leg swings through
+    pose(2, 3, 4, ext=4, stance=st(-3, 10), flare=22, tail=1, fx=both(dust(39 - 3, 0), dust(28 + 10, 0))),  # 7 lands crossed over (key)
+    pose(2, 1, 3, arm=(1, 0), stance=st(8, -4), flare=12, fx=both(dust(39 + 8, 1), tipdrip(4))),      # 8 recovers his feet
+    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6), flare=4, fx=dust(39 + 8, 2)),                         # 9 back to guard
 ]
 
 LAYERS = ['cape', 'leg-far', 'torso', 'ponytail', 'leg-near', 'head', 'sword', 'arm-near']

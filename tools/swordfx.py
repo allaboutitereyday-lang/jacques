@@ -36,6 +36,13 @@ def pivot(h, d, arm):
     return c, math.hypot(tx - c[0], ty - c[1]), math.degrees(math.atan2(ty - c[1], tx - c[0]))
 
 
+def near(d, a0):
+    """d moved by whole turns to lie within half a turn of a0, so a swing past 180 degrees sweeps the short way."""
+    while d - a0 > 180: d -= 360
+    while d - a0 < -180: d += 360
+    return d
+
+
 def star(s, x, y, L=9, l=5):
     """Impact flash: four long rays and four short, white at the core, steel at the ends."""
     for ang in range(0, 360, 45):
@@ -51,7 +58,7 @@ def smear(a0, w=5, fade=False, arm=None):
     """The swing smear: the path the point took from a0 round to the blade now, white at the outer rim (where the point
     was), steel within; a thin echo line inside it for speed. fade: the tail end of a swing, thinner and broken."""
     def f(s, h, d):
-        c, R, d = pivot(h, d, arm); R = round(R)
+        c, R, d = pivot(h, d, arm); R = round(R); d = near(d, a0)
         cols = ('W', 'W', 'S', 'S', 'S', 'S', 'S')[:max(2, w)]
         if fade:
             n = int(abs(d - a0) * R / 20) + 2
@@ -72,7 +79,7 @@ def blood_arc(a0, w=2.2, flung=3, seed=0, lag=6, arm=None):
     """Blood thrown off the point along the swing: a tapered band just inside the smear, thickest near the blade,
     and drops flung outward."""
     def f(s, h, d):
-        c, R, d = pivot(h, d, arm); R -= 4; a1 = d - lag if d > a0 else d + lag
+        c, R, d = pivot(h, d, arm); R -= 4; d = near(d, a0); a1 = d - lag if d > a0 else d + lag
         m = Mask(); band(m, c, R, R, min(a0, a1), max(a0, a1), w, taper='tail' if d > a0 else 'both'); rnd = random.Random(seed)
         for k in range(flung):
             a = math.radians(a0 + (a1 - a0) * (0.3 + 0.25 * k)); rr = R + 6 + rnd.randint(0, 4)
@@ -167,4 +174,19 @@ def skim(x0, x1, y=50):
             put(s, x, y, 'W' if x > x1 - 8 else 'S')
             if x > x0 + (x1 - x0) // 3 and x % 3: put(s, x, y - 1, 'W' if x > x1 - 4 else 'S')
         for k in range(3): put(s, x0 + 3 + 5 * k, y - 3 - k % 2, 'S')
+    return f
+
+
+def whirl(c, rx, ry, front=True):
+    """The nair's spin ring, solid so it reads at 1x: the half the blade is sweeping through now two pixels thick,
+    white on the rim, the other half a single steel line. front: the blade is on the near (lower) half."""
+    def f(s, h, d):
+        done = set()
+        for i in range(1440):
+            a = math.radians(i / 4); sn = math.sin(a)
+            x, y = round(c[0] + math.cos(a) * rx), round(c[1] + sn * ry)
+            hot = (sn > 0) == front
+            if (x, y) in done: continue
+            done.add((x, y)); put(s, x, y, 'W' if hot else 'S')
+            if hot: put(s, x, y + (1 if sn > 0 else -1), 'S')
     return f
