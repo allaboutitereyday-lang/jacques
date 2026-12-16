@@ -26,37 +26,42 @@ def hitbox(atk, n, note, win, life, x, y, w, h, shape, prio, dmg, ang, bkb, kbs,
 
 MOVES = {
     'ftilt': ('AT_FTILT', 'Ftilt (coupé): blade raised high, a crescent cut down in front (hit 1), then it stops level as a thrust (hit 2, tipper on the point).', [
-        (9, 4, 0, 'sfx_swipe_medium1', 6),      # 1 lift to the high guard, cut begins (frames 1-4)
-        (3, 1, 4),                              # 2 the cut (frame 5): hit 1
-        (5, 2, 5),                              # 3 cut follow-through, chamber (6-7)
+        (7, 4, 0, 'sfx_swipe_medium1', 4),      # 1 lift to the high guard, cut begins (frames 1-4)
+        (2, 1, 4),                              # 2 the cut (frame 5): hit 1
+        (4, 2, 5),                              # 3 cut follow-through, chamber (6-7)
         (3, 1, 7, 'sfx_swipe_medium2', 0),      # 4 the point (frame 8): hit 2
-        (4, 1, 8),                              # 5 hold (9)
-        (12, 3, 9),                             # 6 recover to en garde (10-12)
+        (3, 1, 8),                              # 5 hold (9)
+        (10, 3, 9),                             # 6 recover to en garde (10-12)
     ], [
-        ('hit 1: crescent cut in front', 2, 3, 62, -70, 72, 112, 1, 2, 3, 40, 4, 0, 6, 0, 1, 'sfx_blow_weak1'),
-        ('hit 2: blade', 4, 3, 58, -42, 44, 16, 2, 2, 5, 40, 6, 0.45, 7, 0.4, 2, 'sfx_blow_medium1'),
-        ('hit 2: tipper', 4, 3, 90, -42, 24, 24, 0, 3, 8, 40, 7.5, 0.75, 10, 0.8, 2, 'sfx_blow_heavy1'),
+        # hit 1 has fixed, small knockback so the point (hit 2) follows up
+        ('hit 1: crescent cut in front', 2, 2, 62, -70, 72, 112, 1, 2, 3, 40, 3.5, 0, 5, 0, 1, 'sfx_blow_weak1'),
+        ('hit 2: blade', 4, 3, 58, -42, 44, 16, 2, 2, 5, 40, 6, 0.4, 7, 0.4, 2, 'sfx_blow_medium1'),
+        ('hit 2: tipper', 4, 3, 90, -42, 24, 24, 0, 3, 8, 40, 7, 0.7, 9, 0.8, 2, 'sfx_blow_heavy1'),
     ]),
     'utilt': ('AT_UTILT', 'Utilt (arc flourish): the point sweeps from low in front, over the head, to behind. Tipper at the top of the arc.', [
-        (9, 3, 0, 'sfx_swipe_medium1', 6),      # 1 dip, point low, rising (1-3)
-        (2, 1, 3),                              # 2 rising in front (4)
-        (3, 1, 4),                              # 3 apex (5): tipper
-        (3, 1, 5),                              # 4 over the head (6)
-        (15, 5, 6),                             # 5 behind, carry, en garde (7-11)
+        (5, 2, 0, 'sfx_swipe_medium1', 2),      # 1 dip, point low (1-2)
+        (3, 1, 2),                              # 2 rising from low in front (3): catches grounded foes
+        (2, 1, 3),                              # 3 rising, high in front (4)
+        (3, 1, 4),                              # 4 apex (5): tipper
+        (2, 1, 5),                              # 5 over the head (6)
+        (12, 5, 6),                             # 6 behind, carry, en garde (7-11)
     ], [
-        ('front of the arc', 2, 2, 48, -92, 52, 72, 1, 2, 5, 85, 7, 0.5, 7, 0.4, 1, 'sfx_blow_medium1'),
-        ('apex: blade', 3, 3, 14, -98, 22, 50, 1, 2, 6, 90, 7, 0.55, 7, 0.4, 1, 'sfx_blow_medium1'),
-        ('apex: tipper', 3, 3, 18, -128, 30, 30, 0, 3, 9, 90, 8, 0.8, 10, 0.8, 1, 'sfx_blow_heavy1'),
-        ('behind the head', 4, 3, -16, -102, 46, 50, 1, 2, 5, 100, 7, 0.5, 7, 0.4, 1, 'sfx_blow_medium1'),
+        # one hit per use (shared group); low knockback growth so it strings into itself and aerials
+        ('low front, rising', 2, 3, 60, -46, 64, 84, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('high front', 3, 2, 48, -92, 52, 72, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('apex: blade', 4, 3, 14, -98, 22, 50, 1, 2, 6, 90, 6.5, 0.4, 7, 0.3, 1, 'sfx_blow_medium1'),
+        ('apex: tipper', 4, 3, 18, -128, 30, 30, 0, 3, 8, 90, 7.5, 0.65, 9, 0.7, 1, 'sfx_blow_heavy1'),
+        ('behind the head', 5, 2, -16, -102, 46, 50, 1, 2, 5, 100, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
     ]),
     'dtilt': ('AT_DTILT', 'Dtilt (low lunge): drops into a crouch and lunges the point along the floor at shin height. Tipper on the point.', [
-        (5, 2, 0, 'sfx_swipe_weak1', 3),        # 1 drop, coil (1-2)
-        (3, 1, 2),                              # 2 thrust (3): hit
-        (4, 1, 3),                              # 3 hold (4)
-        (10, 2, 4),                             # 4 retract to crouch (5-6)
+        (4, 2, 0, 'sfx_swipe_weak1', 2),        # 1 drop, coil (1-2)
+        (2, 1, 2),                              # 2 thrust (3): hit
+        (3, 1, 3),                              # 3 hold (4)
+        (8, 2, 4),                              # 4 retract to crouch (5-6)
     ], [
-        ('blade', 2, 3, 62, -22, 44, 14, 2, 2, 4, 50, 5, 0.3, 6, 0.3, 1, 'sfx_blow_weak1'),
-        ('tipper', 2, 3, 88, -18, 22, 22, 0, 3, 7, 30, 6, 0.5, 8, 0.6, 1, 'sfx_blow_medium1'),
+        # the blade pops them up to follow with utilt or an aerial; the tipper sends them away low
+        ('blade', 2, 3, 62, -22, 44, 14, 2, 2, 4, 70, 5, 0.25, 5, 0.2, 1, 'sfx_blow_weak1'),
+        ('tipper', 2, 3, 88, -18, 22, 22, 0, 3, 6, 35, 6, 0.45, 7, 0.5, 1, 'sfx_blow_medium1'),
     ]),
 }
 

@@ -24,11 +24,14 @@ sprite_change_offset("tech", 32, 51);
 sprite_change_offset("hurt", 32, 51);
 sprite_change_offset("hurt_tumble", 32, 51);
 sprite_change_offset("jab", 32, 51);
-sprite_change_offset("jab_hurt", 32, 51);
+sprite_change_offset("jab_hurt", 64, 102);
 sprite_change_offset("ftilt", 32, 75);
-sprite_change_offset("ftilt_hurt", 32, 75);
+sprite_change_offset("ftilt_hurt", 64, 150);
 sprite_change_offset("utilt", 32, 75);
-sprite_change_offset("utilt_hurt", 32, 75);
+sprite_change_offset("utilt_hurt", 64, 150);
 sprite_change_offset("dtilt", 32, 75);
-sprite_change_offset("dtilt_hurt", 32, 75);
+sprite_change_offset("dtilt_hurt", 64, 150);
 sprite_change_offset("plat", 32, 51);
+// hurtboxes are not shrunk by small_sprites: they are drawn at 2x, so their offsets are 2x the sprite origin
+sprite_change_offset("hurtbox", 23, 77);
+sprite_change_offset("hurtbox_crouch", 24, 61);

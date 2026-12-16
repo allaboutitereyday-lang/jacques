@@ -1,7 +1,7 @@
 // Jacques - stats and state. Movement values start from Kiryu's (AnuraPixel), nudged toward a lighter, longer-legged fencer.
-hurtbox_spr = asset_get("ex_guy_hurt_box");
-crouchbox_spr = asset_get("ex_guy_crouch_box");
-air_hurtbox_spr = -1;
+hurtbox_spr = sprite_get("hurtbox");            // rounded box sized to Jacques (tools/build_hurtboxes.py)
+crouchbox_spr = sprite_get("hurtbox_crouch");
+air_hurtbox_spr = -1;          // -1: use hurtbox_spr
 hitstun_hurtbox_spr = -1;
 
 char_height = 58;
