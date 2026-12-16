@@ -4,7 +4,6 @@ the swing leg follows Kiryu's run phases. Both legs go on the leg-far layer (und
 usage: build_dash_rig.py <key_layer_dir> <out_dir>"""
 import sys, os, math
 from PIL import Image
-LDIR, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 W, H = 80, 56
 P = {'A': (25, 20, 24), 'C': (84, 84, 102), 'L': (50, 50, 64), 'M': (34, 32, 44)}
 T = S = 7.5          # thigh, shin length
@@ -81,22 +80,28 @@ def to_img(*layers):
     return im
 
 
-bg = (110, 112, 128, 255)
-strip = Image.new('RGBA', (8 * 36, 22), bg); full = Image.new('RGBA', (8 * 56, 44), bg)
-for f in range(8):
-    pa, pb = PHASES[f], PHASES[(f + 4) % 8]
-    near = leg_pixels(solve((NEAR_HIP_X, HIP_Y[f]), pa), True, pa[0] == 'plant')
-    far = leg_pixels(solve((FAR_HIP_X, HIP_Y[f]), pb), False, pb[0] == 'plant')
-    legs = to_img(far, near); legs.save(f'{OUT}/f{f + 1}_legs.png')
-    key = 'contact' if f in (0, 1, 4, 5) else 'flight'
-    c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c.alpha_composite(legs); c.alpha_composite(Image.open(f'{LDIR}/{key}_torso.png'))
-    strip.alpha_composite(c.crop((14, 31, 50, 53)), (f * 36, 0))
-    cdy = {0: -1, 2: 1, 4: -1, 6: 1}.get(f, 0); comp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    for l in ['cape', 'legs', 'torso', 'ponytail', 'head', 'sword', 'arm']:
-        im = legs if l == 'legs' else Image.open(f'{LDIR}/{key}_{l}.png').convert('RGBA')
-        if l in ('cape', 'ponytail') and cdy:
-            s = Image.new('RGBA', (W, H), (0, 0, 0, 0)); s.alpha_composite(im, (0, max(cdy, 0)), (0, max(-cdy, 0))); im = s
-        comp.alpha_composite(im)
-    full.alpha_composite(comp.crop((4, 10, 60, 54)), (f * 56, 0))
-strip.resize((strip.width * 6, strip.height * 6), Image.NEAREST).save(OUT + '/legs_only.png')
-full.resize((full.width * 4, full.height * 4), Image.NEAREST).save(OUT + '/preview.png')
+def main():
+    LDIR, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
+    bg = (110, 112, 128, 255)
+    strip = Image.new('RGBA', (8 * 36, 22), bg); full = Image.new('RGBA', (8 * 56, 44), bg)
+    for f in range(8):
+        pa, pb = PHASES[f], PHASES[(f + 4) % 8]
+        near = leg_pixels(solve((NEAR_HIP_X, HIP_Y[f]), pa), True, pa[0] == 'plant')
+        far = leg_pixels(solve((FAR_HIP_X, HIP_Y[f]), pb), False, pb[0] == 'plant')
+        legs = to_img(far, near); legs.save(f'{OUT}/f{f + 1}_legs.png')
+        key = 'contact' if f in (0, 1, 4, 5) else 'flight'
+        c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c.alpha_composite(legs); c.alpha_composite(Image.open(f'{LDIR}/{key}_torso.png'))
+        strip.alpha_composite(c.crop((14, 31, 50, 53)), (f * 36, 0))
+        cdy = {0: -1, 2: 1, 4: -1, 6: 1}.get(f, 0); comp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for l in ['cape', 'legs', 'torso', 'ponytail', 'head', 'sword', 'arm']:
+            im = legs if l == 'legs' else Image.open(f'{LDIR}/{key}_{l}.png').convert('RGBA')
+            if l in ('cape', 'ponytail') and cdy:
+                s = Image.new('RGBA', (W, H), (0, 0, 0, 0)); s.alpha_composite(im, (0, max(cdy, 0)), (0, max(-cdy, 0))); im = s
+            comp.alpha_composite(im)
+        full.alpha_composite(comp.crop((4, 10, 60, 54)), (f * 56, 0))
+    strip.resize((strip.width * 6, strip.height * 6), Image.NEAREST).save(OUT + '/legs_only.png')
+    full.resize((full.width * 4, full.height * 4), Image.NEAREST).save(OUT + '/preview.png')
+
+
+if __name__ == '__main__':
+    main()
