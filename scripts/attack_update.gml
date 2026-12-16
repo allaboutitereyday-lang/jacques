@@ -1,10 +1,21 @@
 // Jacques - per-frame attack logic.
 if (attack == AT_JAB) {
-    if (window == 1 && window_timer == 1) jab_loops = 0;
+    // the press that started the jab must not also start the flurry
+    if (window == 1 && window_timer == 1) {
+        jab_loops = 0;
+        jab_queued = false;
+        clear_button_buffer(PC_ATTACK_PRESSED);
+    }
 
-    // after hit 1: holding attack (or pressing it again) goes into the flurry; otherwise skip to the recovery
+    // a second, fresh press during the thrust or its hold queues the flurry
+    if ((window == 2 || window == 3) && attack_pressed) {
+        jab_queued = true;
+        clear_button_buffer(PC_ATTACK_PRESSED);
+    }
+
+    // after hit 1: go into the flurry only if a second press came; otherwise skip to the recovery
     if (window == 3) {
-        if ((attack_down || attack_pressed) && window_timer >= 2) {
+        if (jab_queued && window_timer >= 2) {
             window = 4;
             window_timer = 0;
         } else if (window_timer >= get_window_value(AT_JAB, 3, AG_WINDOW_LENGTH) - 1) {

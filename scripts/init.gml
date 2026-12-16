@@ -103,6 +103,7 @@ bubble_y = 8;
 // jab flurry
 jab_loops = 0;
 jab_max_loops = 6;
+jab_queued = false;    // true once a fresh attack press asks for the flurry
 
 // Bloodlust (docs/KIT.md): not wired up yet
 bloodlust = 0;
