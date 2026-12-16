@@ -1,0 +1,23 @@
+GIMP Palette
+Name: Jacques
+Columns: 4
+#
+ 25  20  24	outline (protected)
+255 255 255	blade spec (protected)
+200 206 220	blade base (protected)
+118 124 146	blade shadow (protected)
+248 234 228	skin hi (slot 3)
+218 196 196	skin base (slot 3)
+162 136 152	skin shadow (slot 3)
+255 244 190	hair hi (slot 2)
+232 196 112	hair base (slot 2)
+170 128  70	hair shadow (slot 2)
+ 84  84 102	coat hi (slot 0)
+ 50  50  64	coat base (slot 0)
+ 34  32  44	coat shadow (slot 0)
+255 222  98	trim hi (slot 1)
+220 164  40	trim base (slot 1)
+150  98  24	trim shadow (slot 1)
+255  86  98	blood hi (slot 4)
+200  16  46	blood base (slot 4)
+110  10  30	blood shadow (slot 4)

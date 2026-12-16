@@ -1,0 +1,48 @@
+# Jacques — Kit Draft v0.1 (for Isaiah's approval)
+
+Elegant vampiric fencer. Wins neutral by **spacing**: the rapier tip is the sweetspot on nearly every move.
+Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
+
+## Scale & art (matches Kiryu)
+- `small_sprites = 1` (drawn 1x, shown 2x). Jacques ~38px tall (Kiryu ~35): taller, slimmer, longer legs.
+- Movement canvas `80×56`, origin `(36, 51)`. Attack canvas `128×64`, origin `(48, 59)` (room for the rapier).
+- Palette `palettes/jacques.gpl`: 19 colours, flat 2–3 tone clusters, solid `#191418` outline (Kiryu look).
+- Shader slots: 0 coat, 1 gold trim, 2 hair, 3 skin, 4 blood. Outline and blade steel protected.
+- Kept from concept: long black cape with gold edge, swept blond hair, red eyes, bloodied blade. Helmet dropped.
+
+## Bloodlust (unique mechanic)
+- Meter 0–100, shown as a thin blood vial on the HUD.
+- **Gain:** tipper hit +12, sourspot +4, successful DSpecial riposte +20. **Decay:** −1 per second after 3s without hitting.
+- **Tiers:**
+  - **Thirst (≥50):** blade drips, tippers deal +1 damage and gain +10% knockback.
+  - **Frenzy (100):** eyes and blade glow. Next tipper **drains**: heals Jacques 4% and empties the meter.
+- **Spend:** NSpecial and USpecial have empowered versions that consume 50.
+- **Risk:** while ≥50, Jacques takes +5% knockback (bloodlust makes him reckless). Getting hit loses 15.
+
+## Normals (T = tipper)
+| Move | Idea | Notes |
+|---|---|---|
+| Jab | Hilt punch → riposte thrust | 2 hits; 2nd has T |
+| Ftilt | Long lunge thrust | Signature poke, T at max range |
+| Utilt | Overhead arc flourish | Anti-air, T at arc apex |
+| Dtilt | Low-line thrust at shins | Fast, low profile, T |
+| Dattack | Flèche (running lunge) | Crosses up on whiff, T |
+| Fstrong | Grand lunge | Longest T in the kit, kill move |
+| Ustrong | Rising salute thrust | Vertical T, kill move |
+| Dstrong | Cape sweep both sides | No T; cape hitbox, covers rolls |
+| Nair | Cape spin | Multi-hit, no T, combo starter |
+| Fair | Aerial thrust | Main spacing aerial, T |
+| Bair | Backhand cut | Fast, strong, T |
+| Uair | Upward thrust | T juggles |
+| Dair | Downward stab | T spikes, sour pops up |
+
+## Specials
+- **NSpecial — Saignée:** chargeable lunge. Empowered (−50): a blood crescent flies from the tip (short-range projectile).
+- **FSpecial — Balestra:** hop-forward then lunge; holding Special cancels into DSpecial stance. Usable once in air.
+- **USpecial — Sanguine Mist:** dissolves into blood mist and reforms in a chosen direction (teleport recovery). Empowered: longer distance and a hitbox on reform.
+- **DSpecial — Parade:** counter stance. If struck, ripostes with a guaranteed tipper and +20 Bloodlust.
+- **Taunt:** wipes the blade on the cape, flicks blood.
+
+## Open for Isaiah
+1. Numbers above are starting values; tune after playtesting.
+2. Is the heal on Frenzy too strong for a mod? Alternative: Frenzy tipper applies a bleed (1% per second, 4s).
