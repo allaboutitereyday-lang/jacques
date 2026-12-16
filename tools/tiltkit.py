@@ -161,6 +161,7 @@ def pose(dy=0, lean=0, deg=0, ext=None, bent=None, arm=(0, 0), stance=GARDE, cap
         tx, ty, _, _ = tip_of(hand, deg, sword_len); glint(sw, round(tx) + spark[0], round(ty) + spark[1], spark[2])
     fr = {'legs': legs(((34 + lean // 2, 35 + dy), (29 + lean // 2, 35 + dy)), *stance),
           'torso': torso, 'head': head, 'arm': a_im, 'sword': sw, 'ponytail': tailim, 'cape': cp}
+    fr['_hand'], fr['_deg'] = hand, deg
     fr['_order'] = (['sword', 'arm', 'legs', 'torso', 'ponytail', 'cape', 'head'] if cape_front else
                     ['cape', 'legs', 'torso', 'ponytail', 'sword', 'arm', 'head'] if arm_back else
                     ['sword', 'cape', 'legs', 'torso', 'ponytail', 'head', 'arm'] if not sword_front and deg > 100 else ORDER)

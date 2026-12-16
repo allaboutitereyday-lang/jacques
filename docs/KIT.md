@@ -23,9 +23,9 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Move | Idea | Notes |
 |---|---|---|
 | Jab | Single thrust → multi-hit stab flurry (loops) → finishing thrust | Thrust, then rapid stabs high/low; finisher has T |
-| Ftilt | Long lunge thrust | Signature poke, T at max range |
-| Utilt | Overhead arc flourish | Anti-air, T at arc apex |
-| Dtilt | Low-line thrust at shins | Fast, low profile, T |
+| Ftilt | Coupé: high crescent cut, then a level thrust | Two hits; the thrust has T at max range |
+| Utilt | Overhead arc flourish, front to back | Anti-air, T at arc apex |
+| Dtilt | Crouching low lunge at the shins | Fast, low profile, T |
 | Dattack | Flèche (running lunge) | Crosses up on whiff, T |
 | Fstrong | Grand lunge | Longest T in the kit, kill move |
 | Ustrong | Rising salute thrust | Vertical T, kill move |
