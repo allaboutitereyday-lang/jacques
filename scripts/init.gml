@@ -104,6 +104,8 @@ bubble_y = 8;
 jab_loops = 0;
 jab_max_loops = 6;
 jab_queued = false;    // true once a fresh attack press asks for the flurry
+jab_cancel = -1;       // tilt the jab cancels into on hit (attack + direction), -1 for none
+jab_cancel_back = false;
 
 // Bloodlust (docs/KIT.md): not wired up yet
 bloodlust = 0;

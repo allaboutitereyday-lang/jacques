@@ -4,7 +4,28 @@ if (attack == AT_JAB) {
     if (window == 1 && window_timer == 1) {
         jab_loops = 0;
         jab_queued = false;
+        jab_cancel = -1;
         clear_button_buffer(PC_ATTACK_PRESSED);
+    }
+
+    // on hit, attack + a direction cancels the jab into that tilt (up: utilt, down: dtilt, either side: ftilt, turning
+    // round if it is backward). The press is remembered during hitpause and the cancel happens as hitpause ends.
+    // Attack with no direction still goes on to the flurry below.
+    if (has_hit && window >= 2 && attack_pressed && jab_cancel == -1) {
+        var back = (spr_dir == 1) ? left_down : right_down;
+        var fwd = (spr_dir == 1) ? right_down : left_down;
+        if (up_down) jab_cancel = AT_UTILT;
+        else if (down_down) jab_cancel = AT_DTILT;
+        else if (fwd || back) jab_cancel = AT_FTILT;
+        jab_cancel_back = (jab_cancel == AT_FTILT && back);
+        if (jab_cancel != -1) clear_button_buffer(PC_ATTACK_PRESSED);
+    }
+    if (jab_cancel != -1 && !hitpause) {
+        var tilt = jab_cancel;
+        jab_cancel = -1;
+        if (jab_cancel_back) spr_dir = -spr_dir;
+        set_attack(tilt);
+        exit;
     }
 
     // a second, fresh press during the thrust or its hold queues the flurry
