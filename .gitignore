@@ -6,3 +6,4 @@ desktop.ini
 *.tmp
 *.bak
 *.swp
+.walk_grids/
