@@ -42,7 +42,7 @@ Every special hit throws a blood-splash hit effect (sprites/blood_splash_strip6.
 - **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip that unfurls, cracks at full reach and snaps back into a coil. The end of the whip (the crack) is the tipper.
 - **USpecial — Crimson corkscrew:** a rising thrust straight up, a ribbon of blood spiralling round him; four light hits on the way up, then the point bursts (finisher). Pratfall after.
 - **DSpecial — Blood ward:** paints a ring of blood in the air with the point, slowly, like a brush flourish, and holds it on the point; the counter is live while he paints and holds it. A blow landing while it is up is caught in a white flash and the ring bursts out into thorns with a shockwave (+20 Bloodlust once that is wired up).
-- **Taunt:** wipes the blade on the cape, flicks blood.
+- **Taunt — Salut:** the fencer's salute: blade raised straight up before his face while a glint runs up it, swept down and out to the side, and a small bow.
 
 ## Open for Isaiah
 1. Numbers above are starting values; tune after playtesting.

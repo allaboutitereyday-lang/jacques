@@ -43,6 +43,8 @@ sprite_change_offset("uair_hurt", 112, 150);
 sprite_change_offset("dair", 56, 75);
 sprite_change_offset("dair_hurt", 112, 150);
 // specials, dash attack and strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+sprite_change_offset("taunt", 56, 99);
+sprite_change_offset("taunt_hurt", 112, 198);
 sprite_change_offset("nspecial", 56, 99);
 sprite_change_offset("nspecial_hurt", 112, 198);
 sprite_change_offset("fspecial", 56, 99);
