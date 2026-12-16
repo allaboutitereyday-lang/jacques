@@ -57,7 +57,13 @@ def drop(m, x, y, r, vx=0.0, vy=1.0):
         x, y = round(x), round(y)
         head = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)] if r >= 1.0 else [(x, y)]
         for p in head: m.add(p)
-        bx, by = x + (0.5 if r >= 1.0 else 0) - ux * (2.2 if r >= 1.0 else 1.6), y + (0.5 if r >= 1.0 else 0) - uy * (2.2 if r >= 1.0 else 1.6)
+        if r >= 1.0:                                      # tail off the 2x2 head along the main direction of travel,
+            if abs(ux) >= abs(uy):                         # sharing an edge with it so it never reads as a loose pixel
+                bx, by = (x - 1 if ux > 0 else x + 2), (y if uy <= 0 else y + 1) if abs(uy) < 0.38 else (y + 1 if uy < 0 else y)
+            else:
+                bx, by = (x if ux <= 0 else x + 1) if abs(ux) < 0.38 else (x + 1 if ux < 0 else x), (y - 1 if uy > 0 else y + 2)
+        else:
+            bx, by = (x - (1 if ux > 0 else -1), y) if abs(ux) >= abs(uy) else (x, y - (1 if uy > 0 else -1))
         m.add((round(bx), round(by)))
         return
     disc(m, x, y, r)

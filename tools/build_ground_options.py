@@ -12,7 +12,6 @@ K.OX, K.OY = 24, 48                 # origin (56,99): headroom for ustrong's plu
 from tiltkit import pose, comp, speed, crescent, ring, blood, put, tip_of
 import tiltkit
 from bloodfx import Mask, disc, stroke, curve, band, drop, drip, spray, pool, profile, shade
-K.IDLE, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 GROUND = 51               # ground row in builder coordinates (put() adds the canvas offsets)
 
 
@@ -52,14 +51,16 @@ def stab(**kw):
 
 # ---- blood FX (each returns an fx(sword_img, hand, deg) or a cape_fx(cape_img)) ----
 
-def charge(s, h, d):
-    """Charging: blood is drawn in onto the blade from the air round it, beads at the point and runs off the edge."""
+def charge(s, h, d, phase=0):
+    """Charging: blood is drawn in onto the blade from the air round it, beads at the point and runs off the edge.
+    phase 1 is the same moment a beat later (drops closer in), for the charge loop."""
     m = Mask(); a = math.radians(d); nx, ny = -math.sin(a), math.cos(a)
     for k, (t, off) in enumerate(((0.45, -7), (0.7, 6), (0.95, -6), (0.6, -11), (1.1, 9))):
+        off = off * (1 - 0.4 * phase); t = t + 0.06 * phase
         bx, by = along(h, d, t); x, y = bx + nx * off, by + ny * off
         drop(m, x, y, 1.3 if k < 3 else 0.9, -nx * off, -ny * off)          # moving toward the blade
     tx, ty = tip(h, d); disc(m, tx + math.cos(a) * 1.5, ty + math.sin(a) * 1.5, 2.0)
-    bx, by = along(h, d, 0.65); drip(m, bx, by + 1, 3, 0.9)
+    bx, by = along(h, d, 0.65); drip(m, bx, by + 1, 3 + 2 * phase, 0.9)
     shade(s, m)
 
 
@@ -114,12 +115,12 @@ def crescent_after(c, R, a0, a1, seed):
     return f
 
 
-def lance(length):
+def lance(length, gap=0):
     """Fstrong C: the blood on the blade flies off the point as a spear: a crown burst where it leaves the tip, a
     thick wavering body tapering to a point, a thin strand twisting round it, beads streaming off behind."""
     def f(s, h, d):
         m = Mask(); tx, ty = tip(h, d); a = math.radians(d); ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux
-        P = lambda t, off: (tx + ux * t + nx * off, ty + uy * t + ny * off)
+        P = lambda t, off: (tx + ux * (t + gap) + nx * off, ty + uy * (t + gap) + ny * off)
         stroke(m, P(2, 0), P(length * 0.62, 0), 1.8, 3.2)            # leaf-shaped spear: swells, then a long point
         stroke(m, P(length * 0.62, 0), P(length, 0), 3.2, 0.3)
         for off, t0, t1 in ((-5, 0.2, 0.75), (5, 0.3, 0.8)):          # clean blood streaks alongside
@@ -263,7 +264,8 @@ def cape_band(half):
     return lambda img: tiltkit.band(img, (31, GROUND - 5), 34, 5, half, 4)
 
 
-OPTIONS = {
+def build_options():
+  return {
     'dattack': [
         ('A  Flèche', 'Leaps off the run in a fencer\'s flèche: back leg swinging past the front, body flat, arm dead straight. Tipper on the point; on a whiff he sails through (Undyne, Hornet).', [
             pose(1, 2, -6, arm=(-3, 0), stance=st(9, -10), cape=(1, 0), flare=20),
@@ -336,8 +338,11 @@ OPTIONS = {
     ],
 }
 
-for move, opts in OPTIONS.items():
+if __name__ == '__main__':
+  K.IDLE, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
+  OPTIONS = build_options()
+  for move, opts in OPTIONS.items():
     for o, (_, _, frames) in enumerate(opts):
         for k, fr in enumerate(frames):
             comp(fr).save(f'{OUT}/{move}_{"ABC"[o]}{k + 1}.png')
-print('ok')
+  print('ok')

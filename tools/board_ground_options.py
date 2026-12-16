@@ -11,7 +11,7 @@ TITLES = {'dattack': 'Dash attack: running lunge, tipper, crosses up', 'fstrong'
 
 import ast  # option names and notes come straight from build_ground_options.py
 _tree = ast.parse(open(os.path.join(os.path.dirname(__file__), 'build_ground_options.py'), encoding='utf-8').read())
-_opts = next(n for n in _tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'OPTIONS').value
+_opts = next(n for n in _tree.body if isinstance(n, ast.FunctionDef) and n.name == 'build_options').body[0].value
 TEXT = {ast.literal_eval(k): (TITLES[ast.literal_eval(k)], [(ast.literal_eval(o.elts[0]), ast.literal_eval(o.elts[1])) for o in v.elts])
         for k, v in zip(_opts.keys, _opts.values)}
 KEYS = ['1 wind-up', '2 strike (hit)', '3 follow-through']

@@ -27,9 +27,9 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Utilt | Overhead arc flourish, front to back | Anti-air, T at arc apex |
 | Dtilt | Crouching low lunge at the shins | Fast, low profile, T |
 | Dattack | Flèche (running lunge) | Crosses up on whiff, T |
-| Fstrong | Grand lunge | Longest T in the kit, kill move |
-| Ustrong | Rising salute thrust | Vertical T, kill move |
-| Dstrong | Cape sweep both sides | No T; cape hitbox, covers rolls |
+| Fstrong | Blood lance: lunges and flings the blood off the blade as a spear | Kill move; the lance is the T and reaches past the blade |
+| Ustrong | Crimson geyser: salute charge, thrust up, blood erupts off the point | Kill move; the geyser is the T; the rising thrust catches grounded foes |
+| Dstrong | Blood thorns: stabs down, blood pools out both sides and erupts into thorns | Hits both sides, front stronger, covers rolls |
 | Nair | Blade pirouette: one turn with the rapier held flat, then a flick | Four light spin hits and a finisher, no T, combo starter |
 | Fair | Flying lunge: body long and flat, arm dead straight | Main spacing aerial, T on the point |
 | Bair | Backhand cut: crescent behind him, legs kick forward | Fast, strong, T at the end of the cut |

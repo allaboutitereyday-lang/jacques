@@ -42,6 +42,13 @@ sprite_change_offset("uair", 56, 75);
 sprite_change_offset("uair_hurt", 112, 150);
 sprite_change_offset("dair", 56, 75);
 sprite_change_offset("dair_hurt", 112, 150);
+// strongs: 160x120 canvas, origin (56,99): room behind for dstrong and above for ustrong
+sprite_change_offset("fstrong", 56, 99);
+sprite_change_offset("fstrong_hurt", 112, 198);
+sprite_change_offset("ustrong", 56, 99);
+sprite_change_offset("ustrong_hurt", 112, 198);
+sprite_change_offset("dstrong", 56, 99);
+sprite_change_offset("dstrong_hurt", 112, 198);
 sprite_change_offset("plat", 32, 51);
 // hurtboxes are not shrunk by small_sprites: they are drawn at 2x, so their offsets are 2x the sprite origin
 sprite_change_offset("hurtbox", 23, 77);

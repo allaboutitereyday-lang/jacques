@@ -20,3 +20,11 @@ if (state_cat == SC_HITSTUN || state == PS_TUMBLE) {
         image_index = state_timer * 0.1;
     }
 }
+
+// Strong charge: while a strong is held, loop the two charge frames (window 2) off strong_charge.
+// Same approach as Kiryu's animation.gml (AnuraPixel).
+if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && (attack == AT_FSTRONG || attack == AT_USTRONG || attack == AT_DSTRONG)
+    && window == get_attack_value(attack, AG_STRONG_CHARGE_WINDOW) && strong_charge > 0) {
+    image_index = get_window_value(attack, window, AG_WINDOW_ANIM_FRAME_START)
+        + floor(strong_charge * 0.2) % get_window_value(attack, window, AG_WINDOW_ANIM_FRAMES);
+}
