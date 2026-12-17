@@ -149,6 +149,7 @@ def head(k, concept):
             else: del got[x, y]
     for (x, y), c in got.items():                   # drop lone pixels
         if sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, y + dy) in got) >= 1: k.put(x, y, c, 'head')
+    face(k)
     # his pointed ear, swept up and back through the hair
     m = k.mask('poly', [(948, 160), (962, 142), (994, 104), (982, 150), (968, 178), (950, 176)]).load()
     ear = [(x, y) for y in range(CD.H) for x in range(CD.W) if m[x, y]]
@@ -161,12 +162,53 @@ def head(k, concept):
     for X, Y, c in ((880, 182, SKIN_D), (884, 184, SKIN_D), (886, 197, OUT), (893, 199, OUT), (900, 197, OUT), (903, 195, SKIN_D)):
         k.put(*k.pix(X, Y), c, 'head')
     k.line([(900, 214), (926, 212)], SKIN_D, 1, 'head')
-    # the dark ribbon where the ponytail is tied
-    for X, Y in ((986, 200), (990, 204), (986, 206)): k.put(*k.pix(X, Y), OUT, 'head')
-    k.put(*k.pix(990, 198), COAT_HI, 'head')
-    ex, ey = k.pix(912, 160)                        # his eye, glowing yellow, under a dark brow
-    for dx, c in ((0, TRIM_HI), (1, TRIM)): k.put(ex + dx, ey, c, 'head')
-    for dx in (-1, 0, 1, 2): k.put(ex + dx, ey - 1, OUT, 'head')
+    # the ponytail's root: hair gathered at the nape behind the ear, joining the back of the head to the tail
+    # (card pixels; the concept ties it at x 987-1007, y 170-197)
+    H_HI, H, H_D = P[7], P[8], P[9]
+    root = {}
+    for y in range(22, 36):
+        for x in range(49, 62):
+            top = 22 + (x - 49) * 0.55; bot = 29 + (x - 49) * 0.45          # a band sloping down to where the tail flows out
+            if top <= y <= bot + 1: root[x, y] = H_HI if y - top < 1 else H_D if bot - y < 1.2 else H
+    for (x, y), c in root.items():
+        if k.part[y][x] != 'head' or k.col.getpixel((x, y))[:3] in (OUT,):
+            k.put(x, y, c, 'head')
+    for y in range(24, 32): k.put(55, y, OUT, 'head')                  # the dark ribbon round it
+    for y in range(25, 31): k.put(56, y, COAT if y % 2 else COAT_HI, 'head')
+
+# the face, by hand (card pixels): a 3/4 profile facing left. Each row: (y, left edge, right edge).
+FACE_ROWS = [(12, 30, 44), (13, 29, 44), (14, 28, 44), (15, 28, 44), (16, 27, 44), (17, 27, 44), (18, 28, 44), (19, 27, 44),
+             (20, 26, 44), (21, 25, 44), (22, 24, 44), (23, 24, 44), (24, 25, 44), (25, 26, 44), (26, 25, 44), (27, 25, 44),
+             (28, 26, 44), (29, 25, 43), (30, 26, 42), (31, 26, 41), (32, 27, 40), (33, 30, 41), (34, 32, 41)]
+
+
+def face(k):
+    """Skin lit on the front of the face and in shadow towards the ear and under the jaw, the profile outlined, then the
+    features: brows, the near eye half-lidded and glowing yellow, the far eye just past the nose bridge, the nose's
+    shadow, a slight smile, the cheekbone's shadow and the jaw line. The hair over the forehead stays on top."""
+    hair = {P[7], P[8], P[9]}
+    for y, xl, xr in FACE_ROWS:
+        for x in range(xl, xr + 1):
+            if y <= 14 and k.col.getpixel((x, y))[:3] in hair: continue         # bangs over the forehead
+            c = SKIN_HI if x < xl + 4 and y < 29 else SKIN_D if (x > xr - 3 or y >= 33) else SKIN
+            k.put(x, y, c, 'head')
+        if y > 14 or k.col.getpixel((xl - 1, y))[:3] not in hair: k.put(xl - 1, y, OUT, 'head')
+    k.put(26, 33, OUT, 'head'); k.put(27, 33, OUT, 'head'); k.put(28, 33, OUT, 'head'); k.put(29, 34, OUT, 'head')
+    k.put(30, 34, OUT, 'head'); k.put(31, 35, OUT, 'head')
+    marks = {
+        SKIN_D: [(38, y) for y in range(21, 28)] + [(39, y) for y in range(22, 29)] +          # under the cheekbone
+                [(x, 32 - (x - 28) // 4) for x in range(28, 43)] +                            # the jaw line
+                [(26, 23), (26, 24), (27, 24), (28, 28), (32, 20), (33, 20), (34, 20)],         # nose, lower lip, lower lid
+        P[9]: [(29, 16), (30, 16), (31, 16), (32, 15), (33, 15), (34, 15), (35, 15), (28, 16)],   # brows
+        OUT: [(31, 18), (32, 18), (33, 18), (34, 18), (35, 18), (31, 19), (35, 19),             # near eye: lid, corners
+              (28, 18), (29, 18), (27, 19),                                                    # far eye
+              (26, 27), (27, 27), (28, 27), (29, 26)],                                         # the smile
+        TRIM_HI: [(32, 19), (33, 19), (28, 19)],
+        TRIM: [(34, 19)],
+        SKIN_HI: [(24, 22), (25, 21), (30, 13), (31, 13)],                                      # nose tip, forehead
+    }
+    for c, pts in marks.items():
+        for x, y in pts: k.put(x, y, c, 'head')
 
 
 def outlines(k):
