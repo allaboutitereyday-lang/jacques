@@ -36,8 +36,17 @@ def pivot(h, d, arm):
     return c, math.hypot(tx - c[0], ty - c[1]), math.degrees(math.atan2(ty - c[1], tx - c[0]))
 
 
-def near(d, a0):
-    """d moved by whole turns to lie within half a turn of a0, so a swing past 180 degrees sweeps the short way."""
+def near(d, a0, way=0):
+    """d moved by whole turns to lie within half a turn of a0, so a swing past 180 degrees sweeps the short way.
+    way +1 / -1: the swing went clockwise / anticlockwise from a0, however far (the uair's arc over the head)."""
+    if way > 0:
+        while d <= a0: d += 360
+        while d - a0 > 360: d -= 360
+        return d
+    if way < 0:
+        while d >= a0: d -= 360
+        while a0 - d > 360: d += 360
+        return d
     while d - a0 > 180: d -= 360
     while d - a0 < -180: d += 360
     return d
@@ -54,11 +63,11 @@ def star(s, x, y, L=9, l=5):
     glint(s, round(x), round(y), True)
 
 
-def smear(a0, w=5, fade=False, arm=None):
+def smear(a0, w=5, fade=False, arm=None, way=0):
     """The swing smear: the path the point took from a0 round to the blade now, white at the outer rim (where the point
     was), steel within; a thin echo line inside it for speed. fade: the tail end of a swing, thinner and broken."""
     def f(s, h, d):
-        c, R, d = pivot(h, d, arm); R = round(R); d = near(d, a0)
+        c, R, d = pivot(h, d, arm); R = round(R); d = near(d, a0, way)
         cols = ('W', 'W', 'S', 'S', 'S', 'S', 'S')[:max(2, w)]
         if fade:
             n = int(abs(d - a0) * R / 20) + 2
@@ -75,11 +84,11 @@ def smear(a0, w=5, fade=False, arm=None):
     return f
 
 
-def blood_arc(a0, w=2.2, flung=3, seed=0, lag=6, arm=None):
+def blood_arc(a0, w=2.2, flung=3, seed=0, lag=6, arm=None, way=0):
     """Blood thrown off the point along the swing: a tapered band just inside the smear, thickest near the blade,
     and drops flung outward."""
     def f(s, h, d):
-        c, R, d = pivot(h, d, arm); R -= 4; d = near(d, a0); a1 = d - lag if d > a0 else d + lag
+        c, R, d = pivot(h, d, arm); R -= 4; d = near(d, a0, way); a1 = d - lag if d > a0 else d + lag
         m = Mask(); band(m, c, R, R, min(a0, a1), max(a0, a1), w, taper='tail' if d > a0 else 'both'); rnd = random.Random(seed)
         for k in range(flung):
             a = math.radians(a0 + (a1 - a0) * (0.3 + 0.25 * k)); rr = R + 6 + rnd.randint(0, 4)
