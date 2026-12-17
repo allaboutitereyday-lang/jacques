@@ -28,17 +28,68 @@ def speed(n, kind, t, v):
 
 
 MOVES = {
-    'nspecial': ('AT_NSPECIAL', 'NSpecial (blood bolt): blade cocked over the shoulder while a bead of blood swells on the point, then '
-                 'whipped forward and the bead flies as a bolt. Hold special to charge (window 2); 24+ frames throws the big bolt.', [
-        ((9, 3, 0), []),                                      # 1 blade up, back over the shoulder, cocked (frames 1-3)
-        ((40, 2, 3), []),                                     # 2 charge: the bead swells, blood swirls round it (4-5, looped; released early by attack_update)
-        ((7, 2, 5, 'sfx_swipe_medium1', 4), []),              # 3 leans back, then the swing (6-7)
-        ((4, 1, 7), []),                                      # 4 the bolt tears off the point (8): attack_update spawns it
-        ((20, 5, 8), []),                                     # 5 follow-through, recover (9-13)
+    'nspecial': ('AT_NSPECIAL', 'NSpecial (combo slash, after Marth; route idea from TheMH06\'s Workshop Roy): four swings. '
+                 'Press special (or attack) again during a swing or its ending to chain the next; the stick picks it: up, '
+                 'forward (none) or down. Hit 1 is a rising cut; hit 2 high cut / cut down / low stab; hit 3 over the top / '
+                 'chest sweep / floor sweep; hit 4 launcher / lunge tipper / stab flurry. Under Bloodlust the lunge flings the '
+                 'blood bolt off the point. Each window is startup / active / ending (windows 3k+1 / 3k+2 / 3k+3 for hits 1-3); '
+                 'the routing lives in attack_update.gml.', [
+        ((6, 1, 0, 'sfx_swipe_weak1', 4), []),                # 1 hit 1: wind, blade low (frame 1)
+        ((3, 1, 1), []),                                      # 2 rising cut (2): hit
+        ((14, 1, 2), []),                                     # 3 ending (3): chain from here
+        ((5, 1, 3, 'sfx_swipe_weak2', 3), []),                # 4 2 up: wind (4)
+        ((3, 1, 4), []),                                      # 5 high cut (5): hit
+        ((14, 1, 5), []),                                     # 6 ending (6)
+        ((5, 1, 6, 'sfx_swipe_weak2', 3), []),                # 7 2 fwd: blade raised (7)
+        ((3, 1, 7), []),                                      # 8 cut down (8): hit
+        ((14, 1, 8), []),                                     # 9 ending (9)
+        ((5, 1, 9, 'sfx_swipe_weak1', 3), []),                # 10 2 down: chamber (10)
+        ((3, 1, 10), []),                                     # 11 low stab (11): hit
+        ((14, 1, 11), []),                                    # 12 ending (12)
+        ((5, 1, 12, 'sfx_swipe_medium1', 3), []),             # 13 3 up: blade forward (13)
+        ((3, 1, 13), []),                                     # 14 over the top (14): hit
+        ((16, 1, 14), []),                                    # 15 ending (15)
+        ((5, 1, 15, 'sfx_swipe_medium1', 3), []),             # 16 3 fwd: cocked (16)
+        ((3, 1, 16), []),                                     # 17 chest sweep (17): hit
+        ((16, 1, 17), []),                                    # 18 ending (18)
+        ((5, 1, 18, 'sfx_swipe_medium1', 3), []),             # 19 3 down: crouched, cocked (19)
+        ((3, 1, 19), []),                                     # 20 floor sweep (20): hit
+        ((16, 1, 20), []),                                    # 21 ending (21)
+        ((7, 1, 21, 'sfx_swipe_heavy1', 5), []),              # 22 4 up: crouch, blade low (22)
+        ((6, 2, 22), []),                                     # 23 launcher (23-24): hit
+        ((20, 2, 24), []),                                    # 24 recover (25-26); attack_update ends the move
+        ((8, 1, 26, 'sfx_swipe_heavy2', 6), []),              # 25 4 fwd: drawn back (27)
+        ((4, 1, 27), speed(26, 'H', 2, 6)),                   # 26 lunge (28): hit, the tipper; Bloodlust: the bolt
+        ((22, 3, 28), []),                                    # 27 hold, recover (29-31); attack_update ends the move
+        ((6, 1, 31, 'sfx_swipe_medium2', 4), []),             # 28 4 down: chamber (32)
+        ((16, 4, 32), []),                                    # 29 stab flurry (33-36): four hits
+        ((18, 2, 36), []),                                    # 30 recover (37-38)
     ], [
-        ('bolt', 0, 36, 0, 0, 26, 16, 0, 2, 5, 40, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_medium1'),
-        ('bolt, charged', 0, 36, 0, 0, 36, 26, 0, 2, 9, 40, 7, 0.6, 8, 0.6, 1, 'sfx_blow_heavy1'),
-    ], {1: ('nspecial_proj', 9, 36), 2: ('nspecial_proj_big', 8, 36)}, []),
+        ('blade', 2, 3, 62, -66, 64, 60, 2, 2, 3, 70, 5, 0.1, 5, 0.2, 1, 'sfx_blow_weak1'),
+        ('tipper', 2, 3, 86, -80, 28, 28, 0, 3, 4, 70, 5.5, 0.15, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('blade', 5, 3, 46, -92, 60, 76, 2, 2, 3, 85, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
+        ('tipper', 5, 3, 38, -122, 28, 28, 0, 3, 4, 85, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
+        ('blade', 8, 3, 64, -50, 64, 80, 2, 2, 3, 45, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
+        ('tipper', 8, 3, 88, -16, 28, 28, 0, 3, 4, 45, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
+        ('blade', 11, 3, 64, -20, 56, 18, 2, 2, 3, 40, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
+        ('tipper', 11, 3, 92, -12, 28, 24, 0, 3, 4, 40, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
+        ('blade', 14, 3, 14, -104, 76, 64, 2, 2, 3, 95, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
+        ('tipper', 14, 3, -16, -122, 30, 30, 0, 3, 4, 95, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
+        ('blade', 17, 3, 60, -48, 84, 24, 2, 2, 3, 40, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
+        ('tipper', 17, 3, 96, -50, 26, 26, 0, 3, 4, 40, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
+        ('blade', 20, 3, 60, -14, 80, 22, 2, 2, 3, 60, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
+        ('tipper', 20, 3, 94, -10, 26, 24, 0, 3, 4, 60, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
+        ('blade', 23, 4, 36, -90, 80, 100, 2, 2, 5, 88, 7.5, 0.75, 7, 0.6, 4, 'sfx_blow_medium2'),
+        ('tipper', 23, 4, 8, -128, 32, 32, 0, 3, 6, 90, 8, 0.9, 9, 0.8, 4, 'sfx_blow_heavy1'),
+        ('blade', 26, 3, 66, -42, 56, 18, 2, 2, 4, 40, 6.5, 0.6, 6, 0.5, 4, 'sfx_blow_medium1'),
+        ('tipper', 26, 3, 98, -42, 30, 30, 0, 3, 7, 40, 7.5, 0.95, 10, 1.0, 4, 'sfx_blow_heavy2'),
+        ('stab', 29, 3, 76, -12, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 5, 'sfx_blow_weak1'),
+        ('stab', 29, 3, 78, -22, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 6, 'sfx_blow_weak1', 4),
+        ('stab', 29, 3, 76, -8, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 7, 'sfx_blow_weak1', 8),
+        ('last stab: blade', 29, 3, 72, -16, 50, 26, 2, 2, 3, 40, 6.5, 0.6, 6, 0.5, 8, 'sfx_blow_medium1', 12),
+        ('last stab: tipper', 29, 3, 94, -16, 28, 28, 0, 3, 4, 40, 7, 0.75, 8, 0.7, 8, 'sfx_blow_heavy1', 12),
+        ('blood bolt (Bloodlust)', 0, 36, 0, 0, 36, 26, 0, 2, 6, 40, 7, 0.6, 8, 0.6, 9, 'sfx_blow_heavy1'),
+    ], {24: ('nspecial_proj_big', 9, 36)}, []),
 
     'fspecial': ('AT_FSPECIAL', 'FSpecial (blood whip): the blood on the blade lashes out as a long whip and coils back. '
                  'The end of the whip is the tipper.', [

@@ -98,21 +98,74 @@ def shed(s, h, d):
     shade(s, m)
 
 
+# NSpecial (Isaiah: "a marth-like combo slash", 4 hits, branching; route idea after TheMH06's Workshop Roy): hit 1, then
+# hits 2-4 each up, forward or down by the stick. Every swing is wind / strike / follow; the finishers run longer.
+# Board: docs/boards/nspecial_combo_keys.png. The forward finisher flings the blood bolt while Bloodlust runs.
+import swordfx as X
+LIFT = (('swing', 40, 70), ('swing', -30, 30))
+COCK = dict(bent=(-120, -150), cape=(1, 0))
+
+
+def apex_star(s, h, d):
+    x, y = X.tip(h, d); X.star(s, x, y, 9, 5)
+
+
+def stab_n(deg, rows, seed):
+    return pose(7, 4, deg, ext=deg, stance=st(13, -11), flare=24, tail=1, tilt=3,
+                fx=both(X.ghosts(rows), X.pierce(10, False, False, ((3, 5),)), X.flick(3, 30, 6, seed=seed)))
+
+
 NSPECIAL = [
-    pose(1, 0, -60, bent=(-60, -110), stance=st(5, -7)),                                                 # 1 blade comes up
-    pose(1, -1, -110, bent=(-100, -135), stance=st(5, -7), cape=(1, 0), fx=bead(1.2)),                   # 2 back over the shoulder
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=bead(1.8)),                   # 3 cocked (key)
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(0), swirl(0), bead(2.4))),  # 4 charge loop
-    pose(1, -2, -140, bent=(-120, -150), stance=st(5, -7), cape=(1, 0), fx=both(ch(1), swirl(1), bead(3.0))),  # 5
-    pose(2, -3, -152, bent=(-128, -160), stance=st(4, -8), cape=(1, 0), flare=-6, fx=bead_pulled(3.0)),  # 6 leans back: anticipation
-    pose(2, 1, -60, ext=-60, stance=st(8, -8), flare=12, fx=both(smear(-150), trail_arc(-140))),   # 7 the swing (smear)
-    pose(3, 3, 2, ext=2, stance=st(11, -10), flare=28, tail=1,
-         fx=both(smear(-62, 3), muzzle, bolt(12, 3.0, 12))),                                   # 8 release: the bolt flies (key)
-    pose(3, 3, 12, ext=10, stance=st(11, -10), flare=22, tail=2, fx=both(fade, shed)),                   # 9 follow-through: the blade dips
-    pose(3, 2, 8, ext=6, stance=st(10, -9), flare=14, tail=1, fx=tipdrip(3)),                            # 10
-    pose(3, 1, 4, arm=(1, 0), stance=st(9, -8), flare=6, fx=tipdrip(2)),                                 # 11 recover
-    pose(2, 0, 2, arm=(0, 0), stance=st(7, -7)),                                                         # 12
-    pose(1, 0, 0, arm=(0, 0), stance=st(6, -6)),                                                         # 13 back to guard
+    # hit 1: rising cut (frames 1-3)
+    pose(1, -1, 24, ext=20, stance=st(7, -7), cape=(1, 0)),
+    pose(2, 3, -25, ext=-25, stance=st(9, -8), flare=18, tail=1, tilt=2, fx=both(X.smear(26, 5), X.blood_arc(14, seed=1))),
+    pose(2, 2, -42, ext=-40, stance=st(9, -8), flare=10, tail=1, fx=both(X.smear(-15, 2, fade=True), X.shed(31))),
+    # 2 up: high cut (4-6)
+    pose(2, 1, 32, ext=26, stance=st(8, -7), flare=6),
+    pose(1, 2, -75, ext=-70, stance=st(8, -7), tail=1, fx=both(X.smear(15, 5, arm=-70), X.blood_arc(-5, seed=2, arm=-70))),
+    pose(1, 1, -92, ext=-86, stance=st(8, -7), tail=1, fx=both(X.smear(-55, 2, fade=True, arm=-86), X.tipdrip(2))),
+    # 2 forward: cut down (7-9)
+    pose(1, 0, -78, ext=-72, stance=st(8, -7), cape=(1, 0)),
+    pose(3, 3, 25, ext=25, stance=st(10, -9), flare=20, tilt=3, fx=both(X.smear(-55, 5), X.blood_arc(-35, seed=3))),
+    pose(3, 3, 31, ext=30, stance=st(10, -9), flare=14, fx=both(X.smear(5, 2, fade=True), X.shed(32))),
+    # 2 down: low stab (10-12)
+    pose(4, 0, 15, arm=(-6, 1), stance=st(10, -9), cape=(1, 0)),
+    pose(6, 3, 22, ext=18, stance=st(12, -10), flare=20, tail=1, tilt=3, fx=both(X.pierce(14), X.flick(3, 30, 6, seed=4)), spark=(2, 0, True)),
+    pose(6, 3, 22, ext=18, stance=st(12, -10), flare=14, fx=X.fading(10, ())),
+    # 3 up: over the top (13-15)
+    pose(2, 2, 5, ext=5, stance=st(8, -7), flare=8),
+    pose(0, -1, -115, ext=-100, stance=st(6, -6), tail=2, arm_back=True, fx=both(X.smear(-20, 5, arm=-100), X.blood_arc(-40, seed=5, arm=-100))),
+    pose(0, -2, -140, ext=-122, stance=st(6, -6), tail=1, arm_back=True, fx=both(X.smear(-90, 2, fade=True, arm=-122), X.shed(33, fwd=-1))),
+    # 3 forward: chest sweep (16-18)
+    pose(2, -1, -150, stance=st(8, -8), **COCK),
+    pose(3, 4, -4, ext=-4, stance=st(11, -9), flare=24, tilt=4, tail=1, fx=X.flat_sweep(6)),
+    pose(3, 4, 4, ext=4, stance=st(11, -9), flare=16, fx=both(X.flat_sweep(6, faded=True), X.tipdrip(2))),
+    # 3 down: floor sweep (19-21)
+    pose(6, -1, -150, stance=st(11, -10), **COCK),
+    pose(9, 4, 22, ext=5, stance=st(13, -11), flare=26, tilt=5, fx=both(X.flat_sweep(7), X.dust(52, 0))),
+    pose(9, 4, 28, ext=12, stance=st(13, -11), flare=16, fx=both(X.flat_sweep(7, faded=True), X.dust(52, 1))),
+    # 4 up: launcher (22-26)
+    pose(5, 1, 16, ext=12, stance=st(11, -10), flare=8),
+    pose(-3, 0, -105, ext=-95, stance=LIFT, tail=2, arm_back=True,
+         fx=both(X.smear(30, 7, arm=-95), X.blood_arc(10, w=3, flung=5, seed=8, arm=-95), apex_star)),
+    pose(-4, 0, -100, ext=-92, stance=LIFT, tail=2, arm_back=True, fx=both(X.smear(-40, 3, fade=True, arm=-92), X.shed(34, fwd=-1))),
+    pose(1, 1, -70, bent=(-60, -110), stance=st(7, -7), tail=1, fx=X.tipdrip(3)),
+    pose(1, 0, -25, arm=(0, -1), stance=st(6, -6)),
+    # 4 forward: lunge, the tipper (27-31); attack_update flings the bolt off the point under Bloodlust
+    pose(2, -2, 0, arm=(-8, 0), stance=st(8, -8), cape=(1, 0)),
+    pose(4, 5, 0, ext=0, stance=st(14, -12), flare=36, tail=2, tilt=5,
+         fx=both(X.pierce(22), X.flick(5, 30, 9, seed=9), X.dust(16, 0, back=True)), spark=(2, 0, True)),
+    pose(4, 5, 0, ext=0, stance=st(14, -12), flare=28, tail=2, fx=both(X.fading(16), X.dust(16, 1, back=True))),
+    pose(3, 3, 4, arm=(1, 0), stance=st(11, -10), flare=14, fx=X.tipdrip(3)),
+    pose(2, 1, 2, arm=(0, 0), stance=st(8, -8), flare=4),
+    # 4 down: stab flurry (32-38)
+    pose(5, 0, 25, arm=(-6, 2), stance=st(12, -10), cape=(1, 0)),
+    stab_n(20, [(-5, -3), (5, -6)], 10),
+    stab_n(10, [(-9, -9), (4, 2)], 11),
+    stab_n(24, [(-4, -12), (6, 6)], 12),
+    stab_n(15, [(-5, -3), (5, -6), (-9, -9), (9, -10)], 13),
+    pose(6, 3, 15, ext=14, stance=st(12, -10), flare=14, fx=both(X.fading(8), X.tipdrip(3))),
+    pose(3, 1, 8, arm=(0, 0), stance=st(9, -8), flare=4),
 ]
 
 

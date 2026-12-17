@@ -29,11 +29,6 @@ if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && (attack == AT_FSTRO
         + floor(strong_charge * 0.2) % get_window_value(attack, window, AG_WINDOW_ANIM_FRAMES);
 }
 
-// NSpecial charge: loop window 2's two frames for as long as the window lasts.
-if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && attack == AT_NSPECIAL && window == 2) {
-    image_index = get_window_value(attack, window, AG_WINDOW_ANIM_FRAME_START) + floor(window_timer / 6) % 2;
-}
-
 // Bloodlust: while it runs, every sprite that shows the rapier plays its blood-coated copy (look B, soaked tip:
 // tools/build_bloodblade.py; init.gml lists them), and the plain one again once it ends. Same frames, so image_index
 // carries over.

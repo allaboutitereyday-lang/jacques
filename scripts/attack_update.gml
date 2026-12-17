@@ -56,20 +56,40 @@ if (attack == AT_JAB) {
     }
 }
 
-// NSpecial (blood bolt): hold special to charge in window 2. Letting go (after a short minimum) or reaching the end
-// throws it; 24+ frames of charge throws the big bolt. The bolt is spawned at the point as window 4 starts.
+// NSpecial (combo slash, after Marth; route idea from TheMH06's Workshop Roy). Hits 1-3 each run startup / active / ending
+// in windows 3k+1 / 3k+2 / 3k+3. A press of special or attack during a swing or its ending queues the next swing, the stick
+// picking it (up / forward or none / down); it starts once the ending has run 3 frames. No press: the move ends with the
+// ending. Hit 4 is windows 22-24 (up: launcher), 25-27 (forward: lunge) or 28-30 (down: stab flurry).
 if (attack == AT_NSPECIAL) {
-    if (window == 1 && window_timer == 1) nspec_big = false;
-    if (window == 2) {
-        if ((!special_down && window_timer >= 4) || window_timer >= get_window_value(AT_NSPECIAL, 2, AG_WINDOW_LENGTH) - 1) {
-            nspec_big = (window_timer >= 24);
-            window = 3;
+    if (window == 1 && window_timer == 1) nspec_queue = -1;
+    if (window >= 2 && window <= 21 && window % 3 != 1 && nspec_queue == -1 && (special_pressed || attack_pressed)) {
+        nspec_queue = 1;
+        if (!joy_pad_idle) {
+            if (joy_dir > 10 && joy_dir < 170) nspec_queue = 0;
+            else if (joy_dir > 190 && joy_dir < 350) nspec_queue = 2;
+        }
+        clear_button_buffer(PC_SPECIAL_PRESSED);
+        clear_button_buffer(PC_ATTACK_PRESSED);
+    }
+    if (window <= 21 && window % 3 == 0) {
+        if (nspec_queue != -1 && window_timer >= 3) {
+            var hit_done = (window == 3) ? 1 : ((window <= 12) ? 2 : 3);
+            window = 4 + 9 * (hit_done - 1) + 3 * nspec_queue;
             window_timer = 0;
+            nspec_queue = -1;
+        } else if (window_timer >= get_window_value(AT_NSPECIAL, window, AG_WINDOW_LENGTH) - 1) {
+            set_state(free ? PS_IDLE_AIR : PS_IDLE);
         }
     }
-    if (window == 4 && window_timer == 1 && !hitpause) {
-        create_hitbox(AT_NSPECIAL, nspec_big ? 2 : 1, x + 118 * spr_dir, y - 42);
+    if ((window == 24 || window == 27) && window_timer >= get_window_value(AT_NSPECIAL, window, AG_WINDOW_LENGTH) - 1) {
+        set_state(free ? PS_IDLE_AIR : PS_IDLE);
     }
+    // Bloodlust: the lunge flings the blood bolt off the point
+    if (window == 26 && window_timer == 1 && !hitpause && bloodlust_on) {
+        create_hitbox(AT_NSPECIAL, 24, x + 98 * spr_dir, y - 42);
+    }
+    // in the air he hangs on the swings (as Marth does)
+    if (free && vsp > 2) vsp = 2;
 }
 
 // DSpecial (blood ward): while he paints the ring and holds it (window 2) he cannot be hit; an enemy hitbox touching his hurtbox is

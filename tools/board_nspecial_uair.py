@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 import build_ground_options as G
 from build_ground_options import K, pose, st
-from swordfx import both, smear, blood_arc, pierce, fading, ghosts, flick, shed, tipdrip, star, tip, dust
+from swordfx import flat_sweep, both, smear, blood_arc, pierce, fading, ghosts, flick, shed, tipdrip, star, tip, dust
 K.IDLE, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 
 TUCK = (('swing', 40, 100), ('swing', 25, 95))
@@ -20,26 +20,6 @@ DANGLE = (('swing', 10, 25), ('swing', -8, 30))
 
 def apex_star(s, h, d):
     x, y = tip(h, d); star(s, x, y, 9, 5)
-
-
-def flat_sweep(seed):
-    """A flat swing round him at knee height, seen side-on: the far half of an ellipse from behind round to the point,
-    steel and thin where it began, white and two pixels thick at the blade, blood thrown off the near edge."""
-    import math, random
-    from tiltkit import put
-    from bloodfx import Mask, drop, shade
-    def f(s, h, d):
-        tx, ty = tip(h, d); cx = 30; rx = tx - cx; cy = ty - 1; ry = 5
-        for i in range(0, 181):
-            a = math.radians(180 + i); x, y = round(cx + math.cos(a) * rx), round(cy + math.sin(a) * ry)
-            hot = i > 110
-            put(s, x, y, 'W' if hot else 'S')
-            if hot: put(s, x, y + 1, 'S')
-        m = Mask(); rnd = random.Random(seed)
-        for k in range(4):
-            a = math.radians(300 + 14 * k); drop(m, cx + math.cos(a) * rx + rnd.randint(-2, 2), cy + 3 + rnd.randint(0, 2), 1.1, 0.8, 0.4)
-        shade(s, m)
-    return f
 
 
 # ---- NSpecial: the strike frame of every swing ----

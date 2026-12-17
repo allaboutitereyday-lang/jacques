@@ -200,3 +200,27 @@ def whirl(c, rx, ry, front=True):
             done.add((x, y)); put(s, x, y, 'W' if hot else 'S')
             if hot: put(s, x, y + (1 if sn > 0 else -1), 'T')
     return f
+
+
+def flat_sweep(seed, cx=30, ry=5, hot=110, faded=False):
+    """A flat swing round him (chest or knee height), seen side-on: the far half of an ellipse from behind round to the
+    point, steel and thin where it began, white and two pixels thick near the blade, blood thrown off the near edge.
+    faded: the follow-through, only a thin steel trace of the front half."""
+    import random
+    from bloodfx import Mask, drop, shade
+    def f(s, h, d):
+        tx, ty = tip(h, d); rx = tx - cx; cy = ty - 1
+        for i in range(90 if faded else 0, 181):
+            a = math.radians(180 + i); x, y = round(cx + math.cos(a) * rx), round(cy + math.sin(a) * ry)
+            if faded:
+                if i % 6 < 4: put(s, x, y, 'S')
+                continue
+            hh = i > hot
+            put(s, x, y, 'W' if hh else 'S')
+            if hh: put(s, x, y + 1, 'S')
+        if faded: return
+        m = Mask(); rnd = random.Random(seed)
+        for k in range(4):
+            a = math.radians(300 + 14 * k); drop(m, cx + math.cos(a) * rx + rnd.randint(-2, 2), cy + 3 + rnd.randint(0, 2), 1.1, 0.8, 0.4)
+        shade(s, m)
+    return f

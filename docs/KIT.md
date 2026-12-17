@@ -40,12 +40,17 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
 | Nair | Blade pirouette: one turn with the rapier held flat, then a flick | Four light spin hits and a finisher, no T, combo starter |
 | Fair | Flying lunge: body long and flat, arm dead straight | Main spacing aerial, T on the point |
 | Bair | Backhand cut: crescent behind him, legs kick forward | Fast, strong, T at the end of the cut |
-| Uair | Overhead arc: point sweeps front, over the head, to behind | Wide juggle, T at the apex |
+| Uair | Unfurl (after MedK and tome123's Mechlair): curls into a ball, then one tall arc from behind, over the head, to low in front, a crown of blood off the top | One big hit; T is the band along the top of the arc |
 | Dair | Diagonal stab: leans over, stabs down and forward | T spikes at an angle, blade pops up |
 
 ## Specials
 Every special hit throws a blood-splash hit effect (sprites/blood_splash_strip6.png); so does the bolt when it breaks.
-- **NSpecial — Blood bolt:** blade cocked over the shoulder while a bead of blood swells on the point, then whipped forward with a smear of blood; the bead tears off the point and flies as a projectile. Hold to charge: 24+ frames throws the big bolt. (Empowered version: to be decided with Bloodlust.)
+- **NSpecial — Combo slash** (after Marth; route idea from TheMH06's Workshop Roy): four swings. Press special or attack again during a swing or its ending to chain the next; the stick picks it.
+  - Hit 1: rising cut.
+  - Hit 2: up, high cut / forward, cut down / down, low stab.
+  - Hit 3: up, over the top (reaches behind) / forward, flat chest sweep / down, floor sweep.
+  - Hit 4: up, launcher / forward, lunge with a tipper / down, a flurry of four stabs.
+  - Under Bloodlust the forward lunge flings the blood bolt off the point. Hangs in the air while swinging.
 - **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip that unfurls, cracks at full reach and snaps back into a coil. The end of the whip (the crack) is the tipper.
 - **USpecial — Crimson corkscrew:** a rising thrust straight up, a ribbon of blood spiralling round him; four light hits on the way up, then the point bursts (finisher). Pratfall after.
 - **DSpecial — Blood ward:** paints a ring of blood in the air with the point, slowly, like a brush flourish, and holds it on the point; the counter is live while he paints and holds it. A blow landing while it is up is caught in a white flash and the ring bursts out into thorns with a shockwave (+20 Bloodlust once that is wired up).
