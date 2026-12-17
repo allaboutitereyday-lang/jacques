@@ -20,6 +20,10 @@ Hilt/blade-body hits are weak "sourspots". Landing tippers feeds **Bloodlust**.
     with a blood splash. Every tipper on the jab, tilts, dash attack and aerials gets a blood-edge hitbox 24 px further
     along the blade (custom value 81; `hitbox_init.gml` removes it while Bloodlust is off).
   - **Look:** outline pulses dark red to blood red, a red haze round him (`pre_draw.gml`), blood drips off him.
+  - **Blood blade** (Isaiah's pick B, soaked tip, `docs/boards/bloodblade_options.png`): the outer half of the rapier
+    is coated in blood with drips hanging off it, in every animation. `tools/build_bloodblade.py` finds the blade in
+    each strip and writes a `<name>_bl` copy (plus the offsets in `load.gml` and the list in `init.gml`);
+    `animation.gml` swaps the copies in while Bloodlust runs. Rerun it after re-exporting any strip.
 - Numbers are first guesses: tune from playtests.
 
 ## Normals (T = tipper)

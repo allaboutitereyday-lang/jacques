@@ -33,3 +33,11 @@ if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && (attack == AT_FSTRO
 if ((state == PS_ATTACK_GROUND || state == PS_ATTACK_AIR) && attack == AT_NSPECIAL && window == 2) {
     image_index = get_window_value(attack, window, AG_WINDOW_ANIM_FRAME_START) + floor(window_timer / 6) % 2;
 }
+
+// Bloodlust: while it runs, every sprite that shows the rapier plays its blood-coated copy (look B, soaked tip:
+// tools/build_bloodblade.py; init.gml lists them), and the plain one again once it ends. Same frames, so image_index
+// carries over.
+for (var i = 0; i < bl_count; i++) {
+    if (bloodlust_on && sprite_index == bl_from[i]) { sprite_index = bl_to[i]; break; }
+    if (!bloodlust_on && sprite_index == bl_to[i]) { sprite_index = bl_from[i]; break; }
+}

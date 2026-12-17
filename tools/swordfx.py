@@ -179,7 +179,8 @@ def skim(x0, x1, y=50):
 
 def whirl(c, rx, ry, front=True):
     """The nair's spin ring, solid so it reads at 1x: the half the blade is sweeping through now two pixels thick,
-    white on the rim, the other half a single steel line. front: the blade is on the near (lower) half."""
+    white on the rim over dark steel (not the blade's pale steel, so build_bloodblade never takes it for the blade), the
+    other half a single steel line. front: the blade is on the near (lower) half."""
     def f(s, h, d):
         done = set()
         for i in range(1440):
@@ -188,5 +189,5 @@ def whirl(c, rx, ry, front=True):
             hot = (sn > 0) == front
             if (x, y) in done: continue
             done.add((x, y)); put(s, x, y, 'W' if hot else 'S')
-            if hot: put(s, x, y + (1 if sn > 0 else -1), 'S')
+            if hot: put(s, x, y + (1 if sn > 0 else -1), 'T')
     return f
