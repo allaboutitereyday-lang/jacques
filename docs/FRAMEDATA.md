@@ -24,7 +24,7 @@ Frames are 60 per second. **Start** is the first active frame. **Endlag** is the
 | Fstrong | **13** | 13–17 | 37 | 20 | | 10–16 | yes | start 16 |
 | Ustrong | 11 | 11–19 | 39 | 20 | | 12–16 | yes | |
 | Dstrong | **12** | 12–17 | 39 | 22 | | 13–15 | yes | start 14 |
-| NSpecial | 7 per hit 1, then 6 per chained swing | | | | | 1–7 | | |
+| NSpecial | 7 per hit 1, then 6 per chained swing | | | | | 1–7 | yes (endings) | |
 | FSpecial | **13** | 13–22 | 42 | 20 | | 5–10 | yes | start 16 |
 | USpecial | 7 | 7–29 | 48 | 19 | | 2–7 | | |
 | DSpecial | counter | | | | | 11 | | |
