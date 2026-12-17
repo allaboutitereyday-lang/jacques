@@ -61,3 +61,8 @@ Every special hit throws a blood-splash hit effect (sprites/blood_splash_strip6.
 ## Open for Isaiah
 1. Numbers above are starting values; tune after playtesting.
 2. Frenzy uses Bleed, not a heal (Isaiah, 2026-12-15).
+
+## Art credits
+- Character concept: painting by Bulgakova Anastasia. The character select card (`charselect.png`, built by `tools/css_card.py`) is redrawn after it.
+- Sprite base and style: Kiryu by AnuraPixel (Workshop 3793740733).
+- Move references: Roy by TheMH06 (Workshop 3791348011), Mechlair by MedK and tome123 (Workshop 1924848558).
