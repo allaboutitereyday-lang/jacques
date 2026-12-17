@@ -62,6 +62,9 @@ if (attack == AT_JAB) {
 // ending. Hit 4 is windows 22-24 (up: launcher), 25-27 (forward: lunge) or 28-30 (down: stab flurry).
 if (attack == AT_NSPECIAL) {
     if (window == 1 && window_timer == 1) nspec_queue = -1;
+    // this script ends the endings itself, so it stretches them on a whiff as the engine would (whifflag: x1.5)
+    var nspec_len = get_window_value(AT_NSPECIAL, window, AG_WINDOW_LENGTH);
+    if (!has_hit && get_window_value(AT_NSPECIAL, window, AG_WINDOW_HAS_WHIFFLAG)) nspec_len = floor(nspec_len * 1.5);
     if (window >= 2 && window <= 21 && window % 3 != 1 && nspec_queue == -1 && (special_pressed || attack_pressed)) {
         nspec_queue = 1;
         if (!joy_pad_idle) {
@@ -77,11 +80,11 @@ if (attack == AT_NSPECIAL) {
             window = 4 + 9 * (hit_done - 1) + 3 * nspec_queue;
             window_timer = 0;
             nspec_queue = -1;
-        } else if (window_timer >= get_window_value(AT_NSPECIAL, window, AG_WINDOW_LENGTH) - 1) {
+        } else if (window_timer >= nspec_len - 1) {
             set_state(free ? PS_IDLE_AIR : PS_IDLE);
         }
     }
-    if ((window == 24 || window == 27) && window_timer >= get_window_value(AT_NSPECIAL, window, AG_WINDOW_LENGTH) - 1) {
+    if ((window == 24 || window == 27) && window_timer >= nspec_len - 1) {
         set_state(free ? PS_IDLE_AIR : PS_IDLE);
     }
     // Bloodlust: the lunge flings the blood bolt off the point

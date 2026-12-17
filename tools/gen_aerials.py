@@ -12,7 +12,7 @@ MOVES = {
         (6, 2, 2, 'sfx_swipe_weak2', 0),        # 2 first turn: front, behind (3-4)
         (6, 2, 4, 'sfx_swipe_weak2', 0),        # 3 second turn: front, behind (5-6)
         (3, 1, 6, 'sfx_swipe_medium1', 0),      # 4 finishing flick (7)
-        (12, 2, 7),                             # 5 recover (8-9)
+        (12, 2, 7, None, 0, True),              # 5 recover (8-9); whifflag
     ], [
         ('spin 1', 2, 2, 8, -42, 176, 44, 0, 2, 2, 70, 4, 0, 3, 0, 1, 'sfx_blow_weak1', 0),
         ('spin 2', 2, 2, 8, -42, 176, 44, 0, 2, 2, 70, 4, 0, 3, 0, 2, 'sfx_blow_weak1', 3),
@@ -24,7 +24,7 @@ MOVES = {
         (6, 2, 0, 'sfx_swipe_medium1', 4),      # 1 gather, chamber (1-2)
         (3, 1, 2),                              # 2 the lunge (3): hit
         (3, 1, 3),                              # 3 hold (4)
-        (11, 3, 4),                             # 4 retract (5-7)
+        (11, 3, 4, None, 0, True),              # 4 retract (5-7); whifflag
     ], [
         ('blade', 2, 3, 64, -50, 44, 16, 2, 2, 5, 45, 5, 0.4, 6, 0.4, 1, 'sfx_blow_medium1'),
         ('tipper', 2, 3, 92, -50, 24, 24, 0, 3, 8, 40, 6.5, 0.75, 9, 0.8, 1, 'sfx_blow_heavy1'),
@@ -33,7 +33,7 @@ MOVES = {
         (6, 2, 0, 'sfx_swipe_medium2', 4),      # 1 wind, blade swings under (1-2)
         (3, 1, 2),                              # 2 backhand cut (3): hit
         (3, 1, 3),                              # 3 follow-through (4)
-        (12, 3, 4),                             # 4 blade over the shoulder, recover (5-7)
+        (12, 3, 4, None, 0, True),              # 4 blade over the shoulder, recover (5-7); whifflag
     ], [
         ('blade', 2, 3, -44, -54, 44, 22, 2, 2, 6, 135, 6, 0.6, 7, 0.6, 1, 'sfx_blow_medium1'),
         ('rising sweep, low behind', 2, 1, -44, -14, 44, 48, 2, 2, 6, 135, 6, 0.6, 7, 0.6, 1, 'sfx_blow_medium1'),

@@ -22,6 +22,7 @@ set_window_value(atk, 2, AG_WINDOW_ANIM_FRAME_START, 1);
 set_window_value(atk, 3, AG_WINDOW_LENGTH, 14);
 set_window_value(atk, 3, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 3, AG_WINDOW_ANIM_FRAME_START, 2);
+set_window_value(atk, 3, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 4, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAMES, 1);
@@ -37,6 +38,7 @@ set_window_value(atk, 5, AG_WINDOW_ANIM_FRAME_START, 4);
 set_window_value(atk, 6, AG_WINDOW_LENGTH, 14);
 set_window_value(atk, 6, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 6, AG_WINDOW_ANIM_FRAME_START, 5);
+set_window_value(atk, 6, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 7, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 7, AG_WINDOW_ANIM_FRAMES, 1);
@@ -52,6 +54,7 @@ set_window_value(atk, 8, AG_WINDOW_ANIM_FRAME_START, 7);
 set_window_value(atk, 9, AG_WINDOW_LENGTH, 14);
 set_window_value(atk, 9, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 9, AG_WINDOW_ANIM_FRAME_START, 8);
+set_window_value(atk, 9, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 10, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 10, AG_WINDOW_ANIM_FRAMES, 1);
@@ -67,6 +70,7 @@ set_window_value(atk, 11, AG_WINDOW_ANIM_FRAME_START, 10);
 set_window_value(atk, 12, AG_WINDOW_LENGTH, 14);
 set_window_value(atk, 12, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 12, AG_WINDOW_ANIM_FRAME_START, 11);
+set_window_value(atk, 12, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 13, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 13, AG_WINDOW_ANIM_FRAMES, 1);
@@ -82,6 +86,7 @@ set_window_value(atk, 14, AG_WINDOW_ANIM_FRAME_START, 13);
 set_window_value(atk, 15, AG_WINDOW_LENGTH, 16);
 set_window_value(atk, 15, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 15, AG_WINDOW_ANIM_FRAME_START, 14);
+set_window_value(atk, 15, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 16, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 16, AG_WINDOW_ANIM_FRAMES, 1);
@@ -97,6 +102,7 @@ set_window_value(atk, 17, AG_WINDOW_ANIM_FRAME_START, 16);
 set_window_value(atk, 18, AG_WINDOW_LENGTH, 16);
 set_window_value(atk, 18, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 18, AG_WINDOW_ANIM_FRAME_START, 17);
+set_window_value(atk, 18, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 19, AG_WINDOW_LENGTH, 5);
 set_window_value(atk, 19, AG_WINDOW_ANIM_FRAMES, 1);
@@ -112,6 +118,7 @@ set_window_value(atk, 20, AG_WINDOW_ANIM_FRAME_START, 19);
 set_window_value(atk, 21, AG_WINDOW_LENGTH, 16);
 set_window_value(atk, 21, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 21, AG_WINDOW_ANIM_FRAME_START, 20);
+set_window_value(atk, 21, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 22, AG_WINDOW_LENGTH, 7);
 set_window_value(atk, 22, AG_WINDOW_ANIM_FRAMES, 1);
@@ -127,6 +134,7 @@ set_window_value(atk, 23, AG_WINDOW_ANIM_FRAME_START, 22);
 set_window_value(atk, 24, AG_WINDOW_LENGTH, 20);
 set_window_value(atk, 24, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 24, AG_WINDOW_ANIM_FRAME_START, 24);
+set_window_value(atk, 24, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 25, AG_WINDOW_LENGTH, 8);
 set_window_value(atk, 25, AG_WINDOW_ANIM_FRAMES, 1);
@@ -144,6 +152,7 @@ set_window_value(atk, 26, AG_WINDOW_HSPEED, 6);
 set_window_value(atk, 27, AG_WINDOW_LENGTH, 22);
 set_window_value(atk, 27, AG_WINDOW_ANIM_FRAMES, 3);
 set_window_value(atk, 27, AG_WINDOW_ANIM_FRAME_START, 28);
+set_window_value(atk, 27, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_window_value(atk, 28, AG_WINDOW_LENGTH, 6);
 set_window_value(atk, 28, AG_WINDOW_ANIM_FRAMES, 1);
@@ -159,6 +168,7 @@ set_window_value(atk, 29, AG_WINDOW_ANIM_FRAME_START, 32);
 set_window_value(atk, 30, AG_WINDOW_LENGTH, 18);
 set_window_value(atk, 30, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 30, AG_WINDOW_ANIM_FRAME_START, 36);
+set_window_value(atk, 30, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_num_hitboxes(atk, 24);
 

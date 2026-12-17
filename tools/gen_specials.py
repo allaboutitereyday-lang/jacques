@@ -36,34 +36,34 @@ MOVES = {
                  'the routing lives in attack_update.gml.', [
         ((6, 1, 0, 'sfx_swipe_weak1', 4), []),                # 1 hit 1: wind, blade low (frame 1)
         ((3, 1, 1), []),                                      # 2 rising cut (2): hit
-        ((14, 1, 2), []),                                     # 3 ending (3): chain from here
+        ((14, 1, 2, None, 0, True), []),                                     # 3 ending (3): chain from here
         ((5, 1, 3, 'sfx_swipe_weak2', 3), []),                # 4 2 up: wind (4)
         ((3, 1, 4), []),                                      # 5 high cut (5): hit
-        ((14, 1, 5), []),                                     # 6 ending (6)
+        ((14, 1, 5, None, 0, True), []),                                     # 6 ending (6)
         ((5, 1, 6, 'sfx_swipe_weak2', 3), []),                # 7 2 fwd: blade raised (7)
         ((3, 1, 7), []),                                      # 8 cut down (8): hit
-        ((14, 1, 8), []),                                     # 9 ending (9)
+        ((14, 1, 8, None, 0, True), []),                                     # 9 ending (9)
         ((5, 1, 9, 'sfx_swipe_weak1', 3), []),                # 10 2 down: chamber (10)
         ((3, 1, 10), []),                                     # 11 low stab (11): hit
-        ((14, 1, 11), []),                                    # 12 ending (12)
+        ((14, 1, 11, None, 0, True), []),                                    # 12 ending (12)
         ((5, 1, 12, 'sfx_swipe_medium1', 3), []),             # 13 3 up: blade forward (13)
         ((3, 1, 13), []),                                     # 14 over the top (14): hit
-        ((16, 1, 14), []),                                    # 15 ending (15)
+        ((16, 1, 14, None, 0, True), []),                                    # 15 ending (15)
         ((5, 1, 15, 'sfx_swipe_medium1', 3), []),             # 16 3 fwd: cocked (16)
         ((3, 1, 16), []),                                     # 17 chest sweep (17): hit
-        ((16, 1, 17), []),                                    # 18 ending (18)
+        ((16, 1, 17, None, 0, True), []),                                    # 18 ending (18)
         ((5, 1, 18, 'sfx_swipe_medium1', 3), []),             # 19 3 down: crouched, cocked (19)
         ((3, 1, 19), []),                                     # 20 floor sweep (20): hit
-        ((16, 1, 20), []),                                    # 21 ending (21)
+        ((16, 1, 20, None, 0, True), []),                                    # 21 ending (21)
         ((7, 1, 21, 'sfx_swipe_heavy1', 5), []),              # 22 4 up: crouch, blade low (22)
         ((6, 2, 22), []),                                     # 23 launcher (23-24): hit
-        ((20, 2, 24), []),                                    # 24 recover (25-26); attack_update ends the move
+        ((20, 2, 24, None, 0, True), []),                                    # 24 recover (25-26); attack_update ends the move
         ((8, 1, 26, 'sfx_swipe_heavy2', 6), []),              # 25 4 fwd: drawn back (27)
         ((4, 1, 27), speed(26, 'H', 2, 6)),                   # 26 lunge (28): hit, the tipper; Bloodlust: the bolt
-        ((22, 3, 28), []),                                    # 27 hold, recover (29-31); attack_update ends the move
+        ((22, 3, 28, None, 0, True), []),                                    # 27 hold, recover (29-31); attack_update ends the move
         ((6, 1, 31, 'sfx_swipe_medium2', 4), []),             # 28 4 down: chamber (32)
         ((16, 4, 32), []),                                    # 29 stab flurry (33-36): four hits
-        ((18, 2, 36), []),                                    # 30 recover (37-38)
+        ((18, 2, 36, None, 0, True), []),                                    # 30 recover (37-38)
     ], [
         ('blade', 2, 3, 64, -54, 64, 88, 2, 2, 3, 70, 5, 0.1, 5, 0.2, 1, 'sfx_blow_weak1'),
         ('tipper', 2, 3, 86, -80, 28, 28, 0, 3, 4, 70, 5.5, 0.15, 6, 0.3, 1, 'sfx_blow_medium1'),

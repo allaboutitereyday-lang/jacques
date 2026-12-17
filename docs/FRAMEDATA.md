@@ -11,14 +11,14 @@ Frames are 60 per second. **Start** is the first active frame. **Endlag** is the
 
 | Move | Start | Active | Total | Endlag | Land | Damage | Whifflag | Was |
 |---|---|---|---|---|---|---|---|---|
-| Jab | **4** | 4 (flurry to 29) | 50 | 21 | | 1–5 | | start 6 |
-| Ftilt | **7** | 7–15 | 28 | 13 | | 3–8 | | start 8 |
-| Utilt | 6 | 6–15 | 27 | 12 | | 5–8 | | |
-| Dtilt | 5 | 5–7 | 17 | 10 | | 4–6 | | |
+| Jab | **4** | 4 (flurry to 29) | 50 | 21 | | 1–5 | yes | start 6 |
+| Ftilt | **7** | 7–15 | 28 | 13 | | 3–8 | yes | start 8 |
+| Utilt | 6 | 6–15 | 27 | 12 | | 5–8 | yes | |
+| Dtilt | 5 | 5–7 | 17 | 10 | | 4–6 | yes | |
 | Dash attack | **9** | 9–13 | 30 | **17** | | 5–9 | yes | start 10, endlag 20 |
-| Nair | 6 | 6–20 | 32 | 12 | **5** | 2–4 | | land 6 |
-| Fair | **7** | 7–9 | 23 | **14** | **5** | 5–8 | | start 8, endlag 19, land 7 |
-| Bair | 7 | 7–9 | 24 | **15** | **7** | 6–10 | | endlag 17, land 8 |
+| Nair | 6 | 6–20 | 32 | 12 | **5** | 2–4 | yes | land 6 |
+| Fair | **7** | 7–9 | 23 | **14** | **5** | 5–8 | yes | start 8, endlag 19, land 7 |
+| Bair | 7 | 7–9 | 24 | **15** | **7** | 6–10 | yes | endlag 17, land 8 |
 | Uair | **8** | 8–11 | 26 | **15** | **6** | 6–9 | yes | start 10, endlag 18, land 7 |
 | Dair | 10 | 10–12 | 29 | **17** | **8** | 5–9 | yes | endlag 19, land 9 |
 | Fstrong | **13** | 13–17 | 37 | 20 | | 10–16 | yes | start 16 |
@@ -29,9 +29,11 @@ Frames are 60 per second. **Start** is the first active frame. **Endlag** is the
 | USpecial | 7 | 7–29 | 48 | 19 | | 2–7 | | |
 | DSpecial | counter | | | | | 11 | | |
 
-**Whifflag rule:** RoA adds half again to a whifflag window's length when the move misses.
-- The pokes have no whifflag, so their endlag is the same whether they hit or miss: jab, tilts, nair, fair, bair. That is the spacing identity: a well-spaced whiff is safe.
-- The commitment moves have it: dash attack, strongs, FSpecial, uair, dair.
+**Whifflag:** RoA makes a whifflag window half again as long when the move misses.
+- Every move has it on its recovery: jab (the recovery after hit 1 or the finisher), tilts, dash attack, aerials, strongs, FSpecial, and each NSpecial ending.
+- NSpecial: attack_update.gml ends those windows itself, so it stretches them the same way. A miss still chains on the same frame; only stopping costs more.
+- USpecial (ends in pratfall) and DSpecial (a counter) have none.
+- The Endlag column above is the on-hit (or on-shield) value.
 
 **Movement:**
 
@@ -49,7 +51,7 @@ That puts him between Kiryu (dash 5.7, air 4.3) and TheMH06's Roy (dash 7.5, air
 
 | | Jab | Ftilt | Fair start / endlag / land | Bair | Uair | Fstrong | Whifflag |
 |---|---|---|---|---|---|---|---|
-| Jacques | 4 | 7 | 7 / 14 / 5 | 7 / 15 / 7 | 8 / 15 / 6 | 13 | commitment moves |
+| Jacques | 4 | 7 | 7 / 14 / 5 | 7 / 15 / 7 | 8 / 15 / 6 | 13 | everything but USpecial, DSpecial |
 | Kiryu (AnuraPixel) | 4 | 10 | 13 / 18 / 8 | 7 / 11 / 6 | 15 / 13 / 9 | 17 | everything |
 | Roy (TheMH06) | 5 | 8 | 9 / 15 / 4 | 9 / 18 / 6 | 7 / 19 / 7 | 14 | everything |
 | Mechlair (MedK, tome123) | 7 | 8 | 8 / 15 / 6 | 8 / 17 / 9 | 10 / 18 / 8 | 12 | everything |

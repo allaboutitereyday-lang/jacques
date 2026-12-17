@@ -41,6 +41,7 @@ set_window_value(atk, 6, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 6, AG_WINDOW_ANIM_FRAME_START, 8);
 
 set_window_value(atk, 7, AG_WINDOW_LENGTH, 12);
+set_window_value(atk, 7, AG_WINDOW_HAS_WHIFFLAG, 1);
 set_window_value(atk, 7, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 7, AG_WINDOW_ANIM_FRAME_START, 9);
 

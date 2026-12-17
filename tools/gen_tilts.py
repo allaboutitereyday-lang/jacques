@@ -49,7 +49,7 @@ MOVES = {
         (4, 2, 5),                              # 3 cut follow-through, chamber (6-7)
         (3, 1, 7, 'sfx_swipe_medium2', 0),      # 4 the point (frame 8): hit 2
         (3, 1, 8),                              # 5 hold (9)
-        (10, 3, 9),                             # 6 recover to en garde (10-12)
+        (10, 3, 9, None, 0, True),              # 6 recover to en garde (10-12); whifflag
     ], [
         # hit 1 has fixed, small knockback so the point (hit 2) follows up
         ('hit 1: crescent cut in front', 2, 2, 62, -70, 72, 112, 1, 2, 3, 40, 3.5, 0, 5, 0, 1, 'sfx_blow_weak1'),
@@ -62,7 +62,7 @@ MOVES = {
         (2, 1, 3),                              # 3 rising, high in front (4)
         (3, 1, 4),                              # 4 apex (5): tipper
         (2, 1, 5),                              # 5 over the head (6)
-        (12, 5, 6),                             # 6 behind, carry, en garde (7-11)
+        (12, 5, 6, None, 0, True),              # 6 behind, carry, en garde (7-11); whifflag
     ], [
         # one hit per use (shared group); low knockback growth so it strings into itself and aerials
         ('low front, rising', 2, 3, 60, -46, 64, 84, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
@@ -75,7 +75,7 @@ MOVES = {
         (4, 2, 0, 'sfx_swipe_weak1', 2),        # 1 drop, coil (1-2)
         (2, 1, 2),                              # 2 thrust (3): hit
         (3, 1, 3),                              # 3 hold (4)
-        (8, 2, 4),                              # 4 retract to crouch (5-6)
+        (8, 2, 4, None, 0, True),               # 4 retract to crouch (5-6); whifflag
     ], [
         # the blade pops them up to follow with utilt or an aerial; the tipper sends them away low
         ('blade', 2, 3, 62, -22, 44, 14, 2, 2, 4, 70, 5, 0.25, 5, 0.2, 1, 'sfx_blow_weak1'),

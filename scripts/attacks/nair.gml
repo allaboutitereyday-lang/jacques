@@ -40,6 +40,7 @@ set_window_value(atk, 4, AG_WINDOW_SFX_FRAME, 0);
 set_window_value(atk, 5, AG_WINDOW_LENGTH, 12);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAME_START, 7);
+set_window_value(atk, 5, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_num_hitboxes(atk, 5);
 

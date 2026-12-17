@@ -25,6 +25,7 @@ set_window_value(atk, 3, AG_WINDOW_ANIM_FRAME_START, 3);
 set_window_value(atk, 4, AG_WINDOW_LENGTH, 8);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAMES, 2);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAME_START, 4);
+set_window_value(atk, 4, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_num_hitboxes(atk, 3);
 
