@@ -8,11 +8,11 @@ from gen_tilts import window, hitbox, ROOT
 
 MOVES = {
     'fstrong': ('AT_FSTRONG', 'Fstrong (blood lance): charges coiled back as blood gathers on the blade, then lunges and flings it off the point as a spear. The lance is the tipper and reaches past the blade.', [
-        (8, 2, 0),                               # 1 ready, coiling (frames 1-2)
+        (5, 2, 0),                               # 1 ready, coiling (frames 1-2)
         (4, 2, 2),                               # 2 charge window: blood gathering (3-4, looped while held)
         (3, 1, 4, 'sfx_swipe_heavy1', 0),        # 3 release (5)
         (5, 2, 5),                               # 4 the lance, flying on (6-7): hits
-        (20, 4, 7),                              # 5 it breaks into beads, recover (8-11)
+        (20, 4, 7, None, 0, True),               # 5 it breaks into beads, recover (8-11); whifflag
     ], [
         ('blade (sour)', 4, 3, 64, -38, 64, 18, 2, 2, 10, 45, 7, 0.8, 8, 0.8, 1, 'sfx_blow_medium3'),
         ('blood lance (tipper)', 4, 3, 134, -38, 72, 20, 2, 3, 16, 40, 8, 1.1, 12, 1.0, 1, 'sfx_blow_heavy2'),
@@ -23,7 +23,7 @@ MOVES = {
         (4, 2, 1),                               # 2 charge window: salute (2-3, looped while held)
         (3, 1, 3, 'sfx_swipe_heavy2', 0),        # 3 rising thrust (4): catches grounded foes in front
         (6, 2, 4),                               # 4 geyser (5-6): hits
-        (20, 4, 6),                              # 5 it rains down, lower the blade (7-10)
+        (20, 4, 6, None, 0, True),               # 5 it rains down, lower the blade (7-10); whifflag
     ], [
         ('rising thrust, in front', 3, 3, 24, -84, 48, 96, 2, 2, 12, 88, 8, 0.95, 9, 0.8, 1, 'sfx_blow_medium3'),
         ('blade (sour)', 4, 3, 12, -112, 22, 52, 2, 2, 12, 90, 8, 0.95, 9, 0.8, 1, 'sfx_blow_medium3'),
@@ -31,11 +31,11 @@ MOVES = {
         ('geyser at full height (tipper)', 4, 3, 12, -172, 48, 64, 0, 3, 16, 90, 8.5, 1.15, 12, 1.0, 1, 'sfx_blow_heavy2', 3),
     ]),
     'dstrong': ('AT_DSTRONG', 'Dstrong (blood thorns): stabs down at his feet, blood pools out both sides and erupts into thorns. One hit each side, front stronger.', [
-        (6, 1, 0),                               # 1 blade up (frame 1)
+        (4, 1, 0),                               # 1 blade up (frame 1)
         (4, 2, 1),                               # 2 charge window (2-3, looped while held)
         (3, 1, 3, 'sfx_swipe_heavy1', 0),        # 3 the stab, blood spreads (4)
         (6, 2, 4),                               # 4 thorns rising, full (5-6): hits
-        (22, 4, 6),                              # 5 thorns collapse, pull the blade out (7-10)
+        (22, 4, 6, None, 0, True),               # 5 thorns collapse, pull the blade out (7-10); whifflag
     ], [
         ('front thorns, rising', 4, 3, 52, -16, 52, 32, 2, 2, 15, 45, 8, 1.05, 11, 1.0, 1, 'sfx_blow_heavy1'),
         ('back thorns, rising', 4, 3, -14, -14, 56, 28, 2, 2, 13, 135, 8, 1.0, 10, 0.9, 1, 'sfx_blow_heavy1'),

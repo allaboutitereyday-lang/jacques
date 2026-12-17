@@ -7,12 +7,12 @@ set_attack_value(atk, AG_SPRITE, sprite_get("jab"));
 set_attack_value(atk, AG_HURTBOX_SPRITE, sprite_get("jab_hurt"));
 set_attack_value(atk, AG_NUM_WINDOWS, 7);
 
-set_window_value(atk, 1, AG_WINDOW_LENGTH, 5);
+set_window_value(atk, 1, AG_WINDOW_LENGTH, 3);   // startup 4 (rushdown pass, 2026-12-16)
 set_window_value(atk, 1, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 1, AG_WINDOW_ANIM_FRAME_START, 0);
 set_window_value(atk, 1, AG_WINDOW_HAS_SFX, 1);
 set_window_value(atk, 1, AG_WINDOW_SFX, asset_get("sfx_swipe_weak2"));
-set_window_value(atk, 1, AG_WINDOW_SFX_FRAME, 3);
+set_window_value(atk, 1, AG_WINDOW_SFX_FRAME, 1);
 
 set_window_value(atk, 2, AG_WINDOW_LENGTH, 3);
 set_window_value(atk, 2, AG_WINDOW_ANIM_FRAMES, 1);

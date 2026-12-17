@@ -8,7 +8,7 @@ set_attack_value(atk, AG_HURTBOX_SPRITE, sprite_get("dstrong_hurt"));
 set_attack_value(atk, AG_NUM_WINDOWS, 5);
 set_attack_value(atk, AG_STRONG_CHARGE_WINDOW, 2);
 
-set_window_value(atk, 1, AG_WINDOW_LENGTH, 6);
+set_window_value(atk, 1, AG_WINDOW_LENGTH, 4);
 set_window_value(atk, 1, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 1, AG_WINDOW_ANIM_FRAME_START, 0);
 
@@ -30,6 +30,7 @@ set_window_value(atk, 4, AG_WINDOW_ANIM_FRAME_START, 4);
 set_window_value(atk, 5, AG_WINDOW_LENGTH, 22);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAMES, 4);
 set_window_value(atk, 5, AG_WINDOW_ANIM_FRAME_START, 6);
+set_window_value(atk, 5, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_num_hitboxes(atk, 4);
 

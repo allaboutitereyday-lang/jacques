@@ -65,21 +65,21 @@ MOVES = {
         ((16, 4, 32), []),                                    # 29 stab flurry (33-36): four hits
         ((18, 2, 36), []),                                    # 30 recover (37-38)
     ], [
-        ('blade', 2, 3, 62, -66, 64, 60, 2, 2, 3, 70, 5, 0.1, 5, 0.2, 1, 'sfx_blow_weak1'),
+        ('blade', 2, 3, 64, -54, 64, 88, 2, 2, 3, 70, 5, 0.1, 5, 0.2, 1, 'sfx_blow_weak1'),
         ('tipper', 2, 3, 86, -80, 28, 28, 0, 3, 4, 70, 5.5, 0.15, 6, 0.3, 1, 'sfx_blow_medium1'),
-        ('blade', 5, 3, 46, -92, 60, 76, 2, 2, 3, 85, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
+        ('blade', 5, 3, 58, -82, 80, 104, 2, 2, 3, 85, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
         ('tipper', 5, 3, 38, -122, 28, 28, 0, 3, 4, 85, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
-        ('blade', 8, 3, 64, -50, 64, 80, 2, 2, 3, 45, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
+        ('blade', 8, 3, 64, -62, 64, 104, 2, 2, 3, 45, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
         ('tipper', 8, 3, 88, -16, 28, 28, 0, 3, 4, 45, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
         ('blade', 11, 3, 64, -20, 56, 18, 2, 2, 3, 40, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
         ('tipper', 11, 3, 92, -12, 28, 24, 0, 3, 4, 40, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
-        ('blade', 14, 3, 14, -104, 76, 64, 2, 2, 3, 95, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
+        ('blade', 14, 3, 24, -100, 120, 72, 2, 2, 3, 95, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
         ('tipper', 14, 3, -16, -122, 30, 30, 0, 3, 4, 95, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
         ('blade', 17, 3, 60, -48, 84, 24, 2, 2, 3, 40, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
         ('tipper', 17, 3, 96, -50, 26, 26, 0, 3, 4, 40, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
         ('blade', 20, 3, 60, -14, 80, 22, 2, 2, 3, 60, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
         ('tipper', 20, 3, 94, -10, 26, 24, 0, 3, 4, 60, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
-        ('blade', 23, 4, 36, -90, 80, 100, 2, 2, 5, 88, 7.5, 0.75, 7, 0.6, 4, 'sfx_blow_medium2'),
+        ('blade', 23, 4, 44, -88, 96, 104, 2, 2, 5, 88, 7.5, 0.75, 7, 0.6, 4, 'sfx_blow_medium2'),
         ('tipper', 23, 4, 8, -128, 32, 32, 0, 3, 6, 90, 8, 0.9, 9, 0.8, 4, 'sfx_blow_heavy1'),
         ('blade', 26, 3, 66, -42, 56, 18, 2, 2, 4, 40, 6.5, 0.6, 6, 0.5, 4, 'sfx_blow_medium1'),
         ('tipper', 26, 3, 98, -42, 30, 30, 0, 3, 7, 40, 7.5, 0.95, 10, 1.0, 4, 'sfx_blow_heavy2'),
@@ -93,10 +93,10 @@ MOVES = {
 
     'fspecial': ('AT_FSPECIAL', 'FSpecial (blood whip): the blood on the blade lashes out as a long whip and coils back. '
                  'The end of the whip is the tipper.', [
-        ((12, 4, 0), []),                                     # 1 blade up, cocked, blood gathering, leans back (frames 1-4)
+        ((9, 4, 0), []),                                      # 1 blade up, cocked, blood gathering, leans back (frames 1-4)
         ((3, 1, 4, 'sfx_swipe_heavy1', 0), []),               # 2 the swing (5)
         ((10, 4, 5), []),                                     # 3 the whip unfurls, cracks at full reach (6-9): hits
-        ((20, 5, 9), []),                                     # 4 snaps back, coils, recover (10-14)
+        ((20, 5, 9, None, 0, True), []),                      # 4 snaps back, coils, recover (10-14); whifflag
     ], [
         ('blade', 3, 10, 70, -46, 52, 16, 2, 1, 5, 50, 5.5, 0.4, 5, 0.4, 1, 'sfx_blow_weak1'),
         ('whip unfurling', 3, 2, 112, -46, 36, 18, 2, 2, 6, 45, 6, 0.5, 6, 0.5, 1, 'sfx_blow_medium2'),

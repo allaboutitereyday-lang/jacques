@@ -7,7 +7,7 @@ set_attack_value(atk, AG_SPRITE, sprite_get("dair"));
 set_attack_value(atk, AG_HURTBOX_SPRITE, sprite_get("dair_hurt"));
 set_attack_value(atk, AG_NUM_WINDOWS, 4);
 set_attack_value(atk, AG_HAS_LANDING_LAG, 1);
-set_attack_value(atk, AG_LANDING_LAG, 9);
+set_attack_value(atk, AG_LANDING_LAG, 8);
 
 set_window_value(atk, 1, AG_WINDOW_LENGTH, 9);
 set_window_value(atk, 1, AG_WINDOW_ANIM_FRAMES, 2);
@@ -24,9 +24,10 @@ set_window_value(atk, 3, AG_WINDOW_LENGTH, 4);
 set_window_value(atk, 3, AG_WINDOW_ANIM_FRAMES, 1);
 set_window_value(atk, 3, AG_WINDOW_ANIM_FRAME_START, 3);
 
-set_window_value(atk, 4, AG_WINDOW_LENGTH, 15);
+set_window_value(atk, 4, AG_WINDOW_LENGTH, 13);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAMES, 3);
 set_window_value(atk, 4, AG_WINDOW_ANIM_FRAME_START, 4);
+set_window_value(atk, 4, AG_WINDOW_HAS_WHIFFLAG, 1);
 
 set_num_hitboxes(atk, 3);
 

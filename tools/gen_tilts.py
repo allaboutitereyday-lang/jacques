@@ -8,13 +8,14 @@ BLOOD_EDGE = 81    # custom hitbox value: 1 on a blood-edge hitbox, which only e
 SHOULDER = (10, -50)   # game px from the origin: the blade's root, to find which way each tipper points
 
 
-def window(atk, n, length, frames, start, sfx=None, sfx_frame=0):
+def window(atk, n, length, frames, start, sfx=None, sfx_frame=0, whiff=False):
     s = [f'set_window_value({atk}, {n}, AG_WINDOW_LENGTH, {length});',
          f'set_window_value({atk}, {n}, AG_WINDOW_ANIM_FRAMES, {frames});',
          f'set_window_value({atk}, {n}, AG_WINDOW_ANIM_FRAME_START, {start});']
     if sfx:
         s += [f'set_window_value({atk}, {n}, AG_WINDOW_HAS_SFX, 1);', f'set_window_value({atk}, {n}, AG_WINDOW_SFX, asset_get("{sfx}"));',
               f'set_window_value({atk}, {n}, AG_WINDOW_SFX_FRAME, {sfx_frame});']
+    if whiff: s.append(f'set_window_value({atk}, {n}, AG_WINDOW_HAS_WHIFFLAG, 1);')
     return '\n'.join(s)
 
 
@@ -43,7 +44,7 @@ def with_edges(hbs, reach=24):
 
 MOVES = {
     'ftilt': ('AT_FTILT', 'Ftilt (coupé): blade raised high, a crescent cut down in front (hit 1), then it stops level as a thrust (hit 2, tipper on the point).', [
-        (7, 4, 0, 'sfx_swipe_medium1', 4),      # 1 lift to the high guard, cut begins (frames 1-4)
+        (6, 4, 0, 'sfx_swipe_medium1', 4),      # 1 lift to the high guard, cut begins (frames 1-4)
         (2, 1, 4),                              # 2 the cut (frame 5): hit 1
         (4, 2, 5),                              # 3 cut follow-through, chamber (6-7)
         (3, 1, 7, 'sfx_swipe_medium2', 0),      # 4 the point (frame 8): hit 2
@@ -65,7 +66,7 @@ MOVES = {
     ], [
         # one hit per use (shared group); low knockback growth so it strings into itself and aerials
         ('low front, rising', 2, 3, 60, -46, 64, 84, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
-        ('high front', 3, 2, 48, -92, 52, 72, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('high front', 3, 2, 60, -72, 60, 100, 1, 2, 5, 85, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
         ('apex: blade', 4, 3, 14, -98, 22, 50, 1, 2, 6, 90, 6.5, 0.4, 7, 0.3, 1, 'sfx_blow_medium1'),
         ('apex: tipper', 4, 3, 18, -128, 30, 30, 0, 3, 8, 90, 7.5, 0.65, 9, 0.7, 1, 'sfx_blow_heavy1'),
         ('behind the head', 5, 2, -16, -102, 46, 50, 1, 2, 5, 100, 6.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gen_tilts import window, hitbox, with_edges, ROOT
 
 MOVES = {
-    'nair': ('AT_NAIR', 6, 'Nair (blade pirouette): one turn in the air with the rapier held flat, a ring of light hits round his waist, then a finishing flick.', [
+    'nair': ('AT_NAIR', 5, 'Nair (blade pirouette): one turn in the air with the rapier held flat, a ring of light hits round his waist, then a finishing flick.', [
         (5, 2, 0, 'sfx_swipe_weak1', 3),        # 1 blade back, swings toward us (frames 1-2)
         (6, 2, 2, 'sfx_swipe_weak2', 0),        # 2 first turn: front, behind (3-4)
         (6, 2, 4, 'sfx_swipe_weak2', 0),        # 3 second turn: front, behind (5-6)
@@ -20,38 +20,39 @@ MOVES = {
         ('spin 4', 3, 2, 8, -42, 176, 44, 0, 2, 2, 70, 4, 0, 3, 0, 4, 'sfx_blow_weak1', 3),
         ('finishing flick', 4, 3, 62, -36, 60, 30, 1, 2, 4, 45, 6, 0.6, 7, 0.5, 5, 'sfx_blow_medium1'),
     ]),
-    'fair': ('AT_FAIR', 7, 'Fair (flying lunge): body long and flat, legs trailing, arm dead straight. Tipper on the point.', [
-        (7, 2, 0, 'sfx_swipe_medium1', 5),      # 1 gather, chamber (1-2)
+    'fair': ('AT_FAIR', 5, 'Fair (flying lunge): body long and flat, legs trailing, arm dead straight. Tipper on the point.', [
+        (6, 2, 0, 'sfx_swipe_medium1', 4),      # 1 gather, chamber (1-2)
         (3, 1, 2),                              # 2 the lunge (3): hit
-        (4, 1, 3),                              # 3 hold (4)
-        (15, 3, 4),                             # 4 retract (5-7)
+        (3, 1, 3),                              # 3 hold (4)
+        (11, 3, 4),                             # 4 retract (5-7)
     ], [
         ('blade', 2, 3, 64, -50, 44, 16, 2, 2, 5, 45, 5, 0.4, 6, 0.4, 1, 'sfx_blow_medium1'),
         ('tipper', 2, 3, 92, -50, 24, 24, 0, 3, 8, 40, 6.5, 0.75, 9, 0.8, 1, 'sfx_blow_heavy1'),
     ]),
-    'bair': ('AT_BAIR', 8, 'Bair (backhand cut): the blade snaps round behind him in a crescent, legs kicking forward. Tipper at the end of the cut.', [
+    'bair': ('AT_BAIR', 7, 'Bair (backhand cut): the blade snaps round behind him in a crescent, legs kicking forward. Tipper at the end of the cut.', [
         (6, 2, 0, 'sfx_swipe_medium2', 4),      # 1 wind, blade swings under (1-2)
         (3, 1, 2),                              # 2 backhand cut (3): hit
         (3, 1, 3),                              # 3 follow-through (4)
-        (14, 3, 4),                             # 4 blade over the shoulder, recover (5-7)
+        (12, 3, 4),                             # 4 blade over the shoulder, recover (5-7)
     ], [
         ('blade', 2, 3, -44, -54, 44, 22, 2, 2, 6, 135, 6, 0.6, 7, 0.6, 1, 'sfx_blow_medium1'),
+        ('rising sweep, low behind', 2, 1, -44, -14, 44, 48, 2, 2, 6, 135, 6, 0.6, 7, 0.6, 1, 'sfx_blow_medium1'),
         ('tipper', 2, 3, -70, -56, 26, 26, 0, 3, 10, 135, 7, 0.95, 10, 1.0, 1, 'sfx_blow_heavy2'),
     ]),
-    'uair': ('AT_UAIR', 7, 'Uair (unfurl, after MedK and tome123\'s Mechlair): curls into a ball with the blade low behind, then unfurls and sweeps one tall arc from behind, over his head, to low in front, a crown of blood flying off the top. One hit; the tipper is the band along the top of the arc.', [
-        (9, 3, 0, 'sfx_swipe_medium2', 7),      # 1 curl, ball, unfurl (frames 1-3)
+    'uair': ('AT_UAIR', 6, 'Uair (unfurl, after MedK and tome123\'s Mechlair): curls into a ball with the blade low behind, then unfurls and sweeps one tall arc from behind, over his head, to low in front, a crown of blood flying off the top. One hit; the tipper is the band along the top of the arc.', [
+        (7, 3, 0, 'sfx_swipe_medium2', 5),      # 1 curl, ball, unfurl (frames 1-3)
         (4, 2, 3),                              # 2 the arc: over the top (4), lands in front (5): hit
-        (18, 4, 5),                             # 3 follow-through, settle, recover (6-9)
+        (15, 4, 5, None, 0, True),              # 3 follow-through, settle, recover (6-9); whifflag
     ], [
         ('arc: blade', 2, 4, 6, -84, 130, 72, 2, 2, 6, 85, 6, 0.45, 6, 0.3, 1, 'sfx_blow_medium1'),
         ('arc: tipper', 2, 4, 8, -128, 150, 36, 2, 3, 9, 88, 7, 0.75, 9, 0.7, 1, 'sfx_blow_heavy1'),
         ('arc: front end', 2, 2, 62, -30, 40, 56, 2, 2, 6, 70, 6, 0.45, 6, 0.3, 1, 'sfx_blow_medium1', 2),
     ]),
-    'dair': ('AT_DAIR', 9, 'Dair (diagonal stab): leans over and stabs down and forward. The tipper spikes, the rest of the blade pops up.', [
+    'dair': ('AT_DAIR', 8, 'Dair (diagonal stab): leans over and stabs down and forward. The tipper spikes, the rest of the blade pops up.', [
         (9, 2, 0, 'sfx_swipe_medium2', 6),      # 1 raise, coil (1-2)
         (3, 1, 2),                              # 2 diagonal stab (3): hit
         (4, 1, 3),                              # 3 hold (4)
-        (15, 3, 4),                             # 4 recover (5-7)
+        (13, 3, 4, None, 0, True),              # 4 recover (5-7); whifflag
     ], [
         ('blade: pops up', 2, 3, 42, -10, 30, 38, 1, 2, 5, 75, 5.5, 0.35, 6, 0.3, 1, 'sfx_blow_medium1'),
         ('tipper: spike', 2, 3, 58, 10, 24, 24, 0, 3, 9, 300, 7, 0.6, 10, 0.9, 1, 'sfx_blow_heavy1'),

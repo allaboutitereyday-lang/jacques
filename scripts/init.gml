@@ -14,12 +14,12 @@ dash_anim_speed = 0.26;
 pratfall_anim_speed = 0.25;
 
 // ground
-walk_speed = 3.1;
+walk_speed = 3.3;
 walk_accel = 0.3;
 walk_turn_time = 6;
 initial_dash_time = 10;
-initial_dash_speed = 7.4;
-dash_speed = 6.2;
+initial_dash_speed = 7.8;
+dash_speed = 6.8;
 dash_turn_time = 10;
 dash_turn_accel = 1.2;
 dash_stop_time = 6;
@@ -34,9 +34,9 @@ short_hop_speed = 5.6;
 djump_speed = 10;
 leave_ground_max = 6.5;
 max_jump_hsp = 6.5;
-air_max_speed = 4.6;
+air_max_speed = 4.9;
 jump_change = 3;
-air_accel = 0.3;
+air_accel = 0.32;
 prat_fall_accel = 0.9;
 air_friction = 0.04;
 max_djumps = 1;

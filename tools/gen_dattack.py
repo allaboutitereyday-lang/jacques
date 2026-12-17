@@ -6,10 +6,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gen_tilts import window, hitbox, with_edges, ROOT
 
 WINDOWS = [
-    ((9, 3, 0, 'sfx_swipe_medium2', 6), None),     # 1 running gather, push-off, leaving the ground (frames 1-3)
+    ((8, 3, 0, 'sfx_swipe_medium2', 5), None),     # 1 running gather, push-off, leaving the ground (frames 1-3)
     ((5, 2, 3), (2, 10)),                          # 2 the flèche (4-5): hits; speed set to 10
     ((6, 2, 5), None),                             # 3 back leg swings through, lands crossed over (6-7)
-    ((14, 2, 7), None),                            # 4 recovers his feet (8-9)
+    ((11, 2, 7, None, 0, True), None),             # 4 recovers his feet (8-9); whifflag
 ]
 HITBOXES = [
     ('blade', 2, 3, 62, -58, 48, 18, 2, 2, 6, 60, 6, 0.4, 6, 0.4, 1, 'sfx_blow_medium1'),
