@@ -51,6 +51,8 @@ Every special hit throws a blood-splash hit effect (sprites/blood_splash_strip6.
   - Hit 3: up, over the top (reaches behind) / forward, flat chest sweep / down, floor sweep.
   - Hit 4: up, launcher / forward, lunge with a tipper / down, a flurry of four stabs.
   - Under Bloodlust the forward lunge flings the blood bolt off the point. Hangs in the air while swinging.
+  - Hits 1-3 are a true combo into whichever swing comes next, on the ground and in the air, from 0% to about 60-70%. Each one puts the target in the same spot in front of him, at 65°, with low flat knockback, longer hitstun (x1.45) and less DI (x0.35) and SDI (x0.5). He steps forward on each swing, and in the air nearly stops falling once a swing has hit. `tools/sim_nspecial.py` checks every route.
+  - Jab and tilts cancel into it on hit: press special during the hit. The sourspot hits link into the rising cut; the tippers send too far, by design.
 - **FSpecial — Blood whip:** the blood on the blade lashes out as a long whip that unfurls, cracks at full reach and snaps back into a coil. The end of the whip (the crack) is the tipper.
 - **USpecial — Crimson corkscrew:** a rising thrust straight up, a ribbon of blood spiralling round him; four light hits on the way up, then the point bursts (finisher). Pratfall after.
 - **DSpecial — Blood ward:** paints a ring of blood in the air with the point, slowly, like a brush flourish, and holds it on the point; the counter is live while he paints and holds it. A blow landing while it is up is caught in a white flash and the ring bursts out into thorns with a shockwave (+20 Bloodlust once that is wired up).

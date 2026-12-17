@@ -34,62 +34,63 @@ MOVES = {
                  'chest sweep / floor sweep; hit 4 launcher / lunge tipper / stab flurry. Under Bloodlust the lunge flings the '
                  'blood bolt off the point. Each window is startup / active / ending (windows 3k+1 / 3k+2 / 3k+3 for hits 1-3); '
                  'the routing lives in attack_update.gml.', [
-        ((6, 1, 0, 'sfx_swipe_weak1', 4), []),                # 1 hit 1: wind, blade low (frame 1)
+        ((6, 1, 0, 'sfx_swipe_weak1', 4), speed(1, 'H', 2, 3)),                # 1 hit 1: wind, blade low (frame 1)
         ((3, 1, 1), []),                                      # 2 rising cut (2): hit
         ((14, 1, 2, None, 0, True), []),                                     # 3 ending (3): chain from here
-        ((5, 1, 3, 'sfx_swipe_weak2', 3), []),                # 4 2 up: wind (4)
+        ((5, 1, 3, 'sfx_swipe_weak2', 3), speed(4, 'H', 2, 3)),                # 4 2 up: wind (4)
         ((3, 1, 4), []),                                      # 5 high cut (5): hit
         ((14, 1, 5, None, 0, True), []),                                     # 6 ending (6)
-        ((5, 1, 6, 'sfx_swipe_weak2', 3), []),                # 7 2 fwd: blade raised (7)
+        ((5, 1, 6, 'sfx_swipe_weak2', 3), speed(7, 'H', 2, 3)),                # 7 2 fwd: blade raised (7)
         ((3, 1, 7), []),                                      # 8 cut down (8): hit
         ((14, 1, 8, None, 0, True), []),                                     # 9 ending (9)
-        ((5, 1, 9, 'sfx_swipe_weak1', 3), []),                # 10 2 down: chamber (10)
+        ((5, 1, 9, 'sfx_swipe_weak1', 3), speed(10, 'H', 2, 3)),                # 10 2 down: chamber (10)
         ((3, 1, 10), []),                                     # 11 low stab (11): hit
         ((14, 1, 11, None, 0, True), []),                                    # 12 ending (12)
-        ((5, 1, 12, 'sfx_swipe_medium1', 3), []),             # 13 3 up: blade forward (13)
+        ((5, 1, 12, 'sfx_swipe_medium1', 3), speed(13, 'H', 2, 3)),             # 13 3 up: blade forward (13)
         ((3, 1, 13), []),                                     # 14 over the top (14): hit
         ((16, 1, 14, None, 0, True), []),                                    # 15 ending (15)
-        ((5, 1, 15, 'sfx_swipe_medium1', 3), []),             # 16 3 fwd: cocked (16)
+        ((5, 1, 15, 'sfx_swipe_medium1', 3), speed(16, 'H', 2, 3)),             # 16 3 fwd: cocked (16)
         ((3, 1, 16), []),                                     # 17 chest sweep (17): hit
         ((16, 1, 17, None, 0, True), []),                                    # 18 ending (18)
-        ((5, 1, 18, 'sfx_swipe_medium1', 3), []),             # 19 3 down: crouched, cocked (19)
+        ((5, 1, 18, 'sfx_swipe_medium1', 3), speed(19, 'H', 2, 3)),             # 19 3 down: crouched, cocked (19)
         ((3, 1, 19), []),                                     # 20 floor sweep (20): hit
         ((16, 1, 20, None, 0, True), []),                                    # 21 ending (21)
-        ((7, 1, 21, 'sfx_swipe_heavy1', 5), []),              # 22 4 up: crouch, blade low (22)
+        ((7, 1, 21, 'sfx_swipe_heavy1', 5), speed(22, 'H', 2, 3)),              # 22 4 up: crouch, blade low (22)
         ((6, 2, 22), []),                                     # 23 launcher (23-24): hit
         ((20, 2, 24, None, 0, True), []),                                    # 24 recover (25-26); attack_update ends the move
         ((8, 1, 26, 'sfx_swipe_heavy2', 6), []),              # 25 4 fwd: drawn back (27)
         ((4, 1, 27), speed(26, 'H', 2, 6)),                   # 26 lunge (28): hit, the tipper; Bloodlust: the bolt
         ((22, 3, 28, None, 0, True), []),                                    # 27 hold, recover (29-31); attack_update ends the move
-        ((6, 1, 31, 'sfx_swipe_medium2', 4), []),             # 28 4 down: chamber (32)
+        ((6, 1, 31, 'sfx_swipe_medium2', 4), speed(28, 'H', 2, 2)),             # 28 4 down: chamber (32)
         ((16, 4, 32), []),                                    # 29 stab flurry (33-36): four hits
         ((18, 2, 36, None, 0, True), []),                                    # 30 recover (37-38)
     ], [
-        ('blade', 2, 3, 64, -54, 64, 88, 2, 2, 3, 70, 5, 0.1, 5, 0.2, 1, 'sfx_blow_weak1'),
-        ('tipper', 2, 3, 86, -80, 28, 28, 0, 3, 4, 70, 5.5, 0.15, 6, 0.3, 1, 'sfx_blow_medium1'),
-        ('blade', 5, 3, 58, -82, 80, 104, 2, 2, 3, 85, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
-        ('tipper', 5, 3, 38, -122, 28, 28, 0, 3, 4, 85, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
-        ('blade', 8, 3, 64, -62, 64, 104, 2, 2, 3, 45, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
-        ('tipper', 8, 3, 88, -16, 28, 28, 0, 3, 4, 45, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
-        ('blade', 11, 3, 64, -20, 56, 18, 2, 2, 3, 40, 5, 0.1, 5, 0.2, 2, 'sfx_blow_weak1'),
-        ('tipper', 11, 3, 92, -12, 28, 24, 0, 3, 4, 40, 5.5, 0.15, 6, 0.3, 2, 'sfx_blow_medium1'),
-        ('blade', 14, 3, 24, -100, 120, 72, 2, 2, 3, 95, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
-        ('tipper', 14, 3, -16, -122, 30, 30, 0, 3, 4, 95, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
-        ('blade', 17, 3, 60, -48, 84, 24, 2, 2, 3, 40, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
-        ('tipper', 17, 3, 96, -50, 26, 26, 0, 3, 4, 40, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
-        ('blade', 20, 3, 60, -14, 80, 22, 2, 2, 3, 60, 5.5, 0.1, 5, 0.2, 3, 'sfx_blow_weak2'),
-        ('tipper', 20, 3, 94, -10, 26, 24, 0, 3, 4, 60, 6, 0.15, 6, 0.3, 3, 'sfx_blow_medium1'),
+        ('blade', 2, 3, 64, -54, 64, 88, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 1, 'sfx_blow_weak1'),
+        ('tipper', 2, 3, 86, -80, 28, 28, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 1, 'sfx_blow_medium1'),
+        ('blade', 5, 3, 58, -82, 80, 104, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 2, 'sfx_blow_weak1'),
+        ('tipper', 5, 3, 38, -122, 28, 28, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 2, 'sfx_blow_medium1'),
+        ('blade', 8, 3, 64, -62, 64, 104, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 2, 'sfx_blow_weak1'),
+        ('tipper', 8, 3, 88, -16, 28, 28, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 2, 'sfx_blow_medium1'),
+        ('blade', 11, 3, 64, -20, 56, 18, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 2, 'sfx_blow_weak1'),
+        ('tipper', 11, 3, 92, -12, 28, 24, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 2, 'sfx_blow_medium1'),
+        ('blade', 14, 3, 24, -100, 120, 72, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 3, 'sfx_blow_weak2'),
+        ('tipper', 14, 3, -16, -122, 30, 30, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 3, 'sfx_blow_medium1'),
+        ('blade', 17, 3, 60, -48, 84, 24, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 3, 'sfx_blow_weak2'),
+        ('tipper', 17, 3, 96, -50, 26, 26, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 3, 'sfx_blow_medium1'),
+        ('blade', 20, 3, 60, -24, 88, 44, 2, 2, 3, 65, 3.5, 0.05, 5, 0.1, 3, 'sfx_blow_weak2'),
+        ('tipper', 20, 3, 94, -10, 26, 24, 0, 3, 4, 65, 4, 0.05, 6, 0.1, 3, 'sfx_blow_medium1'),
+        ('blade: rising from low in front', 23, 2, 84, -40, 56, 60, 2, 2, 5, 88, 7.5, 0.75, 7, 0.6, 4, 'sfx_blow_medium2'),
         ('blade', 23, 4, 44, -88, 96, 104, 2, 2, 5, 88, 7.5, 0.75, 7, 0.6, 4, 'sfx_blow_medium2'),
         ('tipper', 23, 4, 8, -128, 32, 32, 0, 3, 6, 90, 8, 0.9, 9, 0.8, 4, 'sfx_blow_heavy1'),
-        ('blade', 26, 3, 66, -42, 56, 18, 2, 2, 4, 40, 6.5, 0.6, 6, 0.5, 4, 'sfx_blow_medium1'),
+        ('blade', 26, 3, 66, -46, 64, 34, 2, 2, 4, 40, 6.5, 0.6, 6, 0.5, 4, 'sfx_blow_medium1'),
         ('tipper', 26, 3, 98, -42, 30, 30, 0, 3, 7, 40, 7.5, 0.95, 10, 1.0, 4, 'sfx_blow_heavy2'),
-        ('stab', 29, 3, 76, -12, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 5, 'sfx_blow_weak1'),
-        ('stab', 29, 3, 78, -22, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 6, 'sfx_blow_weak1', 4),
-        ('stab', 29, 3, 76, -8, 50, 28, 2, 2, 1, 45, 4, 0, 3, 0, 7, 'sfx_blow_weak1', 8),
-        ('last stab: blade', 29, 3, 72, -16, 50, 26, 2, 2, 3, 40, 6.5, 0.6, 6, 0.5, 8, 'sfx_blow_medium1', 12),
+        ('stab', 29, 3, 64, -20, 80, 48, 2, 2, 1, 70, 3, 0, 3, 0, 5, 'sfx_blow_weak1'),
+        ('stab', 29, 3, 66, -26, 80, 48, 2, 2, 1, 70, 3, 0, 3, 0, 6, 'sfx_blow_weak1', 4),
+        ('stab', 29, 3, 64, -18, 80, 48, 2, 2, 1, 70, 3, 0, 3, 0, 7, 'sfx_blow_weak1', 8),
+        ('last stab: blade', 29, 3, 62, -20, 72, 44, 2, 2, 3, 40, 6.5, 0.6, 6, 0.5, 8, 'sfx_blow_medium1', 12),
         ('last stab: tipper', 29, 3, 94, -16, 28, 28, 0, 3, 4, 40, 7, 0.75, 8, 0.7, 8, 'sfx_blow_heavy1', 12),
         ('blood bolt (Bloodlust)', 0, 36, 0, 0, 36, 26, 0, 2, 6, 40, 7, 0.6, 8, 0.6, 9, 'sfx_blow_heavy1'),
-    ], {24: ('nspecial_proj_big', 9, 36)}, []),
+    ], {25: ('nspecial_proj_big', 9, 36)}, []),
 
     'fspecial': ('AT_FSPECIAL', 'FSpecial (blood whip): the blood on the blade lashes out as a long whip and coils back. '
                  'The end of the whip is the tipper.', [
@@ -136,6 +137,11 @@ MOVES = {
     ], {}, []),
 }
 
+# NSpecial hits 1-3 and the flurry stabs: longer hitstun and less DI / SDI, so the chain is a true combo at low-mid percent
+# (tools/sim_nspecial.py checks every route). Hitbox numbers, 1-based.
+COMBO = dict(HG_HITSTUN_MULTIPLIER=1.45, HG_DRIFT_MULTIPLIER=0.35, HG_SDI_MULTIPLIER=0.5)
+HB_EXTRA = {'nspecial': {**{n: COMBO for n in range(1, 15)}, **{n: dict(COMBO, HG_HITSTUN_MULTIPLIER=1.5) for n in (20, 21, 22)}}}
+
 for name, (atk, doc, wins, hbs, projs, extra) in MOVES.items():
     out = [f'// Jacques - {doc}', '// Generated by tools/gen_specials.py; edit the table there.', f'var atk = {atk};', '',
            'set_attack_value(atk, AG_CATEGORY, 2);', f'set_attack_value(atk, AG_SPRITE, sprite_get("{name}"));',
@@ -146,6 +152,7 @@ for name, (atk, doc, wins, hbs, projs, extra) in MOVES.items():
     out += [f'set_num_hitboxes(atk, {len(hbs)});', '']
     for n, h in enumerate(hbs, 1):
         out.append(hitbox('atk', n, *h)); out.append(f'set_hitbox_value(atk, {n}, HG_VISUAL_EFFECT, splash);')
+        out += [f'set_hitbox_value(atk, {n}, {k}, {v});' for k, v in HB_EXTRA.get(name, {}).get(n, {}).items()]
         if n in projs: out += [proj('atk', n, *projs[n]), f'set_hitbox_value(atk, {n}, HG_PROJECTILE_DESTROY_EFFECT, splash);']
         out.append('')
     open(os.path.join(ROOT, 'scripts', 'attacks', f'{name}.gml'), 'w', newline='\n').write('\n'.join(out))

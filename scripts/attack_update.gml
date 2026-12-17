@@ -1,4 +1,20 @@
 // Jacques - per-frame attack logic.
+
+// Jab and tilts: on hit, special cancels into NSpecial (the combo slash), whatever the stick is doing; its first hit is
+// always the rising cut. A press during hitpause is remembered and the cancel happens as hitpause ends (as the jab's tilt
+// cancel does). NSpecial's first hit comes out 7 frames later, inside the jab's and tilts' hitstun.
+if (attack == AT_JAB || attack == AT_FTILT || attack == AT_UTILT || attack == AT_DTILT) {
+    if (window == 1 && window_timer == 1) ns_cancel = false;
+    if (has_hit && special_pressed && !ns_cancel) {
+        ns_cancel = true;
+        clear_button_buffer(PC_SPECIAL_PRESSED);
+    }
+    if (ns_cancel && !hitpause) {
+        ns_cancel = false;
+        set_attack(AT_NSPECIAL);
+        exit;
+    }
+}
 if (attack == AT_JAB) {
     // the press that started the jab must not also start the flurry
     if (window == 1 && window_timer == 1) {
@@ -89,10 +105,12 @@ if (attack == AT_NSPECIAL) {
     }
     // Bloodlust: the lunge flings the blood bolt off the point
     if (window == 26 && window_timer == 1 && !hitpause && bloodlust_on) {
-        create_hitbox(AT_NSPECIAL, 24, x + 98 * spr_dir, y - 42);
+        create_hitbox(AT_NSPECIAL, 25, x + 98 * spr_dir, y - 42);
     }
-    // in the air he hangs on the swings (as Marth does)
-    if (free && vsp > 2) vsp = 2;
+    // in the air he hangs on the swings (as Marth does), and almost stops falling once one has hit, so the chain stays together
+    if (free) vsp = min(vsp, has_hit ? 0.5 : 2);
+    // and his step forward on each swing dies out in the air as it does on the ground, so he does not pass the target
+    if (free) hsp *= 0.9;
 }
 
 // DSpecial (blood ward): while he paints the ring and holds it (window 2) he cannot be hit; an enemy hitbox touching his hurtbox is

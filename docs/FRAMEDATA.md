@@ -66,6 +66,36 @@ That puts him between Kiryu (dash 5.7, air 4.3) and TheMH06's Roy (dash 7.5, air
 - **Bair:** added a one-frame box low behind, where the cut rises from.
 - Everything else lines up with the art: tippers on the point, blood edges just past them, nair's ring round the waist, uair's arc.
 
+## NSpecial combo (2026-12-16)
+`python tools/sim_nspecial.py` (add `--air`) simulates all 27 routes.
+- Targets: three weights (knockback_adj 0.9 / 1.0 / 1.2), DI -18 / 0 / +18, and starting 50 / 70 / 90 px away.
+- Worst case: every hit lands on its first active frame.
+
+Result:
+
+| | Every route connects up to | At 80% | At 100% |
+|---|---|---|---|
+| Ground | 70% | 727 / 729 | 711 / 729 |
+| Air | 60% | 721 / 729 | 707 / 729 |
+
+The tuning that got it there:
+- Hits 1-3 (blade and tipper): 65°, BKB 3.5 (tipper 4), KBS 0.05, hitstun x1.45, DI x0.35, SDI x0.5.
+- Flurry stabs: 70°, BKB 3, hitstun x1.5.
+- Taller boxes on the floor sweep, lunge and flurry, and a low front box on the launcher's first two frames.
+- A step forward on every swing: H speed 3 (2 for the flurry).
+- In the air, his H speed is damped x0.9 a frame and his fall held to 0.5 once a swing has hit.
+
+**Hit-cancel into NSpecial:** press special during a jab or tilt hit and NSpecial starts as hitpause ends. Hit 1 is out 7 frames later.
+
+| Links into hit 1 | Does not link |
+|---|---|
+| Jab 1, the flurry | Jab finisher tipper (2/18 cases) |
+| Ftilt cut and thrust blade | Ftilt tipper (3/18) |
+| Utilt early hits | Utilt apex and behind |
+| Dtilt blade | Dtilt tipper (7/18) |
+
+So the sourspot confirms and the tipper kills.
+
 ## Still to watch in game
 - NSpecial chaining after 3 frames of each swing's ending, and whether hits 1–3 keep the opponent close enough.
 - Fair is now the main spacing tool (5 landing lag, 14 endlag). If it walls out too hard, raise its endlag first.
