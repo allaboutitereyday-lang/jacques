@@ -70,20 +70,27 @@ BAIR = [
     pose(-1, 0, 10, arm=(0, 1), stance=TUCK, fx=tipdrip(3)),                                         # 7 recover
 ]
 
+# UAir C after MedK and tome123's Mechlair (Workshop 1924848558): curl into a ball with the blade low behind, unfurl
+# upright and sweep one tall arc from behind, over the head, to low in front; a crown of blood off the top of it.
+def crown_star(s, h, d):
+    star(s, 36, 26 - 3 - 38, 7, 4)                      # at the top of the arc, where the point passed
+
+
 UAIR = [
-    pose(0, 0, 20, arm=(2, 2), stance=TUCK, cape=(1, 0), tilt=3),                                   # 1 point forward (key)
-    pose(0, 0, -25, ext=-20, stance=TUCK, fx=smear(32, 3)),                                         # 2 rising
-    pose(0, 0, -60, ext=-50, stance=DANGLE, tail=1, fx=both(smear(30, 5, arm=-50), blood_arc(15, seed=51, arm=-50))),  # 3 rising (hit, front)
-    pose(0, 0, -88, ext=-80, stance=DANGLE, tail=2, spark=(0, -2, True),
-         fx=both(smear(25, 6, arm=-80), blood_arc(-10, seed=52, arm=-80), star_tip)),               # 4 apex (tipper, key)
-    pose(0, -1, -125, ext=-100, stance=DANGLE, tail=2, arm_back=True,
-         fx=both(smear(-30, 5, arm=-100), blood_arc(-45, seed=53, arm=-100))),                       # 5 over (hit, behind)
-    pose(0, -1, -150, ext=-112, stance=DANGLE, flare=-12, tail=1, arm_back=True,
-         fx=both(smear(-70, 4, arm=-112), shed(54, fwd=-1))),                                       # 6 behind (key)
-    pose(0, -1, -160, ext=-112, stance=DANGLE, flare=-6, tail=1, arm_back=True,
-         fx=smear(-120, 2, fade=True, arm=-112)),                                                   # 7 trail fades
-    pose(0, 0, -115, bent=(-60, -100), stance=TUCK, arm_back=True),                                # 8 carry over the shoulder
-    pose(0, 0, -45, arm=(0, -3), stance=TUCK),                                                       # 9 lowering
+    pose(1, -1, 105, arm=(-3, 2), stance=TUCK, tilt=12, cape=(1, 0)),                              # 1 curling in
+    pose(2, -2, 150, arm=(-6, 3), stance=TUCK, tilt=24, cape=(1, 0)),                              # 2 a ball, blade low behind (key)
+    pose(0, -1, 200, ext=195, stance=SPLIT, tilt=8, tail=1, arm_back=True,
+         fx=smear(150, 3, arm=195, way=1)),                                                         # 3 unfurling, blade rising behind
+    pose(-2, 0, -95, ext=-100, stance=DANGLE, tail=2, arm_back=True,
+         fx=both(smear(160, 6, arm=-100, way=1), blood_arc(175, seed=51, arm=-100, way=1))),      # 4 over the top (hit)
+    pose(-3, 0, 45, ext=40, stance=DANGLE, tilt=-6, tail=2, flare=-10,
+         fx=both(smear(160, 5, arm=40, way=1), blood_arc(185, w=3.2, flung=7, seed=52, lag=2, arm=40, way=1),
+                 crown_star)),                                                                      # 5 the arc lands in front (hit, key)
+    pose(-2, 0, 55, ext=50, stance=DANGLE, tail=1, flare=-6,
+         fx=both(smear(355, 2, fade=True, arm=50, way=1), shed(53))),                              # 6 follow-through, blood raining
+    pose(-1, 0, 25, arm=(1, 2), stance=TUCK, fx=both(tipdrip(4), flick(4, 60, 8, seed=54, a_off=-70))),  # 7 settle (key)
+    pose(-1, 0, 15, arm=(1, 1), stance=TUCK, fx=tipdrip(2)),                                         # 8
+    pose(-1, 0, 8, arm=(0, 1), stance=TUCK),                                                         # 9 recover
 ]
 
 DAIR = [

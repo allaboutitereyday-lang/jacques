@@ -38,17 +38,14 @@ MOVES = {
         ('blade', 2, 3, -44, -54, 44, 22, 2, 2, 6, 135, 6, 0.6, 7, 0.6, 1, 'sfx_blow_medium1'),
         ('tipper', 2, 3, -70, -56, 26, 26, 0, 3, 10, 135, 7, 0.95, 10, 1.0, 1, 'sfx_blow_heavy2'),
     ]),
-    'uair': ('AT_UAIR', 6, 'Uair (overhead arc): the point sweeps from in front, over his head, to behind. Tipper at the top.', [
-        (5, 2, 0, 'sfx_swipe_medium1', 3),      # 1 point forward, rising (1-2)
-        (2, 1, 2),                              # 2 rising in front (3)
-        (3, 1, 3),                              # 3 apex (4): tipper
-        (2, 1, 4),                              # 4 over the head (5)
-        (12, 4, 5),                             # 5 behind, carry, lower (6-9)
+    'uair': ('AT_UAIR', 7, 'Uair (unfurl, after MedK and tome123\'s Mechlair): curls into a ball with the blade low behind, then unfurls and sweeps one tall arc from behind, over his head, to low in front, a crown of blood flying off the top. One hit; the tipper is the band along the top of the arc.', [
+        (9, 3, 0, 'sfx_swipe_medium2', 7),      # 1 curl, ball, unfurl (frames 1-3)
+        (4, 2, 3),                              # 2 the arc: over the top (4), lands in front (5): hit
+        (18, 4, 5),                             # 3 follow-through, settle, recover (6-9)
     ], [
-        ('front of the arc', 2, 2, 44, -96, 44, 60, 1, 2, 5, 80, 6, 0.4, 6, 0.3, 1, 'sfx_blow_medium1'),
-        ('apex: blade', 3, 3, 14, -98, 22, 50, 1, 2, 6, 85, 6.5, 0.45, 7, 0.3, 1, 'sfx_blow_medium1'),
-        ('apex: tipper', 3, 3, 18, -128, 30, 30, 0, 3, 8, 90, 7, 0.7, 9, 0.7, 1, 'sfx_blow_heavy1'),
-        ('behind the head', 4, 2, -16, -102, 46, 50, 1, 2, 5, 100, 6, 0.4, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('arc: blade', 2, 4, 6, -84, 130, 72, 2, 2, 6, 85, 6, 0.45, 6, 0.3, 1, 'sfx_blow_medium1'),
+        ('arc: tipper', 2, 4, 8, -128, 150, 36, 2, 3, 9, 88, 7, 0.75, 9, 0.7, 1, 'sfx_blow_heavy1'),
+        ('arc: front end', 2, 2, 62, -30, 40, 56, 2, 2, 6, 70, 6, 0.45, 6, 0.3, 1, 'sfx_blow_medium1', 2),
     ]),
     'dair': ('AT_DAIR', 9, 'Dair (diagonal stab): leans over and stabs down and forward. The tipper spikes, the rest of the blade pops up.', [
         (9, 2, 0, 'sfx_swipe_medium2', 6),      # 1 raise, coil (1-2)
